@@ -240,6 +240,52 @@ button{font-family:inherit}
 .band-item dd{margin:0;font-size:15px;color:var(--text-2);line-height:1.6;letter-spacing:-.01em}
 .band-item dd b{color:#F4F2EC;font-weight:500}
 
+/* ---------- director ---------- */
+.director{
+  padding:clamp(52px,6.5vw,88px) 0;border-bottom:1px solid var(--line-soft);
+  background:linear-gradient(180deg,rgba(212,175,55,.04),rgba(11,12,16,0) 46%);
+  scroll-margin-top:calc(var(--header-h) + 10px);
+}
+.director-grid{display:grid;grid-template-columns:minmax(0,352px) minmax(0,1fr);gap:clamp(26px,4.5vw,64px);align-items:center}
+.director-card{
+  margin:0;position:relative;padding:10px;border-radius:16px;
+  background:var(--panel);border:1px solid rgba(212,175,55,.30);
+  box-shadow:0 30px 70px rgba(0,0,0,.55);
+}
+.director-card::before{
+  content:"";position:absolute;left:18px;right:18px;top:0;height:1px;
+  background:linear-gradient(90deg,rgba(212,175,55,0),var(--gold),rgba(212,175,55,0));opacity:.7;
+}
+.director-photo{position:relative;aspect-ratio:4/5;border-radius:9px;overflow:hidden;background:#0E1015}
+.director-photo img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.director-photo::after{
+  content:"";position:absolute;inset:0;border-radius:9px;pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);
+  background:linear-gradient(180deg,rgba(11,12,16,0) 58%,rgba(11,12,16,.34) 100%);
+}
+.director-card figcaption{padding:15px 10px 8px;text-align:center;display:grid;gap:6px}
+.director-card figcaption b{font-family:var(--serif);font-size:16.5px;font-weight:600;color:#F6F4EE;letter-spacing:-.01em}
+.director-card figcaption span{font-size:12.5px;letter-spacing:.05em;color:#B99A44}
+.director-body .eyebrow{margin-bottom:18px}
+.director-body h2{
+  font-family:var(--serif);font-weight:600;color:#F6F4EE;
+  font-size:clamp(1.6rem,2.9vw,2.25rem);line-height:1.44;letter-spacing:-.02em;
+}
+.director-body .lead{margin-top:16px;color:var(--text-2);font-size:clamp(15.5px,1.1vw,17px);font-weight:300;line-height:1.9;max-width:56ch}
+.director-facts{
+  margin:clamp(22px,2.4vw,30px) 0 0;padding:0;display:grid;gap:1px;
+  background:var(--line-soft);border:1px solid var(--line-soft);
+}
+.director-facts > div{display:grid;grid-template-columns:88px 1fr;gap:14px;align-items:baseline;background:var(--ink);padding:14px 16px}
+.director-facts dt{font-size:12px;letter-spacing:.14em;color:#A98C3C}
+.director-facts dd{margin:0;font-size:14.5px;line-height:1.7;color:var(--text-2);font-weight:300}
+.director-facts dd b{color:#F4F2EC;font-weight:500}
+.director-quote{
+  margin-top:clamp(20px,2.2vw,26px);padding:16px 18px;border-left:2px solid var(--gold);
+  background:linear-gradient(90deg,rgba(212,175,55,.07),rgba(212,175,55,0) 70%);
+  font-family:var(--serif);font-size:clamp(15px,1.3vw,17px);color:var(--gold-2);line-height:1.72;letter-spacing:-.01em;
+}
+
 /* ---------- sections ---------- */
 .section{padding:clamp(64px,9vw,116px) 0;border-bottom:1px solid var(--line-soft);position:relative;scroll-margin-top:calc(var(--header-h) + 10px)}
 .section.alt{background:var(--ink-2)}
@@ -535,6 +581,7 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
   .band-list{grid-template-columns:repeat(2,1fr)}
   .band-item:nth-child(3){border-left:0;padding-left:0}
   .band-item{padding-top:20px;padding-bottom:20px}
+  .director-grid{grid-template-columns:minmax(0,288px) minmax(0,1fr);gap:32px}
 }
 @media (max-width:720px){
   :root{--header-h:64px}
@@ -574,6 +621,12 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
   .pricing-note{position:static}
   .foot-bottom{flex-direction:column;align-items:flex-start}
   .form-card{padding:22px}
+  .director{padding:52px 0}
+  .director-grid{grid-template-columns:1fr;gap:30px}
+  .director-card{max-width:330px;margin:0 auto}
+  .director-body .eyebrow{margin-bottom:14px}
+  .director-facts > div{grid-template-columns:1fr;gap:3px;padding:13px 15px}
+  .director-facts dt{font-size:11.5px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -665,6 +718,39 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
         <div class="band-item"><dt>AREA</dt><dd><b>광주·전남 / 동탄본부</b><br>전국 출장 대응</dd></div>
         <div class="band-item"><dt>CONTACT</dt><dd><b class="hl">010-7486-7478</b><br>전화 · 문자 · 오픈카톡</dd></div>
       </dl>
+    </div>
+  </section>
+
+  <!-- DIRECTOR -->
+  <section class="director" id="director" aria-labelledby="directorTitle">
+    <div class="wrap director-grid">
+      <figure class="director-card reveal">
+        <div class="director-photo">
+          <picture>
+            <source srcset="assets/director-portrait.webp" type="image/webp">
+            <img src="assets/director-portrait.jpg" alt="무영 인텔리전스 탐정 대표 프로필 사진" width="900" height="1258" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <figcaption>
+          <b>무영 인텔리전스 탐정</b>
+          <span>KCI 한국탐정연맹 5기 정회원</span>
+        </figcaption>
+      </figure>
+
+      <div class="director-body reveal">
+        <span class="eyebrow">대표자 소개</span>
+        <h2 id="directorTitle">말이 아니라<br>기록으로 증명합니다</h2>
+        <p class="lead">
+          무영 인텔리전스 탐정은 (KCI한국탐정연맹중앙회) 소속 KCI 한국탐정연맹 5기 정회원입니다.<br>
+          의뢰인의 상황을 먼저 듣고, 확인할 수 있는 것과 없는 것을 나눈 뒤 계약서에 적힌 범위 안에서만 움직입니다.
+        </p>
+        <dl class="director-facts">
+          <div><dt>소속</dt><dd>(KCI한국탐정연맹중앙회)<br>KCI 한국탐정연맹 5기 정회원</dd></div>
+          <div><dt>거점</dt><dd>광주·전남 중심 · 동탄본부(KCI 한국탐정연맹) · 전국 출장 대응</dd></div>
+          <div><dt>계약</dt><dd>글로싸인 전자 위임계약 · 착수금 50% / 잔금 50%</dd></div>
+        </dl>
+        <p class="director-quote">확인되지 않은 일은 추측으로 채우지 않습니다. 기록에 남은 사실만 의뢰인에게 전달합니다.</p>
+      </div>
     </div>
   </section>
 
