@@ -443,6 +443,124 @@ button{font-family:inherit}
 .chcard:hover .go{border-color:var(--gold);background:rgba(212,175,55,.12);color:#fff}
 .chcard .go svg{width:14px;height:14px}
 
+/* ---------- shorts ---------- */
+.shorts{
+  position:relative;overflow:hidden;background:#08090C;
+  border-top:1px solid var(--line-soft);border-bottom:1px solid rgba(212,175,55,.14);
+  padding:clamp(58px,6.4vw,88px) 0 clamp(46px,5vw,66px);
+  scroll-margin-top:calc(var(--header-h) + 10px);
+  --rail-pad:max(clamp(20px,5vw,40px), calc((100vw - var(--wrap)) / 2 + clamp(20px,5vw,40px)));
+}
+.shorts::before{
+  content:"";position:absolute;left:50%;top:-220px;width:min(1180px,140vw);height:560px;
+  transform:translateX(-50%);pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(212,175,55,.11),rgba(212,175,55,0) 66%);
+}
+.shorts .wrap{position:relative}
+.shorts-head{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(16px,3vw,40px);flex-wrap:wrap}
+.shorts-head > div{max-width:620px}
+.shorts-head h2{
+  margin-top:20px;font-family:var(--serif);font-weight:600;color:#F6F4EE;
+  font-size:clamp(1.72rem,3.2vw,2.5rem);line-height:1.42;letter-spacing:-.02em;
+}
+.shorts-head .lead{
+  margin-top:16px;color:var(--text-2);font-size:clamp(15.5px,1.1vw,17px);
+  font-weight:300;line-height:1.9;max-width:54ch;
+}
+.shorts-channel{
+  display:inline-flex;align-items:center;gap:10px;flex:0 0 auto;margin-bottom:5px;
+  border:1px solid rgba(212,175,55,.38);border-radius:2px;padding:12px 18px;
+  font-size:14px;font-weight:500;color:var(--gold-2);background:rgba(212,175,55,.03);
+  transition:background .22s,border-color .22s,color .22s;
+}
+.shorts-channel:hover{border-color:var(--gold);background:rgba(212,175,55,.12);color:#fff}
+.shorts-channel svg{width:14px;height:14px;flex:0 0 auto}
+.shorts-rail{position:relative;margin-top:clamp(28px,3.6vw,44px)}
+.shorts-track{
+  display:flex;gap:clamp(12px,1.3vw,18px);
+  overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;
+  padding:3px var(--rail-pad) 14px;
+  scroll-padding-inline:var(--rail-pad);
+  scrollbar-width:none;-ms-overflow-style:none;
+}
+.shorts-track::-webkit-scrollbar{display:none}
+.s-card{
+  position:relative;display:block;flex:0 0 auto;
+  width:clamp(206px,21vw,262px);aspect-ratio:9 / 16;
+  scroll-snap-align:start;overflow:hidden;border-radius:3px;
+  border:1px solid rgba(255,255,255,.10);background:#0D0F14;
+  transition:border-color .3s,transform .3s,box-shadow .3s;
+}
+.s-card:hover,.s-card:focus-visible{
+  border-color:rgba(212,175,55,.55);transform:translateY(-3px);
+  box-shadow:0 18px 44px rgba(0,0,0,.6);
+}
+.s-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.s-card:hover img{transform:scale(1.035)}
+.s-card .s-scrim{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(8,9,12,0) 30%,rgba(8,9,12,.22) 45%,rgba(8,9,12,.60) 57%,rgba(8,9,12,.92) 66%,rgba(8,9,12,.99) 71%,rgba(8,9,12,1) 74%);
+}
+.s-card .s-tag{
+  position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:5px;
+  font-size:10px;letter-spacing:.16em;color:var(--gold-2);font-weight:500;
+  background:rgba(8,9,12,.55);border:1px solid rgba(212,175,55,.32);padding:4px 7px;border-radius:2px;
+  backdrop-filter:blur(3px);
+}
+.s-card .s-tag svg{width:9px;height:11px;fill:var(--gold-2)}
+.s-card .s-play{
+  position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);
+  width:54px;height:54px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(8,9,12,.44);border:1px solid rgba(212,175,55,.85);
+  backdrop-filter:blur(2px);transition:background .28s,transform .28s,border-color .28s;
+}
+.s-card .s-play svg{width:18px;height:18px;margin-left:3px;fill:var(--gold-2);transition:fill .28s}
+.s-card:hover .s-play,.s-card:focus-visible .s-play{background:rgba(212,175,55,.94);border-color:var(--gold-2);transform:translate(-50%,-50%) scale(1.06)}
+.s-card:hover .s-play svg,.s-card:focus-visible .s-play svg{fill:#0B0C10}
+.s-card .s-title{
+  position:absolute;left:13px;right:13px;bottom:12px;text-align:left;
+  font-size:14.2px;font-weight:500;line-height:1.5;color:#F6F4EE;letter-spacing:-.01em;
+  text-shadow:0 1px 10px rgba(0,0,0,.85);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.s-nav{
+  position:absolute;top:calc(50% - 8px);transform:translateY(-50%);z-index:3;
+  width:40px;height:62px;display:grid;place-items:center;cursor:pointer;
+  border:1px solid rgba(212,175,55,.32);border-radius:2px;
+  background:rgba(8,9,12,.8);color:var(--gold-2);backdrop-filter:blur(4px);
+  transition:background .2s,border-color .2s,color .2s,opacity .2s;
+}
+.s-nav:hover:not(:disabled){background:rgba(212,175,55,.9);border-color:var(--gold);color:#0B0C10}
+.s-nav:disabled{opacity:.22;cursor:default}
+.s-nav svg{width:16px;height:16px}
+.s-nav.prev{left:max(6px,calc((100vw - var(--wrap)) / 2 - 54px))}
+.s-nav.next{right:max(6px,calc((100vw - var(--wrap)) / 2 - 54px))}
+.shorts-foot{
+  margin-top:clamp(14px,1.8vw,20px);font-size:13.2px;line-height:1.8;color:var(--muted);
+  display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+}
+.shorts-foot .dotline{width:18px;height:1px;background:var(--gold);opacity:.7}
+
+/* ---------- shorts modal ---------- */
+dialog.shorts-modal{
+  border:1px solid rgba(212,175,55,.32);background:#05060A;padding:0;border-radius:4px;
+  width:min(92vw, calc(78vh * 0.5625));aspect-ratio:9 / 16;max-height:92vh;
+  box-shadow:0 34px 90px rgba(0,0,0,.82);overflow:hidden;
+}
+dialog.shorts-modal::backdrop{background:rgba(3,4,6,.88);backdrop-filter:blur(4px)}
+.sm-frame{position:relative;width:100%;height:100%;background:#000}
+.sm-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sm-close{
+  position:absolute;top:10px;right:10px;z-index:4;width:34px;height:34px;
+  display:grid;place-items:center;border-radius:50%;cursor:pointer;
+  border:1px solid rgba(255,255,255,.28);background:rgba(8,9,12,.72);color:#F4F2EC;
+  font-size:14px;line-height:1;backdrop-filter:blur(3px);transition:background .2s,border-color .2s;
+}
+.sm-close:hover{background:rgba(212,175,55,.9);border-color:var(--gold);color:#0B0C10}
+body.no-scroll{overflow:hidden}
+
 /* ---------- contact ---------- */
 .contact-grid{margin-top:clamp(38px,5vw,58px);display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,4vw,54px);align-items:start}
 .channels{display:grid;gap:1px;background:var(--line-soft);border:1px solid var(--line-soft)}
@@ -580,6 +698,7 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
   .steps{grid-template-columns:repeat(2,1fr);gap:28px 20px}
   .step .rail::before{right:0}
   .pricing-grid,.contact-grid,.foot-top{grid-template-columns:1fr}
+  .s-card{width:clamp(200px,24vw,238px)}
   .principles{grid-template-columns:repeat(2,1fr)}
   .band-list{grid-template-columns:repeat(2,1fr)}
   .band-item:nth-child(3){border-left:0;padding-left:0}
@@ -630,9 +749,21 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
   .director-body .eyebrow{margin-bottom:14px}
   .director-facts > div{grid-template-columns:1fr;gap:3px;padding:13px 15px}
   .director-facts dt{font-size:11.5px}
+  .shorts{padding:clamp(48px,9vw,64px) 0 clamp(38px,7vw,50px)}
+  .shorts-head{gap:14px}
+  .shorts-head .lead{font-size:15.5px}
+  .shorts-channel{margin-bottom:0;padding:11px 16px;font-size:13.5px}
+  .shorts-track{gap:11px;scroll-snap-type:x proximity}
+  .s-card{width:min(64vw,238px)}
+  .s-nav{display:none}
+  .s-card .s-play{width:48px;height:48px}
+  .s-card .s-play svg{width:16px;height:16px}
+  .s-card .s-title{font-size:13.6px;left:11px;right:11px;bottom:10px}
+  dialog.shorts-modal{width:min(92vw, calc(74vh * 0.5625))}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
+  .shorts-track{scroll-behavior:auto}
   .js .reveal{opacity:1;transform:none;transition:none}
   *{animation-duration:.001ms !important;transition-duration:.001ms !important}
 }
@@ -656,6 +787,7 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
       <a href="#process">절차</a>
       <a href="#pricing">비용</a>
       <a href="#channels">채널</a>
+      <a href="#shorts">쇼츠</a>
       <a href="#contact">상담신청</a>
     </nav>
     <a class="header-call" href="tel:01074867478">
@@ -672,7 +804,8 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
     <a href="#process">절차 <b>03</b></a>
     <a href="#pricing">비용 <b>04</b></a>
     <a href="#channels">공식채널 <b>05</b></a>
-    <a href="#contact">상담신청 <b>06</b></a>
+    <a href="#shorts">쇼츠 <b>06</b></a>
+    <a href="#contact">상담신청 <b>07</b></a>
     <a href="tel:01074867478">전화 연결 · 010-7486-7478 <b>☎</b></a>
   </div>
 </header>
@@ -1078,11 +1211,102 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
     </div>
   </section>
 
+  <!-- SHORTS -->
+  <section class="shorts" id="shorts" aria-labelledby="shortsTitle">
+    <div class="wrap">
+      <div class="shorts-head reveal">
+        <div>
+          <span class="eyebrow">06 — 쇼츠</span>
+          <h2 id="shortsTitle">더 쉽고 빠르게, <span class="gold">SHORTS</span></h2>
+          <p class="lead">
+            의뢰를 정하기 전에 알아두실 점을 짧은 영상으로 정리했습니다.<br>
+            카드를 누르면 이 페이지에서 바로 재생됩니다.
+          </p>
+        </div>
+        <a class="shorts-channel" href="https://www.youtube.com/channel/UCs7Qh192m1C7WeRemXHxA0Q" target="_blank" rel="noopener">
+          @무영탐정 유튜브 채널
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="shorts-rail">
+      <div class="shorts-track" id="shortsTrack" tabindex="0" role="region" aria-label="유튜브 쇼츠 모음 · 가로로 넘겨 보세요">
+        <a class="s-card" href="https://www.youtube.com/shorts/AzDfZQO6eFg" data-video="AzDfZQO6eFg" data-title="유흥탐정 의뢰, 의뢰인도 범죄자가 됩니다" target="_blank" rel="noopener">
+          <img src="https://i.ytimg.com/vi/AzDfZQO6eFg/oar2.jpg" alt="쇼츠 — 유흥탐정 의뢰, 의뢰인도 범죄자가 됩니다" width="720" height="1280" loading="lazy" decoding="async">
+          <span class="s-scrim" aria-hidden="true"></span>
+          <span class="s-tag" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>SHORTS</span>
+          <span class="s-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="s-title">유흥탐정 의뢰,<br>의뢰인도 범죄자가 됩니다</span>
+        </a>
+        <a class="s-card" href="https://www.youtube.com/shorts/o15iyHp450g" data-video="o15iyHp450g" data-title="상간소송, 돈보다 두려운 것" target="_blank" rel="noopener">
+          <img src="https://i.ytimg.com/vi/o15iyHp450g/oar2.jpg" alt="쇼츠 — 상간소송, 돈보다 두려운 것" width="720" height="1280" loading="lazy" decoding="async">
+          <span class="s-scrim" aria-hidden="true"></span>
+          <span class="s-tag" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>SHORTS</span>
+          <span class="s-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="s-title">상간소송,<br>돈보다 두려운 것</span>
+        </a>
+        <a class="s-card" href="https://www.youtube.com/shorts/ciuyj8GkuFY" data-video="ciuyj8GkuFY" data-title="감정이 아닌 증거로 대응합니다" target="_blank" rel="noopener">
+          <img src="https://i.ytimg.com/vi/ciuyj8GkuFY/oar2.jpg" alt="쇼츠 — 감정이 아닌 증거로 대응합니다" width="720" height="1280" loading="lazy" decoding="async">
+          <span class="s-scrim" aria-hidden="true"></span>
+          <span class="s-tag" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>SHORTS</span>
+          <span class="s-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="s-title">감정이 아닌<br>증거로 대응합니다</span>
+        </a>
+        <a class="s-card" href="https://www.youtube.com/shorts/UcQ2JzwoNAU" data-video="UcQ2JzwoNAU" data-title="상간 사실을 떠들면 명예훼손이 됩니다" target="_blank" rel="noopener">
+          <img src="https://i.ytimg.com/vi/UcQ2JzwoNAU/oar2.jpg" alt="쇼츠 — 상간 사실을 떠들면 명예훼손이 됩니다" width="720" height="1280" loading="lazy" decoding="async">
+          <span class="s-scrim" aria-hidden="true"></span>
+          <span class="s-tag" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>SHORTS</span>
+          <span class="s-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="s-title">상간 사실을 떠들면<br>명예훼손이 됩니다</span>
+        </a>
+        <a class="s-card" href="https://www.youtube.com/shorts/ApXxOlfYFkA" data-video="ApXxOlfYFkA" data-title="혼자 차량 추적하면 실패하는 이유" target="_blank" rel="noopener">
+          <img src="https://i.ytimg.com/vi/ApXxOlfYFkA/oar2.jpg" alt="쇼츠 — 혼자 차량 추적하면 실패하는 이유" width="720" height="1280" loading="lazy" decoding="async">
+          <span class="s-scrim" aria-hidden="true"></span>
+          <span class="s-tag" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>SHORTS</span>
+          <span class="s-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="s-title">혼자 차량 추적하면<br>실패하는 이유</span>
+        </a>
+        <a class="s-card" href="https://www.youtube.com/shorts/7Aq5O3Xy6Tc" data-video="7Aq5O3Xy6Tc" data-title="가장 큰 조력자는 의뢰인입니다" target="_blank" rel="noopener">
+          <img src="https://i.ytimg.com/vi/7Aq5O3Xy6Tc/oar2.jpg" alt="쇼츠 — 가장 큰 조력자는 의뢰인입니다" width="720" height="1280" loading="lazy" decoding="async">
+          <span class="s-scrim" aria-hidden="true"></span>
+          <span class="s-tag" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>SHORTS</span>
+          <span class="s-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="s-title">가장 큰 조력자는<br>의뢰인입니다</span>
+        </a>
+        <a class="s-card" href="https://www.youtube.com/shorts/3xvH_azhUHM" data-video="3xvH_azhUHM" data-title="개인정보를 판 경찰의 최후" target="_blank" rel="noopener">
+          <img src="https://i.ytimg.com/vi/3xvH_azhUHM/oar2.jpg" alt="쇼츠 — 개인정보를 판 경찰의 최후" width="720" height="1280" loading="lazy" decoding="async">
+          <span class="s-scrim" aria-hidden="true"></span>
+          <span class="s-tag" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>SHORTS</span>
+          <span class="s-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="s-title">개인정보를 판<br>경찰의 최후</span>
+        </a>
+        <a class="s-card" href="https://www.youtube.com/shorts/UstOztrv_TA" data-video="UstOztrv_TA" data-title="위법성은 있으나 증거가 되는 회색지대" target="_blank" rel="noopener">
+          <img src="https://i.ytimg.com/vi/UstOztrv_TA/oar2.jpg" alt="쇼츠 — 위법성은 있으나 증거가 되는 회색지대" width="720" height="1280" loading="lazy" decoding="async">
+          <span class="s-scrim" aria-hidden="true"></span>
+          <span class="s-tag" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>SHORTS</span>
+          <span class="s-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="s-title">위법성은 있으나<br>증거가 되는 회색지대</span>
+        </a>
+      </div>
+      <button class="s-nav prev" type="button" data-shorts-prev aria-label="이전 쇼츠 보기" aria-controls="shortsTrack">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+      </button>
+      <button class="s-nav next" type="button" data-shorts-next aria-label="다음 쇼츠 보기" aria-controls="shortsTrack">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+
+    <div class="wrap">
+      <p class="shorts-foot"><span class="dotline" aria-hidden="true"></span>영상은 @무영탐정 유튜브 채널에서 전편을 보실 수 있습니다.</p>
+    </div>
+  </section>
+
   <!-- CONTACT -->
   <section class="section alt" id="contact" aria-labelledby="contactTitle">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="eyebrow">06 — 비공개 상담</span>
+        <span class="eyebrow">07 — 비공개 상담</span>
         <h2 id="contactTitle">말하기 어려운 일일수록<br>먼저 확인할 것이 있습니다</h2>
         <p class="lead">
           공개 댓글에는 상대방 실명과 구체적인 사연을 남기지 마세요.<br>
@@ -1275,6 +1499,14 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
   </div>
 </dialog>
 
+<!-- SHORTS MODAL -->
+<dialog class="shorts-modal" id="shortsModal" aria-label="쇼츠 재생기">
+  <div class="sm-frame">
+    <button class="sm-close" type="button" data-close-shorts aria-label="닫기">✕</button>
+    <div id="shortsVideo"></div>
+  </div>
+</dialog>
+
 <script>
 (function () {
   document.documentElement.classList.add('js');
@@ -1355,6 +1587,74 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
   });
   dlg.addEventListener('close', function () { if (lastFocus) lastFocus.focus(); });
+
+  /* shorts carousel + modal */
+  var sTrack = document.getElementById('shortsTrack');
+  var sPrev = document.querySelector('[data-shorts-prev]');
+  var sNext = document.querySelector('[data-shorts-next]');
+  if (sTrack && sPrev && sNext) {
+    var sStep = function () {
+      var card = sTrack.querySelector('.s-card');
+      if (!card) return Math.round(sTrack.clientWidth * 0.8);
+      var cs = window.getComputedStyle(sTrack);
+      var gap = parseFloat(cs.columnGap || cs.gap) || 14;
+      return Math.round((card.getBoundingClientRect().width + gap) * 2);
+    };
+    var sSync = function () {
+      var max = sTrack.scrollWidth - sTrack.clientWidth - 2;
+      sPrev.disabled = sTrack.scrollLeft <= 2;
+      sNext.disabled = sTrack.scrollLeft >= max;
+    };
+    sPrev.addEventListener('click', function () { sTrack.scrollBy({ left: -sStep(), behavior: 'smooth' }); });
+    sNext.addEventListener('click', function () { sTrack.scrollBy({ left: sStep(), behavior: 'smooth' }); });
+    sTrack.addEventListener('scroll', sSync, { passive: true });
+    window.addEventListener('resize', sSync);
+    sSync();
+  }
+
+  var sModal = document.getElementById('shortsModal');
+  var sVideo = document.getElementById('shortsVideo');
+  var sLastFocus = null;
+  function openShorts(id, title) {
+    if (!id) return;
+    sLastFocus = document.activeElement;
+    var frame = document.createElement('iframe');
+    frame.src = 'https://www.youtube.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&playsinline=1&modestbranding=1';
+    frame.title = (title ? title + ' — ' : '') + '무영 인텔리전스 쇼츠';
+    frame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+    frame.setAttribute('allowfullscreen', '');
+    frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    sVideo.innerHTML = '';
+    sVideo.appendChild(frame);
+    document.body.classList.add('no-scroll');
+    if (typeof sModal.showModal === 'function') { sModal.showModal(); } else { sModal.setAttribute('open', ''); }
+  }
+  function closeShorts() {
+    if (sModal.close) { sModal.close(); } else { sModal.removeAttribute('open'); sVideo.innerHTML = ''; document.body.classList.remove('no-scroll'); }
+  }
+  if (sModal) {
+    document.querySelectorAll('.s-card').forEach(function (card) {
+      card.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        openShorts(card.getAttribute('data-video'), card.getAttribute('data-title'));
+      });
+    });
+    document.querySelectorAll('[data-close-shorts]').forEach(function (btn) {
+      btn.addEventListener('click', closeShorts);
+    });
+    sModal.addEventListener('click', function (e) {
+      if (e.target === sModal) closeShorts();
+    });
+    sModal.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); closeShorts(); }
+    });
+    sModal.addEventListener('close', function () {
+      sVideo.innerHTML = '';
+      document.body.classList.remove('no-scroll');
+      if (sLastFocus && sLastFocus.focus) sLastFocus.focus();
+    });
+  }
 
   /* smooth anchor offset for fixed header */
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
