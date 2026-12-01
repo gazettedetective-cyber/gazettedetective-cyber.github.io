@@ -242,53 +242,6 @@ button{font-family:inherit}
 .band-item dd{margin:0;font-size:15px;color:var(--text-2);line-height:1.6;letter-spacing:-.01em}
 .band-item dd b{color:#F4F2EC;font-weight:500}
 
-/* ---------- director ---------- */
-.director{
-  padding:clamp(52px,6.5vw,88px) 0;border-bottom:1px solid var(--line-soft);
-  background:linear-gradient(180deg,rgba(212,175,55,.04),rgba(11,12,16,0) 46%);
-  scroll-margin-top:calc(var(--header-h) + 10px);
-}
-.director-grid{display:grid;grid-template-columns:minmax(0,352px) minmax(0,1fr);gap:clamp(26px,4.5vw,64px);align-items:center}
-.director-card{
-  margin:0;position:relative;padding:10px;border-radius:16px;
-  background:var(--panel);border:1px solid rgba(212,175,55,.30);
-  box-shadow:0 30px 70px rgba(0,0,0,.55);
-}
-.director-card::before{
-  content:"";position:absolute;left:18px;right:18px;top:0;height:1px;
-  background:linear-gradient(90deg,rgba(212,175,55,0),var(--gold),rgba(212,175,55,0));opacity:.7;
-}
-.director-photo{position:relative;aspect-ratio:4/5;border-radius:9px;overflow:hidden;background:#0E1015}
-.director-photo img{width:100%;height:100%;object-fit:cover;object-position:top center}
-.director-photo::after{
-  content:"";position:absolute;inset:0;border-radius:9px;pointer-events:none;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);
-  background:linear-gradient(180deg,rgba(11,12,16,0) 58%,rgba(11,12,16,.34) 100%);
-}
-.director-card figcaption{padding:15px 10px 8px;text-align:center;display:grid;gap:6px}
-.director-card figcaption b{font-family:var(--serif);font-size:16.5px;font-weight:600;color:#F6F4EE;letter-spacing:-.01em}
-.director-card figcaption span{font-size:12.5px;letter-spacing:.05em;color:#B99A44}
-.director-body .eyebrow{margin-bottom:18px}
-.director-body h2{
-  font-family:var(--serif);font-weight:600;color:#F6F4EE;
-  font-size:clamp(1.6rem,2.9vw,2.25rem);line-height:1.44;letter-spacing:-.02em;
-}
-.director-body .lead{margin-top:16px;color:var(--text-2);font-size:clamp(15.5px,1.1vw,17px);font-weight:300;line-height:1.9;max-width:56ch}
-.director-body .lead-sub{margin-top:7px}
-.director-facts{
-  margin:clamp(22px,2.4vw,30px) 0 0;padding:0;display:grid;gap:1px;
-  background:var(--line-soft);border:1px solid var(--line-soft);
-}
-.director-facts > div{display:grid;grid-template-columns:88px 1fr;gap:14px;align-items:baseline;background:var(--ink);padding:14px 16px}
-.director-facts dt{font-size:12px;letter-spacing:.14em;color:#A98C3C}
-.director-facts dd{margin:0;font-size:14.5px;line-height:1.7;color:var(--text-2);font-weight:300}
-.director-facts dd b{color:#F4F2EC;font-weight:500}
-.director-quote{
-  margin-top:clamp(20px,2.2vw,26px);padding:16px 18px;border-left:2px solid var(--gold);
-  background:linear-gradient(90deg,rgba(212,175,55,.07),rgba(212,175,55,0) 70%);
-  font-family:var(--serif);font-size:clamp(15px,1.3vw,17px);color:var(--gold-2);line-height:1.72;letter-spacing:-.01em;
-}
-
 /* ---------- sections ---------- */
 .section{padding:clamp(64px,9vw,116px) 0;border-bottom:1px solid var(--line-soft);position:relative;scroll-margin-top:calc(var(--header-h) + 10px)}
 .section.alt{background:var(--ink-2)}
@@ -388,60 +341,6 @@ button{font-family:inherit}
 .step h3{margin-top:9px;font-size:1.09rem;font-weight:500;color:#F4F2EC;line-height:1.55;letter-spacing:-.01em}
 .step p{margin-top:9px;font-size:14.2px;line-height:1.8;color:var(--text-2);font-weight:300;padding-right:4px}
 .steps-note{margin-top:clamp(24px,3vw,34px);padding-left:18px;border-left:1px solid rgba(212,175,55,.35);font-size:14.2px;line-height:1.85;color:var(--text-2);font-weight:300;max-width:70ch}
-
-/* ---------- pricing ---------- */
-.pricing-grid{margin-top:clamp(38px,5vw,58px);display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,4vw,56px)}
-.pricing-note{position:sticky;top:calc(var(--header-h) + 32px);align-self:start}
-.pricing-note h3{font-family:var(--serif);font-size:clamp(1.3rem,2.1vw,1.6rem);color:#F6F4EE;font-weight:600;line-height:1.5}
-.pricing-note p{margin-top:18px;font-size:15.5px;line-height:1.9;color:var(--text-2);font-weight:300}
-.pricing-note .stamp{
-  margin-top:26px;border:1px solid var(--line);padding:14px 16px;display:flex;gap:12px;align-items:flex-start;
-  background:rgba(212,175,55,.04);
-}
-.pricing-note .stamp svg{width:15px;height:15px;flex:0 0 auto;margin-top:3px;stroke:var(--gold);fill:none;stroke-width:1.4}
-.pricing-note .stamp span{font-size:13.8px;color:var(--gold-2);line-height:1.75}
-.rows{border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:minmax(120px,.8fr) 1.6fr;gap:clamp(14px,2.4vw,32px);padding:20px 2px;border-bottom:1px solid var(--line-soft)}
-.row dt{font-size:14.5px;color:var(--gold-2);font-weight:500;letter-spacing:-.01em;line-height:1.7}
-.row dd{margin:0;font-size:15.2px;color:var(--text-2);line-height:1.85;font-weight:300}
-.row dd b{color:#F4F2EC;font-weight:500}
-.row dd .ref{display:block;margin-top:6px;font-size:12.5px;color:#A98C3C;letter-spacing:.02em}
-.callout{
-  margin-top:26px;border-left:2px solid var(--gold);padding:16px 0 16px 20px;
-  font-size:15px;line-height:1.88;color:var(--muted);font-weight:300;
-}
-.callout b{color:#F4F2EC;font-weight:500}
-
-/* ---------- official channels ---------- */
-.chgrid{margin-top:clamp(38px,5vw,58px);display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.chcard{
-  position:relative;background:var(--panel);border:1px solid var(--line-soft);
-  padding:clamp(22px,2.4vw,30px);display:flex;flex-direction:column;
-  transition:border-color .3s,background .3s,transform .3s;
-}
-.chcard::before{
-  content:"";position:absolute;left:0;top:0;width:100%;height:1px;
-  background:linear-gradient(90deg,var(--gold),rgba(212,175,55,0));
-  opacity:.55;transition:opacity .3s;
-}
-.chcard:hover{border-color:rgba(212,175,55,.34);background:var(--panel-2)}
-.chcard:hover::before{opacity:1}
-.chcard .cico{
-  width:44px;height:44px;display:grid;place-items:center;
-  border:1px solid var(--line);background:rgba(212,175,55,.05);
-}
-.chcard .cico svg{width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:1.4}
-.chcard h3{margin-top:17px;font-family:var(--serif);font-size:1.24rem;font-weight:600;color:#F6F4EE;line-height:1.5;letter-spacing:-.015em}
-.chcard .handle{display:block;margin-top:6px;font-size:12px;letter-spacing:0;color:#B99A44;word-break:break-all}
-.chcard p{margin-top:15px;font-size:15px;line-height:1.86;color:var(--text-2);font-weight:300;flex:1 1 auto}
-.chcard .go{
-  margin-top:20px;display:inline-flex;align-items:center;gap:9px;align-self:flex-start;
-  border:1px solid rgba(212,175,55,.38);border-radius:2px;padding:11px 17px;
-  font-size:14px;font-weight:500;color:var(--gold-2);background:rgba(212,175,55,.03);
-  transition:background .22s,border-color .22s,color .22s;
-}
-.chcard:hover .go{border-color:var(--gold);background:rgba(212,175,55,.12);color:#fff}
-.chcard .go svg{width:14px;height:14px}
 
 /* ---------- shorts ---------- */
 .shorts{
@@ -682,6 +581,50 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
 .modal-body li::before{content:"·";position:absolute;left:2px;color:var(--gold-dim)}
 .modal-body .updated{margin-top:26px;font-size:12.5px;color:#7D838F}
 
+/* ---------- compact blocks (02 원칙·절차·비용) ---------- */
+.section--tight{padding:clamp(52px,6.5vw,88px) 0}
+.sub-head{
+  margin-top:clamp(34px,4vw,48px);padding-top:clamp(20px,2.2vw,26px);
+  border-top:1px solid var(--line-soft);display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+}
+.sub-tag{
+  flex:0 0 auto;font-size:11.5px;letter-spacing:.2em;color:var(--gold);
+  border:1px solid rgba(212,175,55,.34);padding:5px 10px;
+}
+.sub-head h3{font-family:var(--serif);font-size:clamp(1.14rem,1.7vw,1.32rem);font-weight:600;color:#F6F4EE;letter-spacing:-.01em;line-height:1.5}
+.principles--compact{margin-top:clamp(20px,2.4vw,28px)}
+.principles--compact .principle{padding:clamp(18px,2vw,24px) clamp(16px,1.8vw,22px)}
+.principles--compact .p-num{font-size:1.02rem;gap:10px}
+.principles--compact .principle h3{margin-top:11px;font-size:1rem;line-height:1.5}
+.principles--compact .principle p{margin-top:8px;font-size:13.8px;line-height:1.8}
+.oath-line{
+  margin-top:clamp(16px,2vw,22px);padding:14px 18px;border-left:2px solid var(--gold);
+  background:linear-gradient(90deg,rgba(212,175,55,.07),rgba(212,175,55,0) 70%);
+  font-family:var(--serif);font-size:clamp(15px,1.5vw,17px);color:var(--gold-2);letter-spacing:-.01em;
+}
+.steps--compact{margin-top:clamp(20px,2.4vw,28px)}
+.steps--compact .rail{height:26px;margin-bottom:14px}
+.steps--compact .num{font-size:11px}
+.steps--compact h3{margin-top:6px;font-size:1rem}
+.steps--compact p{margin-top:6px;font-size:13.6px;line-height:1.75}
+.facts{margin:clamp(20px,2.4vw,28px) 0 0;padding:0;display:grid;gap:1px;background:var(--line-soft);border:1px solid var(--line-soft)}
+.facts > div{display:grid;grid-template-columns:minmax(120px,.55fr) 1.45fr;gap:clamp(12px,2vw,26px);align-items:baseline;background:var(--ink-2);padding:15px 18px}
+.facts dt{font-size:13px;letter-spacing:.02em;color:var(--gold-2);font-weight:500;line-height:1.7}
+.facts dd{margin:0;font-size:14.4px;line-height:1.8;color:var(--text-2);font-weight:300}
+.facts dd b{color:#F4F2EC;font-weight:500}
+.facts-note{margin-top:14px;font-size:13px;line-height:1.8;color:var(--muted)}
+.ch-links{
+  margin-top:clamp(30px,4vw,44px);padding-top:clamp(20px,2.6vw,28px);border-top:1px solid var(--line-soft);
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+}
+.ch-links-label{margin-right:6px;font-size:11.5px;letter-spacing:.18em;color:var(--gold)}
+.ch-links a{
+  display:inline-flex;align-items:center;border:1px solid rgba(212,175,55,.32);border-radius:2px;
+  padding:10px 15px;font-size:13.8px;color:var(--gold-2);background:rgba(212,175,55,.03);
+  transition:background .2s,border-color .2s,color .2s;
+}
+.ch-links a:hover{border-color:var(--gold);background:rgba(212,175,55,.12);color:#fff}
+
 /* ---------- reveal ---------- */
 .js .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
 .js .reveal.in{opacity:1;transform:none}
@@ -692,18 +635,16 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
   .header-call{display:none}
   .menu-toggle{display:flex}
   .services{grid-template-columns:repeat(2,1fr)}
-  .chgrid{grid-template-columns:repeat(2,1fr)}
   .span-3,.span-2{grid-column:span 1}
   .services .card:last-child{grid-column:span 2}
   .steps{grid-template-columns:repeat(2,1fr);gap:28px 20px}
   .step .rail::before{right:0}
-  .pricing-grid,.contact-grid,.foot-top{grid-template-columns:1fr}
+  .contact-grid,.foot-top{grid-template-columns:1fr}
   .s-card{width:clamp(200px,24vw,238px)}
   .principles{grid-template-columns:repeat(2,1fr)}
   .band-list{grid-template-columns:repeat(2,1fr)}
   .band-item:nth-child(3){border-left:0;padding-left:0}
   .band-item{padding-top:20px;padding-bottom:20px}
-  .director-grid{grid-template-columns:minmax(0,288px) minmax(0,1fr);gap:32px}
 }
 @media (max-width:720px){
   :root{--header-h:64px}
@@ -719,7 +660,6 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
   .band-item{padding:16px 0;padding-left:14px}
   .band-item dd{font-size:14px}
   .services{grid-template-columns:1fr;gap:12px}
-  .chgrid{grid-template-columns:1fr;gap:12px}
   .services .card:last-child{grid-column:span 1}
   .limits{grid-template-columns:1fr}
   .principles{grid-template-columns:1fr}
@@ -735,20 +675,12 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
   .step .dot{left:9px;top:4px}
   .step .body{padding-top:0}
   .step .num{margin-top:2px}
-  .row{grid-template-columns:1fr;gap:6px;padding:16px 0}
   .field-row{grid-template-columns:1fr}
   .foot-info div{grid-template-columns:1fr;gap:2px}
   .foot-info dt{font-size:12px;letter-spacing:.06em}
   .foot-links{margin-top:20px;gap:10px 20px}
-  .pricing-note{position:static}
   .foot-bottom{flex-direction:column;align-items:flex-start}
   .form-card{padding:22px}
-  .director{padding:52px 0}
-  .director-grid{grid-template-columns:1fr;gap:30px}
-  .director-card{max-width:330px;margin:0 auto}
-  .director-body .eyebrow{margin-bottom:14px}
-  .director-facts > div{grid-template-columns:1fr;gap:3px;padding:13px 15px}
-  .director-facts dt{font-size:11.5px}
   .shorts{padding:clamp(48px,9vw,64px) 0 clamp(38px,7vw,50px)}
   .shorts-head{gap:14px}
   .shorts-head .lead{font-size:15.5px}
@@ -761,6 +693,9 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
   .s-card .s-play svg{width:16px;height:16px}
   .s-card .s-title{font-size:13.6px;left:11px;right:11px;bottom:10px}
   dialog.shorts-modal{width:min(92vw, calc(74vh * 0.5625))}
+  .sub-head{gap:10px}
+  .facts > div{grid-template-columns:1fr;gap:4px;padding:14px 16px}
+  .ch-links a{flex:1 1 auto;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -784,10 +719,7 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#services">분야안내</a>
-      <a href="#principles">원칙</a>
-      <a href="#process">절차</a>
-      <a href="#pricing">비용</a>
-      <a href="#channels">채널</a>
+      <a href="#principles">원칙·비용</a>
       <a href="#shorts">쇼츠</a>
       <a href="#contact">상담신청</a>
     </nav>
@@ -801,12 +733,9 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
   </div>
   <div class="mobile-menu" id="mobileMenu">
     <a href="#services">분야안내 <b>01</b></a>
-    <a href="#principles">원칙 <b>02</b></a>
-    <a href="#process">절차 <b>03</b></a>
-    <a href="#pricing">비용 <b>04</b></a>
-    <a href="#channels">공식채널 <b>05</b></a>
-    <a href="#shorts">쇼츠 <b>06</b></a>
-    <a href="#contact">상담신청 <b>07</b></a>
+    <a href="#principles">원칙·비용 <b>02</b></a>
+    <a href="#shorts">쇼츠 <b>03</b></a>
+    <a href="#contact">상담신청 <b>04</b></a>
     <a href="tel:01074867478">전화 연결 · 010-7486-7478 <b>☎</b></a>
   </div>
 </header>
@@ -858,42 +787,11 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
     </div>
   </section>
 
-  <!-- DIRECTOR -->
-  <section class="director" id="director" aria-labelledby="directorTitle">
-    <div class="wrap director-grid">
-      <figure class="director-card reveal">
-        <div class="director-photo">
-          <picture>
-            <source srcset="assets/director-portrait.webp" type="image/webp">
-            <img src="assets/director-portrait.jpg" alt="무영 인텔리전스 탐정 대표 프로필 사진" width="900" height="1258" loading="lazy" decoding="async">
-          </picture>
-        </div>
-        <figcaption>
-          <b>무영 인텔리전스 탐정</b>
-          <span>KCI 한국탐정연맹 5기 정회원</span>
-        </figcaption>
-      </figure>
-
-      <div class="director-body reveal">
-        <span class="eyebrow">대표자 소개</span>
-        <h2 id="directorTitle">말이 아니라<br>기록으로 증명합니다</h2>
-        <p class="lead">무영 인텔리전스 탐정은 (KCI한국탐정연맹중앙회) 소속 KCI&nbsp;한국탐정연맹 5기 정회원입니다.</p>
-        <p class="lead lead-sub">의뢰인의 상황을 먼저 듣고, 확인할 수 있는 것과 없는 것을 나눈 뒤 계약서에 적힌 범위 안에서만 움직입니다.</p>
-        <dl class="director-facts">
-          <div><dt>소속</dt><dd>(KCI한국탐정연맹중앙회)<br>KCI 한국탐정연맹 5기 정회원</dd></div>
-          <div><dt>거점</dt><dd>광주·전남 중심 · 동탄본부(KCI 한국탐정연맹) · 전국 출장 대응</dd></div>
-          <div><dt>계약</dt><dd>글로싸인 전자 위임계약 · 착수금 50% / 잔금 50%</dd></div>
-        </dl>
-        <p class="director-quote">확인되지 않은 일은 추측으로 채우지 않습니다. 기록에 남은 사실만 의뢰인에게 전달합니다.</p>
-      </div>
-    </div>
-  </section>
-
   <!-- SERVICES -->
   <section class="section" id="services" aria-labelledby="servicesTitle">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="eyebrow">01 — 전문 분야</span>
+        <span class="eyebrow">01 — 업무 분야</span>
         <h2 id="servicesTitle">다섯 가지 분야,<br>확인할 수 있는 것부터</h2>
         <p class="lead">
           의뢰인의 상황은 다르지만 확인하는 순서는 같습니다.<br>
@@ -981,83 +879,69 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
     </div>
   </section>
 
-  <!-- PRINCIPLES -->
-  <section class="section alt" id="principles" aria-labelledby="principlesTitle">
+  <!-- PRINCIPLES · PROCESS · PRICING -->
+  <section class="section alt section--tight" id="principles" aria-labelledby="principlesTitle">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="eyebrow">02 — 신뢰의 원칙</span>
-        <h2 id="principlesTitle">잘 찾는 것보다<br>지키는 것이 먼저입니다</h2>
+        <span class="eyebrow">02 — 원칙·절차·비용</span>
+        <h2 id="principlesTitle">지키는 것부터 정하고,<br>계약서대로 진행합니다</h2>
         <p class="lead">
-          무영 인텔리전스는 아래 여섯 가지 원칙을 벗어나지 않습니다.<br>
-          의뢰인이 나중에 곤란해질 수 있는 방법은 쓰지 않는다는 뜻입니다.
+          여섯 가지 원칙을 벗어나지 않고, 다섯 단계로 진행하며, 비용은 계약서에 적힌 그대로입니다.
         </p>
       </div>
 
-      <div class="principles">
+      <div class="sub-head reveal">
+        <span class="sub-tag">원칙</span>
+        <h3>확인된 사실만 남기고, 위법한 방법은 쓰지 않습니다</h3>
+      </div>
+
+      <div class="principles principles--compact">
         <div class="principle reveal">
           <span class="p-num">01</span>
-          <h3>명확한 증거수집을<br>목적으로 합니다.</h3>
-          <p>감정이 아니라 확인된 사실을 남기는 일이 조사의&nbsp;목적입니다.<br>무엇을 확인할지 먼저 합의하고,<br><span class="hl">그 범위 안에서만 조사합니다</span>.</p>
+          <h3>명확한 증거수집이 목적</h3>
+          <p>감정이 아니라 확인된 사실을 남깁니다. 무엇을 확인할지는 시작 전에 합의하고, 그 범위 안에서만 조사합니다.</p>
         </div>
-
         <div class="principle reveal">
           <span class="p-num">02</span>
-          <h3>증거수집 과정을<br>요청에 따라 실시간 제공합니다.</h3>
-          <p>확인이 끝난 시점마다 상황을 공유합니다.<br>현장 확인이 진행되는 동안에도<br>요청하시면 <span class="hl">그 내용을 바로 전달</span>해 드립니다.</p>
+          <h3>진행 상황을 실시간 공유</h3>
+          <p>확인이 끝난 시점마다 상황을 전합니다. 현장 확인 중에도 요청하시면 바로 알려 드립니다.</p>
         </div>
-
         <div class="principle reveal">
           <span class="p-num">03</span>
-          <h3>철저한 비밀을<br>보장합니다.</h3>
-          <p>상담 내용과 조사 기록은 제3자에게 알리지&nbsp;않습니다.<br><span class="hl">글로싸인 비대면 전자 위임계약</span>에<br>비밀유지 조항을 두어 문서로 남깁니다.</p>
+          <h3>비밀을 문서로 보장</h3>
+          <p>상담 내용과 조사 기록은 제3자에게 알리지 않습니다. 글로싸인 전자 위임계약에 비밀유지 조항을 둡니다.</p>
         </div>
-
         <div class="principle reveal">
           <span class="p-num">04</span>
-          <h3>철저한 보안의식을<br>강조합니다.</h3>
-          <p>자료는 지정된 경로로만 주고받고, 보관과 전달마다 열람 범위를 최소로 좁힙니다.<br><span class="hl">인도와 파기까지 같은 기준</span>으로 관리합니다.</p>
+          <h3>보안은 최소 열람으로</h3>
+          <p>자료는 지정된 경로로만 주고받고, 보관과 전달마다 열람 범위를 최소로 좁힙니다. 인도와 파기까지 같은 기준입니다.</p>
         </div>
-
         <div class="principle reveal">
           <span class="p-num">05</span>
-          <h3>철저한 윤리의식을<br>강조합니다.</h3>
-          <p>신용정보법·개인정보 보호법·통신비밀보호법·위치정보법을 준수합니다.<br><span class="hl">미행·위치추적·도청 같은 위법한 방법은 쓰지&nbsp;않습니다.</span></p>
+          <h3>법령 안에서만 움직입니다</h3>
+          <p>신용정보법·개인정보 보호법·통신비밀보호법·위치정보법을 준수합니다. 미행·위치추적·도청 같은 위법한 방법은 쓰지 않습니다.</p>
         </div>
-
         <div class="principle reveal">
           <span class="p-num">06</span>
-          <h3>사건 종료 후 개인정보는<br>그 즉시 파기합니다.</h3>
-          <p>업무 종료와 정산이 끝나면 보유 자료를 인도하거나 안전하게 파기합니다.<br>요청하시면 <span class="hl">폐기 사실을 서면으로 확인해&nbsp;드립니다</span>.</p>
+          <h3>종료 후 즉시 파기</h3>
+          <p>업무 종료와 정산이 끝나면 자료를 인도하거나 안전하게 파기하고, 요청하시면 폐기 사실을 서면으로 확인해 드립니다.</p>
         </div>
       </div>
 
-      <p class="principles-foot reveal">광주·전남을 중심으로 전국 출장 대응 · 동탄본부(KCI 한국탐정연맹) 거점에서 같은 원칙으로 일합니다.</p>
+      <p class="oath-line reveal">불법적인 사건은 의뢰받지 않습니다.</p>
 
-      <div class="principles-oath reveal">
-        <p>불법적인 사건은<br><span class="hl">의뢰받지 않습니다.</span></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROCESS -->
-  <section class="section" id="process" aria-labelledby="processTitle">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">03 — 진행 절차</span>
-        <h2 id="processTitle">상담에서 보고까지<br>다섯 단계</h2>
-        <p class="lead">
-          각 단계에서 무엇이 정해지고 무엇을 받으시는지 미리 알려 드립니다.<br>
-          중간에 비용이나 조건이 달라지는 일은 없습니다.
-        </p>
+      <div class="sub-head reveal">
+        <span class="sub-tag">절차</span>
+        <h3>상담에서 보고까지 다섯 단계</h3>
       </div>
 
-      <ol class="steps">
+      <ol class="steps steps--compact">
         <li class="step reveal">
           <span class="rail"><span class="dot"></span></span>
           <div class="body">
             <span class="num">STEP 01</span>
             <h3>비공개 상담</h3>
-            <p>전화 또는 상담 신청으로 상황을 듣습니다.<br>비공개 기초상담 무료이며,<br><span class="hl">그 외 심층상담 및 대면상담은 유료입니다.</span></p>
+            <p>전화 또는 상담 신청으로 상황을 듣습니다.</p>
           </div>
         </li>
         <li class="step reveal">
@@ -1065,7 +949,7 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
           <div class="body">
             <span class="num">STEP 02</span>
             <h3>범위·비용 확정</h3>
-            <p>확인 가능한 범위와 기간, 필요한 자료를 정리해 보수와 실비를 서면으로 안내합니다.</p>
+            <p>확인 가능한 범위와 기간, 보수와 실비를 서면으로 안내합니다.</p>
           </div>
         </li>
         <li class="step reveal">
@@ -1073,142 +957,40 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
           <div class="body">
             <span class="num">STEP 03</span>
             <h3>전자 위임계약</h3>
-            <p>글로싸인 표준 계약서로 업무 범위·비용·비밀유지를 문서에 남깁니다.<br>계약 시 <b class="hl">착수금 50%</b>.</p>
+            <p>글로싸인 표준 계약서로 범위·비용·비밀유지를 문서에 남깁니다. 계약 시 착수금 50%.</p>
           </div>
         </li>
         <li class="step reveal">
           <span class="rail"><span class="dot"></span></span>
           <div class="body">
             <span class="num">STEP 04</span>
-            <h3>합법 조사 · 상황 보고</h3>
-            <p>공개 정보와 적법한 현장 확인으로 진행하며, 정해진 주기로 상황을 보고합니다.<br>업무 개시 후 <b class="hl">잔금 50%</b>.</p>
+            <h3>합법 조사·보고</h3>
+            <p>공개 정보와 적법한 현장 확인으로 진행하고, 정해진 주기로 보고합니다.</p>
           </div>
         </li>
         <li class="step reveal">
           <span class="rail"><span class="dot"></span></span>
           <div class="body">
             <span class="num">STEP 05</span>
-            <h3>보고서 인도 · 자료 파기</h3>
-            <p>확인된 사실관계를 보고서로 인도하고, 보유 자료를 파기한 뒤 <span class="hl">서면으로 확인해 드립니다</span>.</p>
+            <h3>보고서 인도·파기</h3>
+            <p>확인된 사실을 보고서로 인도하고, 자료 파기 사실을 서면으로 확인해 드립니다.</p>
           </div>
         </li>
       </ol>
-      <p class="steps-note reveal">비공개 기초상담 무료 · <span class="hl">그 외 심층상담 및 대면상담 유료</span><br>안내한 보수는 계약서에 그대로 기재되며, 협의 없이 사후에 변경되지 않습니다.</p>
-    </div>
-  </section>
+      <p class="steps-note reveal">비공개 기초상담 무료 · <span class="hl">그 외 심층상담 및 대면상담 유료</span></p>
 
-  <!-- PRICING -->
-  <section class="section alt" id="pricing" aria-labelledby="pricingTitle">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">04 — 계약과 비용</span>
-        <h2 id="pricingTitle">계약서에 적힌 그대로,<br>나중에 달라지지 않습니다</h2>
+      <div class="sub-head reveal">
+        <span class="sub-tag">비용</span>
+        <h3>계약서에 적힌 그대로, 나중에 달라지지 않습니다</h3>
       </div>
 
-      <div class="pricing-grid">
-        <div class="pricing-note reveal">
-          <h3>총 보수는 범위가 정해진 뒤<br>서면으로 안내합니다</h3>
-          <p>
-            같은 분야라도 확인할 대상과 기간, 이동 거리에 따라 보수가 달라집니다.<br>
-            상담에서 범위가 확정되면 계약서 제3조에 총 보수와 착수금·잔금을 나누어 기재하고, 두 사람이 서명한 뒤에 진행합니다.
-          </p>
-          <div class="stamp">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5.5v6c0 5 3.4 9.3 8 10.5 4.6-1.2 8-5.5 8-10.5v-6L12 2Z"/><path d="m8.6 12 2.4 2.4 4.4-4.6"/></svg>
-            <span>표준 서식 <b>무영 인텔리전스 민간조사 위임계약서 v1.0</b><br>글로싸인 비대면 전자서명으로 체결합니다.</span>
-          </div>
-          <p class="callout">
-            <b class="hl">결과를 보장하지 않습니다.</b><br>민간조사는 법령이 허용한 범위의 사실확인 용역이며, 소송의 승패나 특정 결과를 약속하지 않습니다.<br>
-            대신 확인된 사실과 그 출처를 정리한 보고서를 드리고, 확인되지 않은 것은 확인되지 않았다고 적습니다.
-          </p>
-        </div>
-
-        <dl class="rows reveal">
-          <div class="row">
-            <dt>총 위임 보수</dt>
-            <dd>상담 후 업무 범위에 따라 확정합니다.<br>계약서에 총액을 기재합니다.<span class="ref">위임계약서 제3조 1항</span></dd>
-          </div>
-          <div class="row">
-            <dt>착수금 50%</dt>
-            <dd><b>계약 체결 시</b> 지급합니다.<span class="ref">위임계약서 제3조 2항</span></dd>
-          </div>
-          <div class="row">
-            <dt>잔금 50%</dt>
-            <dd><b>업무 개시 후 즉시</b> 지급합니다.<span class="ref">위임계약서 제3조 2항</span></dd>
-          </div>
-          <div class="row">
-            <dt>실비</dt>
-            <dd>숙박비 <b class="hl">1박 3만 원 이내</b>, 유료시설 이용료(사전 승인 시) 등 <b>사전에 합의된 항목만</b> 증빙에 따라 별도 정산합니다.<span class="ref">위임계약서 제3조 3항</span></dd>
-          </div>
-          <div class="row">
-            <dt>중도 해지<br>(업무 개시 전)</dt>
-            <dd>단순 변심으로 해지하는 경우 사전 준비·일정 확보 비용(총 보수의 <b class="hl">20%</b>)과 이미 발생한 실비를 공제한 뒤 정산합니다.<br>수임인 귀책 사유로 해지되면 <b class="hl">전액 반환</b>합니다.<span class="ref">위임계약서 제6조 2항</span></dd>
-          </div>
-          <div class="row">
-            <dt>중도 해지<br>(업무 개시 후)</dt>
-            <dd>진행 일수와 투입 인력, 발생 실비를 공제한 잔액을 정산합니다.<span class="ref">위임계약서 제6조 3항</span></dd>
-          </div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <!-- CHANNELS -->
-  <section class="section" id="channels" aria-labelledby="channelsTitle">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">05 — 공식 채널</span>
-        <h2 id="channelsTitle">상담 전에,<br>어떤 기준으로 일하는지부터</h2>
-        <p class="lead">
-          의뢰를 정하기 전에 무영 인텔리전스가 어떤 기준으로 일하는지 먼저 보시는 편이 좋습니다.<br>
-          네 곳의 공식 채널에서 사건 유형별 정리와 절차를 확인하실 수 있습니다.
-        </p>
-      </div>
-
-      <div class="chgrid">
-        <article class="chcard reveal">
-          <span class="cico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M7.5 9v6M12 9v6M7.5 12.5h4.5M16.5 9v6"/></svg></span>
-          <h3>네이버 블로그</h3>
-          <span class="handle">blog.naver.com/gazette_tamtam</span>
-          <p>사건 유형별 정리와 진행 절차를 글로 올립니다.<br>상담 전에 읽어 두시면 <span class="hl">확인 가능한 범위</span>를 훨씬 빠르게 잡으실 수 있습니다.</p>
-          <a class="go" href="https://m.blog.naver.com/gazette_tamtam" target="_blank" rel="noopener">
-            바로가기
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-        </article>
-
-        <article class="chcard reveal">
-          <span class="cico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1"/></svg></span>
-          <h3>인스타그램</h3>
-          <span class="handle">@detective_muyoung</span>
-          <p>현장과 절차의 핵심만 짧은 카드로 정리합니다.<br>새 소식은 <span class="hl">인스타그램에서 가장 먼저</span> 전합니다.</p>
-          <a class="go" href="https://www.instagram.com/detective_muyoung/" target="_blank" rel="noopener">
-            바로가기
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-        </article>
-
-        <article class="chcard reveal">
-          <span class="cico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="3.5"/><path d="m10.5 9.5 4.5 2.5-4.5 2.5z"/></svg></span>
-          <h3>유튜브</h3>
-          <span class="handle">YouTube · Shorts</span>
-          <p>의뢰 전에 알아두실 점을 짧은 영상으로 정리했습니다.<br>글보다 <span class="hl">영상이 편하시면</span> 여기서 시작하세요.</p>
-          <a class="go" href="https://www.youtube.com/channel/UCs7Qh192m1C7WeRemXHxA0Q" target="_blank" rel="noopener">
-            바로가기
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-        </article>
-
-        <article class="chcard reveal">
-          <span class="cico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21c-5 0-8-3.6-8-9s3-9 8-9c3.6 0 6 1.8 7 4.6"/><path d="M12.2 21c-2.6 0-4.2-1.4-4.2-3.4 0-2.2 1.9-3.6 5-3.6 3.6 0 6 1 6 3.2 0 2.6-2.5 3.8-6.8 3.8Z"/></svg></span>
-          <h3>스레드</h3>
-          <span class="handle">@detective_muyoung</span>
-          <p>판단 기준과 법령 해석을 한 줄씩 올립니다.<br>질문은 <span class="hl">실명 없이</span> 댓글로 남기셔도 됩니다.</p>
-          <a class="go" href="https://www.threads.net/@detective_muyoung" target="_blank" rel="noopener">
-            바로가기
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-        </article>
-      </div>
+      <dl class="facts facts--compact reveal">
+        <div><dt>계약서 외 추가 청구</dt><dd><b>없습니다.</b> 안내한 보수는 계약서 제3조에 기재되고, 협의 없이 사후에 바뀌지 않습니다.</dd></div>
+        <div><dt>계약 방식</dt><dd><b>글로싸인 비대면 전자 위임계약</b> · 표준 서식 v1.0</dd></div>
+        <div><dt>지급 조건</dt><dd><b>착수금 50%</b>(계약 시) / <b>잔금 50%</b>(업무 개시 후)</dd></div>
+        <div><dt>실비</dt><dd>숙박비 1박 3만 원 이내 등 <b>사전에 합의된 항목만</b> 증빙에 따라 별도 정산합니다.</dd></div>
+      </dl>
+      <p class="facts-note reveal">민간조사는 법령이 허용한 범위의 사실확인 용역이며, 소송의 승패나 특정 결과를 보장하지 않습니다.</p>
     </div>
   </section>
 
@@ -1217,7 +999,7 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
     <div class="wrap">
       <div class="shorts-head reveal">
         <div>
-          <span class="eyebrow">06 — 쇼츠</span>
+          <span class="eyebrow">03 — 쇼츠</span>
           <h2 id="shortsTitle">더 쉽고 빠르게, <span class="gold">SHORTS</span></h2>
           <p class="lead">
             의뢰를 정하기 전에 알아두실 점을 짧은 영상으로 정리했습니다.<br>
@@ -1307,7 +1089,7 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
   <section class="section alt" id="contact" aria-labelledby="contactTitle">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="eyebrow">07 — 비공개 상담</span>
+        <span class="eyebrow">04 — 비공개 상담</span>
         <h2 id="contactTitle">말하기 어려운 일일수록<br>먼저 확인할 것이 있습니다</h2>
         <p class="lead">
           공개 댓글에는 상대방 실명과 구체적인 사연을 남기지 마세요.<br>
@@ -1398,6 +1180,14 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
           </form>
         </div>
       </div>
+
+      <div class="ch-links reveal" aria-label="공식 채널">
+        <span class="ch-links-label">공식 채널</span>
+        <a href="https://m.blog.naver.com/gazette_tamtam" target="_blank" rel="noopener">네이버 블로그</a>
+        <a href="https://www.instagram.com/detective_muyoung/" target="_blank" rel="noopener">인스타그램</a>
+        <a href="https://www.threads.net/@detective_muyoung" target="_blank" rel="noopener">스레드</a>
+        <a href="https://www.youtube.com/channel/UCs7Qh192m1C7WeRemXHxA0Q" target="_blank" rel="noopener">유튜브</a>
+      </div>
     </div>
   </section>
 </main>
@@ -1434,7 +1224,7 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
         </div>
         <div class="foot-links">
           <a href="#services">분야안내</a>
-          <a href="#pricing">비용 기준</a>
+          <a href="#principles">원칙·비용</a>
           <button type="button" data-open-privacy>개인정보처리방침</button>
           <a href="https://m.blog.naver.com/gazette_tamtam" target="_blank" rel="noopener">블로그</a>
         </div>
