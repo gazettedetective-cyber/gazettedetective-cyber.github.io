@@ -726,7 +726,8 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
   body{font-size:16.5px;line-height:1.8}
   .hero{padding-top:calc(var(--header-h) + 44px)}
   .hero-mark{left:-30%;top:62%;width:78vw;opacity:.045}
-  .hero-portrait{max-width:150px;margin-top:6px}
+  /* 사진을 약간 아래로 내려 無影~슬로건 라인과 높이를 맞춘다(레이아웃 높이는 그대로) */
+  .hero-portrait{max-width:150px;margin-top:6px;position:relative;top:20px}
   .portrait-media{aspect-ratio:3/4}
   .portrait-caption{left:0;right:0;bottom:0;padding:0 6px 8px}
   .portrait-name{font-size:14px}
@@ -798,7 +799,7 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
       <img src="assets/logo-shield.png" alt="" width="26" height="32">
       <span class="brand-text">
         <strong>무영 인텔리전스 탐정</strong>
-        <em style="letter-spacing:.05em;font-size:11.5px">(KCI한국탐정연맹중앙회)</em>
+        <em>(KCI한국탐정연맹중앙회)</em>
       </span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
@@ -832,7 +833,7 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
     <div class="wrap hero-grid">
       <span class="hero-eyebrow">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2 4 5.5v6c0 5 3.4 9.3 8 10.5 4.6-1.2 8-5.5 8-10.5v-6L12 2Z"/><path d="m8.6 12 2.4 2.4 4.4-4.6"/></svg>
-        (KCI한국탐정연맹중앙회)<span class="badge-sub"> · 합법 사실확인 전문</span>
+        합법 사실확인 전문<span class="badge-sub"> · KCI 제5기 정회원</span>
       </span>
 
       <h1 class="hero-title" id="heroTitle">
