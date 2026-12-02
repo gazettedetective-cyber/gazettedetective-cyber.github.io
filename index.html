@@ -245,10 +245,7 @@ button{font-family:inherit}
 .portrait-caption{
   position:absolute;left:0;right:0;bottom:0;z-index:2;
   padding:0 18px 14px;text-align:center;
-}
-.portrait-caption::before{
-  content:"";position:absolute;inset:-26% -14% -12%;z-index:-1;pointer-events:none;
-  background:radial-gradient(64% 72% at 50% 100%,rgba(8,9,13,.90) 0%,rgba(8,9,13,.62) 52%,rgba(8,9,13,.24) 76%,transparent 88%);
+  text-shadow:0 1px 8px rgba(6,7,10,.9),0 0 22px rgba(6,7,10,.7);
 }
 .portrait-label{
   display:block;font-size:9.5px;letter-spacing:.34em;color:var(--gold);opacity:.9;margin-bottom:8px;
@@ -739,6 +736,7 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
   .portrait-name{font-size:14px}
   .portrait-name span{font-size:.78em;margin-left:1px}
   .portrait-role{font-size:9px;line-height:1.45;margin-top:4px}
+  .portrait-role span+span{display:none}
   .portrait-role span{display:block}
   .portrait-role span+span::before{content:none}
   .hero-eyebrow{font-size:13.5px;padding:11px 15px;letter-spacing:.02em}
