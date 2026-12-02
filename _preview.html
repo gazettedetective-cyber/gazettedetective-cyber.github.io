@@ -12,7 +12,10 @@
 </style>
 </head>
 <body>
-<iframe id="d" src="/?pv=desk" title="desktop preview"></iframe>
-<iframe id="m" src="/?pv=mob" title="mobile preview"></iframe>
+<iframe id="d" data-src="/" title="desktop preview"></iframe>
+<iframe id="m" data-src="/" title="mobile preview"></iframe>
+<script>
+document.querySelectorAll('iframe').forEach(function(f){f.src=f.dataset.src+'?cb='+Date.now();});
+</script>
 </body>
 </html>
