@@ -296,7 +296,11 @@ button{font-family:inherit}
 .btn-gold:hover{background:var(--gold-2)}
 .btn-outline{border-color:rgba(212,175,55,.38);color:var(--gold-2);background:rgba(212,175,55,.03)}
 .btn-outline:hover{border-color:var(--gold);background:rgba(212,175,55,.10);color:#fff}
-.hero-note{margin-top:22px;font-size:14px;color:var(--muted);letter-spacing:-.005em}
+.hero-note{margin-top:22px;font-size:14px;color:var(--muted);letter-spacing:-.005em;line-height:1.8}
+.hero-note > span{display:block}
+.hero-note .hn-sub{margin-top:5px;font-size:13.2px;color:#7D838F}
+.btn-num{font-weight:600;letter-spacing:.01em}
+.btn-call svg{width:16px;height:16px}
 
 /* ---------- credential band ---------- */
 .band{border-bottom:1px solid var(--line-soft);background:var(--ink-2)}
@@ -588,6 +592,10 @@ body.no-scroll{overflow:hidden}
 }
 .submit:hover{background:var(--gold-2)}
 .form-foot{margin-top:13px;font-size:12.8px;color:#7D838F;line-height:1.75}
+.form-easy{display:inline-block;margin-bottom:8px;padding:3px 9px;border:1px solid rgba(212,175,55,.45);border-radius:2px;color:var(--gold-2);font-size:12px;font-weight:600;letter-spacing:.06em}
+.opt{color:var(--muted);font-size:12px;letter-spacing:0}
+.field-hint{margin-top:7px;font-size:12.6px;color:#7D838F;line-height:1.6}
+.consent-detail{display:block;margin-top:3px;font-size:12.5px;color:#7D838F;line-height:1.65}
 
 /* ---------- footer ---------- */
 .site-footer{background:#08090C;padding:clamp(48px,6vw,72px) 0 34px;border-top:1px solid var(--line-soft)}
@@ -745,7 +753,8 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
   .badge-sub{display:none}
   .hero-lede strong{display:block;margin-top:8px;text-wrap:balance}
   .hero-title .hanja{font-size:clamp(3rem,15vw,4.2rem)}
-  .hero-actions .btn{flex:1 1 auto}
+  .hero-actions{flex-direction:column;align-items:stretch;gap:10px;margin-top:clamp(24px,5vw,32px)}
+  .hero-actions .btn{width:100%;padding:17px 18px;font-size:16px}
   .band-list{grid-template-columns:1fr 1fr}
   .band-item{padding:16px 0;padding-left:14px}
   .band-item dd{font-size:14px}
@@ -786,6 +795,24 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
   .sub-head{gap:10px}
   .facts > div{grid-template-columns:1fr;gap:4px;padding:14px 16px}
   .ch-links a{flex:1 1 auto;justify-content:center}
+}
+/* ---------- mobile sticky CTA ---------- */
+.mbar{display:none}
+@media (max-width:720px){
+  body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+  .mbar{
+    display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;
+    padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+    background:rgba(11,12,16,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    border-top:1px solid rgba(212,175,55,.3);
+  }
+  .mbar a{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;border-radius:2px;
+    font-size:15px;font-weight:600;letter-spacing:-.01em;text-decoration:none}
+  .mbar a svg{width:16px;height:16px;flex:0 0 auto}
+  .mbar{transition:transform .22s ease}
+  .mbar.is-hidden{transform:translateY(112%)}
+  .mbar .mbar-call{background:var(--gold);color:#0B0C10;font-weight:700}
+  .mbar .mbar-form{border:1px solid rgba(212,175,55,.42);color:var(--gold-2);background:rgba(212,175,55,.05)}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -867,16 +894,16 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
       </p>
 
       <div class="hero-actions">
-        <a class="btn btn-gold" href="#consult">
+        <a class="btn btn-gold btn-call" href="tel:01074867478">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+          전화 상담 <span class="btn-num">010-7486-7478</span>
+        </a>
+        <a class="btn btn-outline" href="#consult">
           비공개 상담 신청
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <a class="btn btn-outline" href="tel:01074867478">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
-          010-7486-7478
-        </a>
       </div>
-      <p class="hero-note">비공개 기초상담 무료<br><span class="hl">그 외 심층상담 및 대면상담 유료</span></p>
+      <p class="hero-note"><span>비공개 기초상담 무료 · <span class="hl">그 외 심층상담 및 대면상담 유료</span></span><span class="hn-sub">신청서는 3칸이면 끝납니다 · 문자·오픈카톡도 가능</span></p>
     </div>
   </section>
 
@@ -1229,54 +1256,34 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
 
         <div class="form-card reveal" id="consult">
           <h3>비공개 상담 신청</h3>
-          <p>아래 내용은 담당 탐정의 메일로만 전달됩니다.<br>공개되지 않습니다.</p>
+          <p><b class="form-easy">3칸 · 30초</b><br>성함은 실명이 아니어도 됩니다. 적어주신 내용은 담당 탐정의 메일로만 전달되고 공개되지 않습니다.</p>
           <form action="https://formsubmit.co/gazette.detective@gmail.com" method="POST" id="consultForm">
             <input type="hidden" name="_subject" value="[무영인텔리전스] 홈페이지 비공개 상담 신청">
             <input type="hidden" name="_captcha" value="false">
             <input type="hidden" name="_template" value="table">
             <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
 
-            <div class="field-row">
-              <div class="field">
-                <label for="f-name">성함<span class="req">*</span></label>
-                <input id="f-name" name="성함" type="text" autocomplete="name" placeholder="홍길동" required>
-              </div>
-              <div class="field">
-                <label for="f-tel">연락처<span class="req">*</span></label>
-                <input id="f-tel" name="연락처" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required>
-              </div>
+            <div class="field">
+              <label for="f-name">성함 또는 닉네임 <span class="opt">(선택)</span></label>
+              <input id="f-name" name="성함" type="text" autocomplete="name" placeholder="실명이 아니어도 됩니다">
             </div>
 
-            <div class="field-row">
-              <div class="field">
-                <label for="f-email">이메일</label>
-                <input id="f-email" name="이메일" type="email" autocomplete="email" placeholder="답변 받으실 메일 (선택)">
-              </div>
-              <div class="field">
-                <label for="f-field">문의 분야</label>
-                <select id="f-field" name="문의 분야">
-                  <option value="선택 안 함">선택해 주세요</option>
-                  <option value="외도·상간 사실관계 확인">외도·상간 사실관계 확인</option>
-                  <option value="실종자·연락두절 소재 파악">실종자·연락두절 소재 파악</option>
-                  <option value="사기·잠적 사실관계 확인">사기·잠적 사실관계 확인</option>
-                  <option value="기업 내부 비리·횡령">기업 내부 비리·횡령</option>
-                  <option value="해외도피 관련 사실확인">해외도피 관련 사실확인</option>
-                  <option value="그 외">그 외</option>
-                </select>
-              </div>
+            <div class="field">
+              <label for="f-tel">연락처<span class="req">*</span></label>
+              <input id="f-tel" name="연락처" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required>
+              <p class="field-hint">전화가 어려우면 문자로 남겨주셔도 됩니다.</p>
             </div>
 
             <div class="field">
               <label for="f-msg">상담 내용<span class="req">*</span></label>
-              <textarea id="f-msg" name="상담 내용" placeholder="확인하고 싶은 사실과 지금 상황을 간단히 적어 주세요. 상대방의 실명은 적지 않으셔도 됩니다." required></textarea>
+              <textarea id="f-msg" name="상담 내용" rows="3" placeholder="확인하고 싶은 일과 지금 상황을 한두 줄로 적어주세요. 상대방 실명은 적지 않으셔도 됩니다." required></textarea>
             </div>
 
             <div class="consent">
               <input id="f-agree" name="개인정보 수집·이용 동의" type="checkbox" value="동의함" required>
               <label for="f-agree">
-                <b>개인정보 수집·이용에 동의합니다.</b><span class="req">*</span><br>
-                수집 항목: 성함, 연락처, 이메일, 상담 내용 / 목적: 상담 회신 및 의뢰 진행 / 보유 기간: 상담 종료 후 3개월 이내 파기.
-                <a href="#privacy" data-open-privacy>개인정보처리방침</a>에서 자세히 확인하실 수 있습니다.
+                <b>개인정보 수집·이용에 동의합니다.</b><span class="req">*</span>
+                <span class="consent-detail">연락처와 상담 내용은 회신 목적으로만 쓰고, 상담 종료 후 3개월 안에 파기합니다. <a href="#privacy" data-open-privacy>자세히</a></span>
               </label>
             </div>
 
@@ -1343,6 +1350,18 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
   </div>
 </footer>
 
+<!-- MOBILE STICKY CTA -->
+<div class="mbar" aria-label="빠른 상담">
+  <a class="mbar-call" href="tel:01074867478">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+    전화 상담
+  </a>
+  <a class="mbar-form" href="#consult">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+    비공개 상담 신청
+  </a>
+</div>
+
 <!-- PRIVACY MODAL -->
 <dialog class="modal" id="privacy" aria-labelledby="privacyTitle">
   <div class="modal-head">
@@ -1354,7 +1373,7 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
 
     <h3>1. 수집하는 개인정보 항목과 방법</h3>
     <ul>
-      <li>상담 신청 시: 성함, 연락처, 이메일(선택), 문의 내용</li>
+      <li>상담 신청 시: 성함 또는 닉네임(선택), 연락처, 상담 내용</li>
       <li>수집 방법: 홈페이지 상담 신청 폼, 전화, 문자, 오픈카톡</li>
       <li>위임계약 체결 시: 계약서에 기재된 위임인 정보(성명, 생년월일, 연락처, 주소)</li>
     </ul>
@@ -1550,6 +1569,15 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
       document.body.classList.remove('no-scroll');
       if (sLastFocus && sLastFocus.focus) sLastFocus.focus();
     });
+  }
+
+  /* hide sticky CTA while the consult form itself is on screen */
+  var mbar = document.querySelector('.mbar');
+  var consultEl = document.getElementById('consult');
+  if (mbar && consultEl && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { mbar.classList.toggle('is-hidden', en.isIntersecting); });
+    }, { rootMargin: '0px 0px -18% 0px', threshold: 0 }).observe(consultEl);
   }
 
   /* smooth anchor offset for fixed header */
