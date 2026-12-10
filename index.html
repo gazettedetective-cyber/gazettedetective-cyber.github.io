@@ -104,6 +104,15 @@ body{
   letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden;
   word-break:keep-all;overflow-wrap:break-word;
 }
+/* ---------- 본문 복사 방지 (입력칸·전화/메일 링크는 예외) ---------- */
+body{
+  -webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+  -webkit-touch-callout:none;
+}
+input,textarea,select,option,[contenteditable],[contenteditable="true"],a[href^="tel:"],a[href^="mailto:"]{
+  -webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text;
+  -webkit-touch-callout:default;
+}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 h1,h2,h3,h4{margin:0;font-weight:400;line-height:1.35;letter-spacing:-.02em}
@@ -1613,12 +1622,11 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
         <div class="form-card reveal" id="consult">
           <h3>비공개 상담 신청</h3>
           <p><b class="form-easy">3칸 · 30초</b><br>성함은 실명이 아니어도 됩니다. 적어주신 내용은 담당 탐정의 메일로만 전달되고 공개되지 않습니다.</p>
-          <form action="https://formsubmit.co/help@muyoung.co.kr" method="POST" id="consultForm">
-            <input type="hidden" name="_subject" value="[무영인텔리전스] 홈페이지 비공개 상담 신청">
-            <input type="hidden" name="_cc" value="gazette.detective@gmail.com">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_template" value="table">
-            <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+          <form action="https://api.web3forms.com/submit" method="POST" id="consultForm">
+            <input type="hidden" name="access_key" value="7ca6bff4-0cdd-4e47-9ed4-b55bf9353540">
+            <input type="hidden" name="subject" value="[무영인텔리전스] 홈페이지 비공개 상담 신청">
+            <input type="hidden" name="from_name" value="무영인텔리전스 홈페이지">
+            <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
 
             <div class="field">
               <label for="f-name">성함 또는 닉네임 <span class="opt">(선택)</span></label>
@@ -2125,7 +2133,7 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
       try { ctl = new AbortController(); } catch (err) { ctl = null; }
       var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 22000);
 
-      fetch('https://formsubmit.co/ajax/help@muyoung.co.kr', {
+      fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Accept': 'application/json' },
         body: body,
@@ -2165,6 +2173,28 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
       });
     }
   }
+
+  /* ---------- 본문 복사 방지 (입력칸·전화/메일 링크는 예외) ---------- */
+  (function () {
+    var FIELD = 'input, textarea, select, option, [contenteditable], [contenteditable="true"], a[href^="tel:"], a[href^="mailto:"]';
+    var inField = function (el) {
+      try { return !!(el && el.closest && el.closest(FIELD)); } catch (err) { return false; }
+    };
+    var stop = function (e) {
+      if (inField(e.target)) return;
+      e.preventDefault();
+      return false;
+    };
+    ['contextmenu', 'copy', 'cut', 'selectstart'].forEach(function (type) {
+      document.addEventListener(type, stop, true);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+      var k = (e.key || '').toLowerCase();
+      if (k === 'u' || k === 's') { e.preventDefault(); return; }
+      if (k === 'c' && !inField(e.target)) { e.preventDefault(); }
+    }, true);
+  })();
 
   /* hide sticky CTA while the consult form itself is on screen */
   var mbar = document.querySelector('.mbar');
