@@ -305,64 +305,90 @@ button{font-family:inherit}
 .btn-num{font-weight:600;letter-spacing:.01em}
 .btn-call svg{width:16px;height:16px}
 
-/* ---------- hero scene motion (01·02·03 자동 전환) ---------- */
+/* ---------- hero scene motion (01·02·03 시네마틱 크로스디졸브) ---------- */
 /* 좌측 문구만 3장면으로 교대한다. 사진·CTA·안내문은 흐름에서 고정.
    세 장면을 같은 그리드 셀에 겹쳐 두므로 슬라이드 높이는 항상 가장 긴 장면 기준으로 고정된다(CLS 없음). */
-.hero{--scn-ease:cubic-bezier(.22,.7,.2,1)}
+.hero{--scn-ease:cubic-bezier(.22,1,.36,1);--scn-ease-fade:cubic-bezier(.22,.9,.32,1);--scn-ease-in:cubic-bezier(.16,1,.3,1)}
 .hero-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.hero-bg-l{position:absolute;inset:-12%;opacity:0;transition:opacity 1.5s ease;will-change:opacity,transform}
+.hero-bg-l{
+  position:absolute;inset:-14%;opacity:0;
+  transition:opacity 1.4s cubic-bezier(.22,1,.36,1);
+  will-change:opacity,transform;backface-visibility:hidden;
+}
+/* 장면별 팔레트 — 01 다크 골드·웜 앰버 / 02 딥 미드나잇 블루·실버 림라이트 / 03 다크 브론즈·골드 스윕 */
 .hero-bg-l.l1{
   background:
-    radial-gradient(50% 46% at 76% 24%, rgba(212,175,55,.125), rgba(212,175,55,.04) 46%, transparent 72%),
-    radial-gradient(40% 38% at 10% 86%, rgba(212,175,55,.04), transparent 66%);
-  animation:heroBgA 26s ease-in-out infinite alternate;
+    radial-gradient(56% 50% at 74% 20%, rgba(226,176,74,.20), rgba(168,116,38,.075) 44%, transparent 72%),
+    radial-gradient(44% 42% at 8% 90%, rgba(236,178,86,.12), transparent 66%),
+    radial-gradient(66% 58% at 46% 112%, rgba(126,78,22,.18), transparent 72%),
+    linear-gradient(152deg, rgba(54,38,12,.62) 0%, rgba(26,19,9,.40) 40%, rgba(10,10,13,0) 74%);
+  animation:heroBgA 30s ease-in-out infinite alternate;
 }
 .hero-bg-l.l2{
   background:
-    radial-gradient(52% 46% at 30% 20%, rgba(212,175,55,.11), rgba(206,186,140,.035) 48%, transparent 74%),
-    radial-gradient(46% 42% at 94% 82%, rgba(126,150,192,.06), transparent 68%);
-  animation:heroBgB 32s ease-in-out infinite alternate;
+    radial-gradient(54% 48% at 24% 16%, rgba(104,136,198,.22), rgba(64,94,152,.085) 46%, transparent 72%),
+    radial-gradient(46% 44% at 94% 76%, rgba(158,178,212,.13), rgba(120,146,186,.04) 52%, transparent 68%),
+    radial-gradient(70% 62% at 44% 114%, rgba(20,34,64,.55), transparent 74%),
+    linear-gradient(146deg, rgba(12,22,44,.74) 0%, rgba(9,15,28,.46) 42%, rgba(8,9,12,0) 78%);
+  animation:heroBgB 36s ease-in-out infinite alternate;
 }
 .hero-bg-l.l3{
   background:
-    radial-gradient(56% 50% at 48% 102%, rgba(212,175,55,.115), rgba(212,175,55,.03) 46%, transparent 72%),
-    radial-gradient(38% 36% at 88% 6%, rgba(238,238,244,.04), transparent 64%);
-  animation:heroBgC 29s ease-in-out infinite alternate;
+    radial-gradient(52% 46% at 62% 94%, rgba(206,146,62,.20), rgba(126,84,32,.065) 46%, transparent 72%),
+    radial-gradient(40% 36% at 88% 6%, rgba(244,228,190,.09), transparent 64%),
+    radial-gradient(58% 52% at 20% 46%, rgba(150,104,44,.10), transparent 70%),
+    linear-gradient(118deg, rgba(60,38,16,.60) 0%, rgba(32,22,11,.42) 36%, rgba(8,8,11,0) 72%);
+  animation:heroBgC 33s ease-in-out infinite alternate;
 }
+/* 대각선 빛줄기(sheen) — 장면마다 아주 느리게 화면을 훑고 지나간다 */
+.hero-bg-l::before{
+  content:"";position:absolute;inset:-26%;pointer-events:none;
+  background:linear-gradient(104deg, transparent 36%, rgba(255,242,214,.055) 46%, rgba(255,252,240,.028) 51%, transparent 62%);
+  transform:translate3d(-24%,0,0);
+  animation:heroSheen 44s linear infinite;
+  will-change:transform;
+}
+.hero-bg-l.l2::before{
+  background:linear-gradient(104deg, transparent 36%, rgba(214,230,255,.062) 46%, rgba(240,248,255,.03) 51%, transparent 62%);
+  animation-duration:52s;animation-delay:-14s;
+}
+.hero-bg-l.l3::before{
+  background:linear-gradient(116deg, transparent 34%, rgba(255,226,168,.065) 45%, rgba(255,248,232,.03) 51%, transparent 63%);
+  animation-duration:48s;animation-delay:-26s;
+}
+@keyframes heroSheen{0%{transform:translate3d(-24%,0,0)}100%{transform:translate3d(24%,0,0)}}
 .hero[data-scene="1"] .hero-bg-l.l1,
 .hero[data-scene="2"] .hero-bg-l.l2,
 .hero[data-scene="3"] .hero-bg-l.l3{opacity:1}
-@keyframes heroBgA{
-  0%{transform:scale(1.02) translate3d(-1.5%,1.5%,0)}
-  100%{transform:scale(1.1) translate3d(2.5%,-2.5%,0)}
-}
-@keyframes heroBgB{
-  0%{transform:scale(1.09) translate3d(2%,1%,0)}
-  100%{transform:scale(1.01) translate3d(-2%,-2%,0)}
-}
-@keyframes heroBgC{
-  0%{transform:scale(1.03) translate3d(1%,-1%,0)}
-  100%{transform:scale(1.12) translate3d(-2.5%,1.5%,0)}
-}
+/* Ken Burns — 아주 느린 줌과 팬. 장면마다 방향을 달리해 이어질 때 같은 움직임이 반복되지 않게 한다 */
+@keyframes heroBgA{0%{transform:scale(1.04) translate3d(-1.6%,1.8%,0)}100%{transform:scale(1.15) translate3d(2.8%,-2.6%,0)}}
+@keyframes heroBgB{0%{transform:scale(1.13) translate3d(2.4%,1.2%,0)}100%{transform:scale(1.02) translate3d(-2.4%,-2.2%,0)}}
+@keyframes heroBgC{0%{transform:scale(1.03) translate3d(1.2%,-1.4%,0)}100%{transform:scale(1.14) translate3d(-2.8%,1.8%,0)}}
 
 /* 엠블럼: 아주 느린 패닝 + 줌 */
-.hero-mark{animation:heroMarkDrift 34s ease-in-out infinite alternate}
+.hero-mark{animation:heroMarkDrift 38s ease-in-out infinite alternate}
 @keyframes heroMarkDrift{
   0%{transform:translate3d(0,-50%,0) scale(1) rotate(-.5deg)}
   100%{transform:translate3d(3.2%,calc(-50% - 12px),0) scale(1.06) rotate(.5deg)}
 }
 
-/* 장면 스택 — 겹쳐 쌓되 교대 시 짧게 페이드 */
+/* 장면 스택 — 겹쳐 쌓고, 나가는 쪽은 0.55s에 걸쳐 위로 살짝 떠오르며 사라진다.
+   들어오는 쪽은 아래(18px)에서 0.95s에 걸쳐 스르륵 올라오며 나타난다(장면별 0.15~0.28s 시차). */
 .hero-badges,.hero-ledes{display:grid;align-items:start}
 .hero-title{display:grid;align-items:start}
 .hero-badges>*,.hero-ledes>*,.hero-title>.hero-scene{
   grid-area:1/1;min-width:0;
-  opacity:0;visibility:hidden;transform:translateY(13px);
-  transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s;
+  opacity:0;visibility:hidden;transform:translateY(18px);
+  transition:opacity .55s var(--scn-ease-fade),transform .55s var(--scn-ease-fade),visibility 0s linear .55s;
+  will-change:opacity,transform;
 }
-.hero-badges{--scn-delay:.12s}
-.hero-title{--scn-delay:.18s}
-.hero-ledes{--scn-delay:.26s}
+.hero-badges>*.is-out,.hero-ledes>*.is-out,.hero-title>.hero-scene.is-out{
+  opacity:0;transform:translateY(-8px);
+  transition:opacity .55s var(--scn-ease-fade),transform .55s var(--scn-ease-fade),visibility 0s linear .55s;
+}
+.hero-badges{--scn-delay:.15s}
+.hero-title{--scn-delay:.2s}
+.hero-ledes{--scn-delay:.28s}
 .hero[data-scene="1"] .hero-badges>*:nth-child(1),
 .hero[data-scene="2"] .hero-badges>*:nth-child(2),
 .hero[data-scene="3"] .hero-badges>*:nth-child(3),
@@ -373,10 +399,10 @@ button{font-family:inherit}
 .hero[data-scene="2"] .hero-ledes>*:nth-child(2),
 .hero[data-scene="3"] .hero-ledes>*:nth-child(3){
   opacity:1;visibility:visible;transform:none;
-  transition:opacity .85s var(--scn-ease) var(--scn-delay),transform .85s var(--scn-ease) var(--scn-delay),visibility 0s linear 0s;
+  transition:opacity .95s var(--scn-ease-in) var(--scn-delay),transform .95s var(--scn-ease-in) var(--scn-delay),visibility 0s linear 0s;
 }
 
-/* 인디케이터 01 · 02 · 03 — 활성 장면에 5초 진행선 */
+/* 인디케이터 01 · 02 · 03 — 활성 장면에 5.5초 진행선 */
 .hero-ind{
   grid-area:ind;display:flex;align-items:center;gap:clamp(18px,2.6vw,30px);
   margin-top:clamp(26px,3.2vw,36px);
@@ -394,14 +420,14 @@ button{font-family:inherit}
 .hero-ind button:hover,.hero-ind button:focus-visible{color:#E8E5DD}
 .hero-ind button.is-active{color:var(--gold-2)}
 .hero-ind button.is-active::after{opacity:.34}
-.hero-ind button.is-active .bar{opacity:1;animation:heroIndBar 5s linear forwards}
+.hero-ind button.is-active .bar{opacity:1;animation:heroIndBar 5.5s linear forwards}
 .hero.is-paused .hero-ind button.is-active .bar{animation-play-state:paused}
 @keyframes heroIndBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
 @media (prefers-reduced-motion: reduce){
-  .hero-bg-l,.hero-mark{animation:none !important}
-  .hero-bg-l{transition:opacity .2s linear}
-  .hero-badges>*,.hero-ledes>*,.hero-title>.hero-scene,
+  .hero-bg-l,.hero-bg-l::before,.hero-mark{animation:none !important}
+  .hero-bg-l{transition:opacity .45s ease !important}
+  .hero-badges>*, .hero-ledes>*, .hero-title>.hero-scene,
   .hero[data-scene="1"] .hero-badges>*:nth-child(1),
   .hero[data-scene="2"] .hero-badges>*:nth-child(2),
   .hero[data-scene="3"] .hero-badges>*:nth-child(3),
@@ -410,10 +436,13 @@ button{font-family:inherit}
   .hero[data-scene="3"] .hero-title>.hero-scene:nth-child(3),
   .hero[data-scene="1"] .hero-ledes>*:nth-child(1),
   .hero[data-scene="2"] .hero-ledes>*:nth-child(2),
-  .hero[data-scene="3"] .hero-ledes>*:nth-child(3){transform:none;transition:opacity .12s linear,visibility 0s linear .12s}
+  .hero[data-scene="3"] .hero-ledes>*:nth-child(3){
+    transform:none !important;
+    transition:opacity .45s ease !important,visibility 0s linear .45s !important;
+  }
   .hero-ind button.is-active .bar{animation:none;transform:scaleX(1);opacity:.55}
-  /* 장면 전환은 유지하되 아주 짧은 페이드만 — 아래 *{transition-duration:.001ms !important}를 덮어쓴다 */
-  .hero-bg-l,.hero-badges>*,.hero-ledes>*,.hero-title>.hero-scene{transition-duration:.12s !important}
+  /* 동작 줄이기에서도 장면은 바뀐다 — 0.45s 부드러운 페이드만. 아래 *{transition-duration:.001ms !important}를 덮어쓴다 */
+  .hero-bg-l,.hero-badges>*,.hero-ledes>*,.hero-title>.hero-scene{transition-duration:.45s !important}
 }
 
 /* ---------- credential band ---------- */
@@ -1943,20 +1972,41 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
     });
   }
 
-  /* hero 3장면 자동 전환 (5초) — 사진·CTA·안내문은 고정 */
+  /* hero 3장면 자동 전환 (5.5초) — 사진·CTA·안내문은 고정 */
   var heroEl = document.querySelector('.hero');
   if (heroEl) {
     var heroBtns = Array.prototype.slice.call(heroEl.querySelectorAll('.hero-ind button'));
     var heroReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     var heroTotal = heroBtns.length || 3;
-    var heroCycle = 5000;
-    var heroCur = 1;
+    var heroCycle = 5500;
+    var heroCur = 0;
     var heroTimer = null;
+    var heroOutTimer = null;
     var heroHold = { hover: false, focus: false };
+    /* 장면 스택(배지·제목·리드문)의 자식들을 순서대로 모아 둔다 */
+    var heroGroups = ['.hero-badges', '.hero-title', '.hero-ledes'].map(function (sel) {
+      var g = heroEl.querySelector(sel);
+      return g ? Array.prototype.slice.call(g.children) : [];
+    });
 
     var heroShow = function (i) {
+      var prev = heroCur;
+      if (heroOutTimer) { clearTimeout(heroOutTimer); heroOutTimer = null; }
       heroCur = i;
+      /* 나가는 자식에 is-out을 붙여 위로 -8px 떠오르며 0.55s에 사라지게 한다 */
+      heroGroups.forEach(function (g) {
+        g.forEach(function (el, k) {
+          if ((k + 1) === prev && prev !== i) { el.classList.add('is-out'); }
+          else { el.classList.remove('is-out'); }
+        });
+      });
       heroEl.setAttribute('data-scene', String(i));
+      heroOutTimer = setTimeout(function () {
+        heroGroups.forEach(function (g) {
+          g.forEach(function (el) { el.classList.remove('is-out'); });
+        });
+        heroOutTimer = null;
+      }, 820);
       heroBtns.forEach(function (b, k) {
         var on = (k + 1) === i;
         b.classList.remove('is-active');
