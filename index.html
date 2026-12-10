@@ -2129,14 +2129,16 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
       if (cBtn) { cBtn.disabled = true; cBtn.textContent = '전송 중...'; }
 
       var body = new FormData(consultForm);
+      var payload = {};
+      body.forEach(function (value, key) { if (typeof value === 'string') { payload[key] = value; } });
       var ctl = null;
       try { ctl = new AbortController(); } catch (err) { ctl = null; }
       var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 22000);
 
       fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: { 'Accept': 'application/json' },
-        body: body,
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload),
         signal: ctl ? ctl.signal : undefined
       })
         .then(function (res) {
