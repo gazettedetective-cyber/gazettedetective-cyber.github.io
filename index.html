@@ -412,6 +412,8 @@ button{font-family:inherit}
   .hero[data-scene="2"] .hero-ledes>*:nth-child(2),
   .hero[data-scene="3"] .hero-ledes>*:nth-child(3){transform:none;transition:opacity .12s linear,visibility 0s linear .12s}
   .hero-ind button.is-active .bar{animation:none;transform:scaleX(1);opacity:.55}
+  /* 장면 전환은 유지하되 아주 짧은 페이드만 — 아래 *{transition-duration:.001ms !important}를 덮어쓴다 */
+  .hero-bg-l,.hero-badges>*,.hero-ledes>*,.hero-title>.hero-scene{transition-duration:.12s !important}
 }
 
 /* ---------- credential band ---------- */
@@ -1929,7 +1931,7 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
     };
     var heroRun = function () {
       heroStop();
-      if (heroReduce.matches || heroHold.hover || heroHold.focus || document.hidden) return;
+      if (heroHold.hover || heroHold.focus || document.hidden) return;
       heroEl.classList.remove('is-paused');
       heroTimer = setInterval(function () {
         heroShow(heroCur % heroTotal + 1);
@@ -1942,8 +1944,11 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
         heroRun();
       });
     });
-    heroEl.addEventListener('mouseenter', function () { heroHold.hover = true; heroStop(); });
-    heroEl.addEventListener('mouseleave', function () { heroHold.hover = false; heroRun(); });
+    /* 마우스가 실제로 있는 기기에서만 호버 일시정지 — 터치 기기에서 스크롤·탭 뒤 영구 정지 방지 */
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      heroEl.addEventListener('mouseenter', function () { heroHold.hover = true; heroStop(); });
+      heroEl.addEventListener('mouseleave', function () { heroHold.hover = false; heroRun(); });
+    }
     /* 키보드로 히어로 안에 초점이 있을 때만 자동 전환을 멈춘다(마우스 클릭으로 생긴 포커스는 제외) */
     heroEl.addEventListener('focusin', function (e) {
       var kb = false;
