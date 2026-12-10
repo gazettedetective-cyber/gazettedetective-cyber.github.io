@@ -378,13 +378,13 @@ button{font-family:inherit}
 .hero-title{display:grid;align-items:start}
 .hero-badges>*,.hero-ledes>*,.hero-title>.hero-scene{
   grid-area:1/1;min-width:0;
-  opacity:0;visibility:hidden;transform:translateY(18px);
-  transition:opacity .55s var(--scn-ease-fade),transform .55s var(--scn-ease-fade),visibility 0s linear .55s;
+  opacity:0;visibility:hidden;transform:translateY(18px);filter:blur(0);
+  transition:opacity .55s var(--scn-ease-fade),transform .55s var(--scn-ease-fade),filter .55s var(--scn-ease-fade),visibility 0s linear .55s;
   will-change:opacity,transform;
 }
 .hero-badges>*.is-out,.hero-ledes>*.is-out,.hero-title>.hero-scene.is-out{
-  opacity:0;transform:translateY(-8px);
-  transition:opacity .55s var(--scn-ease-fade),transform .55s var(--scn-ease-fade),visibility 0s linear .55s;
+  opacity:0;transform:translateY(-8px);filter:blur(1.8px);
+  transition:opacity .55s var(--scn-ease-fade),transform .55s var(--scn-ease-fade),filter .55s var(--scn-ease-fade),visibility 0s linear .55s;
 }
 .hero-badges{--scn-delay:.15s}
 .hero-title{--scn-delay:.2s}
@@ -437,7 +437,7 @@ button{font-family:inherit}
   .hero[data-scene="1"] .hero-ledes>*:nth-child(1),
   .hero[data-scene="2"] .hero-ledes>*:nth-child(2),
   .hero[data-scene="3"] .hero-ledes>*:nth-child(3){
-    transform:none !important;
+    transform:none !important;filter:none !important;
     transition:opacity .45s ease !important,visibility 0s linear .45s !important;
   }
   .hero-ind button.is-active .bar{animation:none;transform:scaleX(1);opacity:.55}
