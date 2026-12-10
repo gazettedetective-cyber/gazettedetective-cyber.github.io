@@ -879,6 +879,50 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
 @media (max-width:1279px){
   .ch-panel{display:block}
   .ch-links{display:none}
+  /* 모바일·태블릿: 우측 slim 플로팅 독 — 본문이 독 밑으로 들어가지 않게 오른쪽 여백을 확보 */
+  .wrap:not(.header-inner){padding-right:calc(clamp(20px,5vw,40px) + 40px)}
+  .dock{
+    position:fixed;right:6px;top:56%;transform:translateY(-50%);z-index:55;
+    display:flex;flex-direction:column;align-items:center;gap:2px;
+    width:44px;padding:7px 3px;
+    border:1px solid rgba(212,175,55,.30);
+    background:rgba(11,12,16,.72);
+    -webkit-backdrop-filter:blur(9px) saturate(130%);backdrop-filter:blur(9px) saturate(130%);
+    box-shadow:0 10px 24px rgba(0,0,0,.42);
+  }
+  .dock::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,rgba(212,175,55,0),var(--gold),rgba(212,175,55,0));opacity:.55}
+  .dock-label{display:block;margin:1px 0 4px;font-size:7.5px;letter-spacing:.04em;line-height:1.35;color:var(--gold);text-align:center;opacity:.9}
+  .dock a{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    width:100%;padding:8px 0 6px;border-radius:2px;color:var(--gold-2);opacity:.86;
+  }
+  .dock a svg{width:15px;height:15px;flex:0 0 auto}
+  .dock a span{font-size:9px;line-height:1;letter-spacing:-.03em;white-space:nowrap;transform:scale(.94)}
+  .dock a:hover,.dock a:focus-visible{background:rgba(212,175,55,.14);color:#fff;opacity:1}
+  .dock .dock-call{margin-top:2px;padding:7px 0 6px;background:var(--gold);color:#0B0C10;font-weight:700;opacity:1}
+  .dock .dock-call span{font-weight:700}
+}
+@media (max-width:380px){
+  .wrap:not(.header-inner){padding-right:calc(clamp(20px,5vw,40px) + 38px)}
+  .dock{width:40px;right:4px}
+  .dock a span{display:none}
+  .dock a{padding:8px 0}
+}
+/* 가로 모드·짧은 화면: 아이콘만으로 눌러 헤더·하단 바와 겹치지 않게 */
+@media (max-width:1279px) and (max-height:520px){
+  .dock{top:50%;width:40px;padding:5px 3px}
+  .dock-label{display:none}
+  .dock a{padding:6px 0}
+  .dock a span{display:none}
+  .dock .dock-call{margin-top:1px;padding:7px 0}
+}
+@media (min-width:721px) and (max-width:1279px){
+  .dock{width:50px;right:8px;padding:9px 4px;gap:3px}
+  .dock-label{font-size:8.5px;margin-bottom:6px}
+  .dock a{padding:8px 0 7px;gap:3px}
+  .dock a svg{width:17px;height:17px}
+  .dock a span{font-size:10px}
+  .dock .dock-call{padding:9px 0 8px}
 }
 @media (max-width:720px){
   .hgrid{grid-template-columns:1fr}
