@@ -700,6 +700,87 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
 }
 .ch-links a:hover{border-color:var(--gold);background:rgba(212,175,55,.12);color:#fff}
 
+/* ---------- consult guide (hesitation) ---------- */
+.hgrid{
+  margin-top:clamp(34px,4.4vw,52px);display:grid;grid-template-columns:1fr 1fr;gap:1px;
+  background:var(--line-soft);border:1px solid var(--line-soft);
+}
+.hcard{background:var(--panel);padding:clamp(24px,2.6vw,34px) clamp(22px,2.4vw,32px) clamp(26px,2.8vw,36px);position:relative}
+.hcard::before{content:"";position:absolute;left:0;top:0;width:100%;height:1px;background:linear-gradient(90deg,var(--gold),rgba(212,175,55,0));opacity:.45}
+.hcard-tag{display:block;font-size:11.5px;letter-spacing:.16em;color:var(--gold);opacity:.9}
+.hcard h3{margin-top:12px;font-family:var(--serif);font-size:clamp(1.08rem,1.4vw,1.24rem);font-weight:600;color:#F6F4EE;line-height:1.55;letter-spacing:-.012em}
+.hcard p{margin-top:11px;font-size:15px;line-height:1.86;color:var(--text-2);font-weight:300}
+.guide-note{
+  margin-top:clamp(26px,3vw,38px);padding:clamp(22px,2.6vw,30px) clamp(22px,2.8vw,32px);
+  border:1px solid var(--line);border-left:3px solid var(--gold);
+  background:linear-gradient(90deg,rgba(212,175,55,.07),rgba(212,175,55,0) 62%);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 24px;
+}
+.guide-note p{font-size:clamp(15px,1.15vw,16.5px);color:#F4F2EC;line-height:1.7;letter-spacing:-.01em}
+.guide-actions{display:flex;flex-wrap:wrap;gap:10px}
+.guide-actions .btn{padding:13px 20px;font-size:14.5px}
+
+/* ---------- channel panel (mobile/tablet) ---------- */
+.ch-panel{display:none;margin-top:clamp(30px,4vw,44px);padding-top:clamp(20px,2.6vw,28px);border-top:1px solid var(--line-soft)}
+.ch-panel-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-bottom:14px}
+.ch-panel-head span{font-size:11.5px;letter-spacing:.18em;color:var(--gold)}
+.ch-panel-head p{font-size:13.6px;line-height:1.7;color:var(--muted)}
+.ch-panel-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ch-tile{
+  display:flex;align-items:center;gap:10px;padding:13px 12px;border:1px solid rgba(212,175,55,.30);border-radius:2px;
+  background:rgba(212,175,55,.03);transition:background .2s,border-color .2s;
+}
+.ch-tile:hover{border-color:var(--gold);background:rgba(212,175,55,.10)}
+.ch-tile .chp-ico{display:inline-flex;flex:0 0 auto;color:var(--gold-2)}
+.ch-tile .chp-ico svg{width:19px;height:19px}
+.ch-tile .chp-txt{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.ch-tile b{font-size:13.4px;font-weight:600;color:#F4F2EC;letter-spacing:-.01em}
+.ch-tile .handle{font-size:11px;color:var(--muted);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- official channel dock (desktop) ---------- */
+.dock{display:none}
+@media (min-width:1280px){
+  .dock{
+    position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:70;
+    display:flex;flex-direction:column;gap:4px;padding:10px 8px;
+    border:1px solid rgba(212,175,55,.26);
+    background:rgba(11,12,16,.76);
+    -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
+    box-shadow:0 20px 44px rgba(0,0,0,.48);
+  }
+  .dock::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,rgba(212,175,55,0),var(--gold),rgba(212,175,55,0));opacity:.6}
+  .dock-label{display:block;margin:2px 0 7px;font-size:9px;letter-spacing:.12em;color:var(--gold);text-align:center;line-height:1.5;opacity:.92}
+  .dock a{
+    display:flex;flex-direction:column;align-items:center;gap:6px;width:56px;padding:9px 0 8px;border-radius:2px;
+    color:var(--gold-2);opacity:.82;transition:background .2s,color .2s,opacity .2s;
+  }
+  .dock a svg{width:20px;height:20px;flex:0 0 auto}
+  .dock a span{font-size:10.5px;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+  .dock a:hover,.dock a:focus-visible{background:rgba(212,175,55,.14);color:#fff;opacity:1}
+  .dock .dock-call{margin-top:3px;background:var(--gold);color:#0B0C10;font-weight:700;opacity:1}
+  .dock .dock-call span{font-weight:700}
+  .dock .dock-call:hover,.dock .dock-call:focus-visible{background:var(--gold-2);color:#0B0C10}
+  /* 우측 독과 겹치지 않게 쇼츠 레일·이동 버튼을 왼쪽으로 물린다 */
+  .shorts-track{padding-right:calc(var(--rail-pad) + 84px)}
+  .s-nav.next{right:calc(max(6px,calc((100vw - var(--wrap)) / 2 - 54px)) + 84px)}
+}
+@media (max-width:1279px){
+  .ch-panel{display:block}
+  .ch-links{display:none}
+}
+@media (max-width:720px){
+  .hgrid{grid-template-columns:1fr}
+  .hcard p{font-size:14.6px}
+  .guide-note{padding:20px 18px;gap:16px}
+  .guide-actions{width:100%}
+  .guide-actions .btn{flex:1 1 auto;justify-content:center;padding:14px 14px;font-size:14.5px}
+  .ch-panel-grid{grid-template-columns:1fr 1fr;gap:7px}
+  .ch-tile{padding:12px 10px;gap:8px}
+  .ch-tile .chp-ico svg{width:17px;height:17px}
+  .ch-tile b{font-size:13px}
+  .ch-tile .handle{font-size:10.2px}
+}
+
 /* ---------- reveal ---------- */
 .js .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
 .js .reveal.in{opacity:1;transform:none}
@@ -1219,11 +1300,56 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
     </div>
   </section>
 
+  <!-- CONSULT GUIDE · 망설임 해소 -->
+  <section class="section" id="consult-guide" aria-labelledby="guideTitle">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">04 — 상담 전에</span>
+        <h2 id="guideTitle">전화를 걸기 전에<br>한 번 더 망설이게 됩니다</h2>
+        <p class="lead">
+          번호만 저장해 두고 며칠을 고민하시는 분이 많습니다.<br>
+          그래서 상담에서는 확인할 수 있는 일과 없는 일을 먼저 말씀드립니다.
+        </p>
+      </div>
+
+      <div class="hgrid">
+        <article class="hcard reveal">
+          <span class="hcard-tag">망설임 01</span>
+          <h3>이런 일로 연락해도 될까 싶을 때</h3>
+          <p>번호만 저장해 두고 며칠을 고민하시는 분이 많습니다. 전화를 걸었다고 바로 의뢰가 되는 것도 아닙니다. 억지로 권하지 않고, 확인할 수 있는 일과 어려운 일을 먼저 솔직하게 말씀드립니다.</p>
+        </article>
+        <article class="hcard reveal">
+          <span class="hcard-tag">망설임 02</span>
+          <h3>불법으로 문제가 되지 않을까 걱정될 때</h3>
+          <p>미행·위치추적·도청 같은 방법은 쓰지 않습니다. 신용정보법과 개인정보 보호법이 허용하는 범위 안에서만 확인하고, 법정에 제출할 수 있는 형식의 조사보고서를 기준으로 안내합니다.</p>
+        </article>
+        <article class="hcard reveal">
+          <span class="hcard-tag">망설임 03</span>
+          <h3>비용과 진행 과정이 불투명할까 봐</h3>
+          <p>비공개 기초상담은 무료이고, 심층상담이나 대면상담이 필요할 때는 비용을 먼저 말씀드립니다. 진행하기로 하면 글로싸인 전자 위임계약서에 범위·기간·보수를 적고, 계약서에 적힌 금액 외에 추가로 청구하지 않습니다.</p>
+        </article>
+        <article class="hcard reveal">
+          <span class="hcard-tag">망설임 04</span>
+          <h3>무엇이든 다 해준다는 말이 불안할 때</h3>
+          <p>확인할 수 없는 것까지 해드린다고 말하지 않습니다. 지금 가진 자료와 상황을 보고, 확인 가능한 것과 어려운 것을 나눠서 말씀드린 뒤 진행 여부를 정하시면 됩니다.</p>
+        </article>
+      </div>
+
+      <div class="guide-note reveal">
+        <p>오늘 결정하지 않으셔도 됩니다. 궁금한 것만 물어보고 끊으셔도 괜찮습니다.</p>
+        <div class="guide-actions">
+          <a class="btn btn-gold btn-call" href="tel:01074867478">전화 상담 <span class="btn-num">010-7486-7478</span></a>
+          <a class="btn btn-outline" href="#consult">비공개 상담 신청</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- CONTACT -->
   <section class="section alt" id="contact" aria-labelledby="contactTitle">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="eyebrow">04 — 비공개 상담</span>
+        <span class="eyebrow">05 — 비공개 상담</span>
         <h2 id="contactTitle">말하기 어려운 일일수록<br>먼저 확인할 것이 있습니다</h2>
         <p class="lead">
           공개 댓글에는 상대방 실명과 구체적인 사연을 남기지 마세요.<br>
@@ -1296,6 +1422,31 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
         </div>
       </div>
 
+      <nav class="ch-panel reveal" aria-label="공식 채널 바로가기">
+        <div class="ch-panel-head">
+          <span>공식 채널</span>
+          <p>사건 기록과 생활 정보를 인스타그램·스레드·블로그·유튜브에 올립니다.</p>
+        </div>
+        <div class="ch-panel-grid">
+          <a class="ch-tile" href="https://www.instagram.com/detective_muyoung/" target="_blank" rel="noopener">
+            <span class="chp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg></span>
+            <span class="chp-txt"><b>인스타그램</b><span class="handle">@detective_muyoung</span></span>
+          </a>
+          <a class="ch-tile" href="https://www.threads.net/@detective_muyoung" target="_blank" rel="noopener">
+            <span class="chp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 12v1.2a3 3 0 0 0 6 0V12a10 10 0 1 0-4.2 8.1"/></svg></span>
+            <span class="chp-txt"><b>스레드</b><span class="handle">@detective_muyoung</span></span>
+          </a>
+          <a class="ch-tile" href="https://m.blog.naver.com/gazette_tamtam" target="_blank" rel="noopener">
+            <span class="chp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H14l6 6v8.5A1.5 1.5 0 0 1 18.5 20h-13A1.5 1.5 0 0 1 4 18.5Z"/><path d="M14 4v6h6"/><path d="M8 13h6M8 16h4"/></svg></span>
+            <span class="chp-txt"><b>블로그</b><span class="handle">m.blog.naver.com</span></span>
+          </a>
+          <a class="ch-tile" href="https://www.youtube.com/channel/UCs7Qh192m1C7WeRemXHxA0Q" target="_blank" rel="noopener">
+            <span class="chp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10.4 9.4 5.2 2.6-5.2 2.6Z"/></svg></span>
+            <span class="chp-txt"><b>유튜브</b><span class="handle">@무영탐정</span></span>
+          </a>
+        </div>
+      </nav>
+
       <div class="ch-links reveal" aria-label="공식 채널">
         <span class="ch-links-label">공식 채널</span>
         <a href="https://m.blog.naver.com/gazette_tamtam" target="_blank" rel="noopener">네이버 블로그</a>
@@ -1352,6 +1503,31 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
     </div>
   </div>
 </footer>
+
+<!-- OFFICIAL CHANNEL DOCK (desktop) -->
+<nav class="dock" aria-label="공식 채널 바로가기">
+  <span class="dock-label">공식<br>채널</span>
+  <a href="https://www.instagram.com/detective_muyoung/" target="_blank" rel="noopener" aria-label="인스타그램 새 창 열기">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg>
+    <span>인스타</span>
+  </a>
+  <a href="https://www.threads.net/@detective_muyoung" target="_blank" rel="noopener" aria-label="스레드 새 창 열기">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 12v1.2a3 3 0 0 0 6 0V12a10 10 0 1 0-4.2 8.1"/></svg>
+    <span>스레드</span>
+  </a>
+  <a href="https://m.blog.naver.com/gazette_tamtam" target="_blank" rel="noopener" aria-label="네이버 블로그 새 창 열기">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H14l6 6v8.5A1.5 1.5 0 0 1 18.5 20h-13A1.5 1.5 0 0 1 4 18.5Z"/><path d="M14 4v6h6"/><path d="M8 13h6M8 16h4"/></svg>
+    <span>블로그</span>
+  </a>
+  <a href="https://www.youtube.com/channel/UCs7Qh192m1C7WeRemXHxA0Q" target="_blank" rel="noopener" aria-label="유튜브 채널 새 창 열기">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10.4 9.4 5.2 2.6-5.2 2.6Z"/></svg>
+    <span>유튜브</span>
+  </a>
+  <a class="dock-call" href="tel:01074867478" aria-label="전화 상담 010-7486-7478">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+    <span>전화상담</span>
+  </a>
+</nav>
 
 <!-- MOBILE STICKY CTA -->
 <div class="mbar" aria-label="빠른 상담">
