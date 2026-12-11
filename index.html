@@ -239,7 +239,7 @@ button{font-family:inherit}
   grid-area:portrait;align-self:center;justify-self:end;
   width:100%;max-width:392px;margin:0;position:relative;
   /* 상하는 .portrait-media, 좌우는 picture에 마스크를 걸어 이중으로 부드럽게 */
-  --portrait-mask-y:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.6) 2.5%,#000 6%,#000 54%,rgba(0,0,0,.92) 68%,rgba(0,0,0,.55) 84%,transparent 97%);
+  --portrait-mask-y:linear-gradient(to bottom,#000 0%,#000 54%,rgba(0,0,0,.92) 68%,rgba(0,0,0,.55) 84%,transparent 97%);
   --portrait-mask-x:linear-gradient(to right,transparent 0%,rgba(0,0,0,.45) 5%,#000 16%,#000 84%,rgba(0,0,0,.45) 95%,transparent 100%);
 }
 .portrait-frame{position:relative;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
@@ -254,7 +254,7 @@ button{font-family:inherit}
   -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
   -webkit-mask-size:100% 100%;mask-size:100% 100%;
 }
-.portrait-media picture,.portrait-media video{
+.portrait-media picture{
   display:block;height:100%;
   -webkit-mask-image:var(--portrait-mask-x);mask-image:var(--portrait-mask-x);
   -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
@@ -1093,7 +1093,7 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
     margin-right:-20px;margin-top:0;top:8px;
   }
   .portrait-media{aspect-ratio:4/5}
-  .portrait-media picture,.portrait-media video{
+  .portrait-media picture{
     -webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.45) 6%,#000 18%,#000 74%,rgba(0,0,0,.55) 88%,transparent 100%);
     mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.45) 6%,#000 18%,#000 74%,rgba(0,0,0,.55) 88%,transparent 100%);
   }
@@ -1185,7 +1185,10 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
       <figure class="hero-portrait">
         <div class="portrait-frame">
           <div class="portrait-media">
-            <video src="assets/director-portrait.mp4" poster="assets/director-portrait-cutout.webp" autoplay muted loop playsinline preload="auto" aria-label="무영인텔리전스 박래혁 탐정" style="width:100%;height:100%;object-fit:cover;object-position:50% 2%;display:block;filter:saturate(.96) contrast(1.02) brightness(1.02);"></video>
+            <picture>
+              <source srcset="assets/director-portrait-cutout.webp" type="image/webp">
+              <img src="assets/director-portrait-cutout.png" alt="무영인텔리전스 박래혁 탐정 프로필 사진" width="900" height="1258" fetchpriority="high" decoding="async">
+            </picture>
           </div>
         </div>
         <figcaption class="portrait-caption">
