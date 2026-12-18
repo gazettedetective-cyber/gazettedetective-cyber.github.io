@@ -987,14 +987,19 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
   .guide-note{padding:20px 18px;gap:16px}
   .guide-actions{width:100%}
   .guide-actions .btn{flex:1 1 auto;justify-content:center;padding:14px 14px;font-size:0.90625rem}
-  .c10-chips{grid-template-columns:1fr 1fr}
-  .c10-chip{font-size:0.8375rem;padding:11px 8px}
+  .c10{padding:18px 16px 20px}
+  .c10-sub{margin-top:6px;font-size:0.875rem;line-height:1.6}
+  .c10-chips{grid-template-columns:1fr 1fr;margin-top:14px;gap:6px}
+  .c10-chip{font-size:0.8375rem;padding:9px 8px;min-height:2.75rem;line-height:1.35}
   .c10-chip:last-child{grid-column:1 / -1}
-  .c10-row{grid-template-columns:1fr;gap:3px}
-  .c10-lbl{white-space:normal;line-height:1.7}
-  .c10-val{font-size:0.9125rem}
-  .c10-foot{gap:12px}
-  .c10-go{width:100%;justify-content:center}
+  .c10-panel{margin-top:10px;padding-top:4px;scroll-margin-top:calc(var(--header-h) + 10px);scroll-margin-bottom:calc(84px + env(safe-area-inset-bottom))}
+  .c10-row{grid-template-columns:1fr;gap:1px;padding:9px 0}
+  .c10-lbl{white-space:normal;line-height:1.45}
+  .c10-val{font-size:0.9rem;line-height:1.6}
+  .c10-val .ln+.ln{margin-top:1px}
+  .c10-foot{margin-top:10px;gap:8px 12px}
+  .c10-fee{font-size:0.78125rem;line-height:1.5}
+  .c10-go{width:100%;justify-content:center;padding:11px 16px}
   .ch-panel-grid{grid-template-columns:1fr 1fr;gap:7px}
   .ch-tile{padding:12px 10px;gap:8px}
   .ch-tile .chp-ico svg{width:17px;height:17px}
@@ -1104,7 +1109,10 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
 /* ---------- mobile sticky CTA ---------- */
 .mbar{display:none}
 @media (max-width:720px){
-  body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+  html{scroll-padding-top:calc(var(--header-h) + 10px);scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  #contact{padding-bottom:calc(clamp(64px,9vw,116px) + 16px + env(safe-area-inset-bottom))}
+  .form-card{scroll-margin-bottom:calc(84px + env(safe-area-inset-bottom))}
   .mbar{
     display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;
     padding:8px 10px calc(8px + env(safe-area-inset-bottom));
@@ -2442,8 +2450,27 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
       panel.hidden = false;
       var r = panel.getBoundingClientRect();
       var vh = window.innerHeight || 0;
-      if (r.top < 0 || r.bottom > vh) {
-        panel.scrollIntoView({ block: 'nearest', behavior: smooth() ? 'smooth' : 'auto' });
+      var hdr = document.querySelector('.header-inner');
+      var topLimit = (hdr ? hdr.getBoundingClientRect().height : 0) + 10;
+      var mb = document.querySelector('.mbar');
+      var barH = 0;
+      if (mb && window.getComputedStyle(mb).display !== 'none' && !mb.classList.contains('is-hidden')) {
+        barH = mb.getBoundingClientRect().height || 0;
+      }
+      var bottomLimit = vh - barH - 12;
+      if (r.top < topLimit || r.bottom > bottomLimit) {
+        var cr = box.getBoundingClientRect();
+        var delta;
+        if (cr.height <= bottomLimit - topLimit) {
+          delta = cr.top - topLimit;
+        } else if (r.height <= bottomLimit - topLimit) {
+          delta = Math.min(r.bottom - bottomLimit, r.top - topLimit);
+        } else {
+          delta = r.top - topLimit;
+        }
+        if (Math.abs(delta) > 1) {
+          window.scrollBy({ top: delta, behavior: smooth() ? 'smooth' : 'auto' });
+        }
       }
     };
 
