@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0C10">
+<title>무영시스템 | CCTV·출입통제 설치·유지보수 상담 — 무영인텔리전스</title>
+<meta name="description" content="무영시스템은 광주·전남 상가·매장·건물의 CCTV 설치·유지보수와 출입통제 설치·점검을 상담합니다. 사전 상담과 공간·사진 검토 후 필요한 장비와 견적 범위를 안내하고, 시공은 제휴 시공 파트너가 진행합니다. 대표 010-7486-7478.">
+<meta name="author" content="무영시스템">
+<link rel="canonical" href="https://muyoung.co.kr/system.html">
+
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://hangeul.pstatic.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap">
+
+<style>
+@font-face{font-family:'MU Display';font-style:normal;font-weight:400;src:url('https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Regular.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'MU Display';font-style:normal;font-weight:600;src:url('https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-SemiBold.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'MU Display';font-style:normal;font-weight:700;src:url('https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Bold.woff2') format('woff2');font-display:swap}
+:root{
+  --ink:#0B0C10;
+  --ink-2:#12141A;
+  --panel:#14161D;
+  --panel-2:#181B23;
+  --gold:#D4AF37;
+  --gold-2:#EAD48C;
+  --gold-dim:#7A6425;
+  --text:#E9E7E1;
+  --text-2:#C9C7C1;
+  --muted:#9CA3AF;
+  --line:rgba(212,175,55,.20);
+  --line-soft:rgba(255,255,255,.07);
+  --sans:"Noto Sans KR","Noto Sans CJK KR",-apple-system,BlinkMacSystemFont,"Malgun Gothic",system-ui,sans-serif;
+  --serif:"MU Display","Noto Serif KR","Noto Serif CJK KR",Georgia,"Times New Roman",serif;
+  --wrap:1180px;
+  --header-h:74px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:16px;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--ink);color:var(--text);
+  font-family:var(--sans);font-weight:400;font-size:1.0625rem;line-height:1.78;
+  letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  word-break:keep-all;overflow-wrap:break-word;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{margin:0;font-weight:400;line-height:1.35;letter-spacing:-.02em}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 clamp(20px,5vw,40px)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.nw{white-space:nowrap}
+.serif{font-family:var(--serif)}
+.gold{color:var(--gold)}
+.hl{color:var(--gold-2);font-weight:600}
+.hl-w{color:#FFFFFF;font-weight:700}
+
+/* ---------- header ---------- */
+.site-header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  border-bottom:1px solid transparent;
+  transition:background .3s ease,border-color .3s ease,backdrop-filter .3s;
+}
+.site-header.scrolled{
+  background:rgba(11,12,16,.88);
+  backdrop-filter:saturate(140%) blur(14px);
+  -webkit-backdrop-filter:saturate(140%) blur(14px);
+  border-bottom-color:var(--line-soft);
+}
+.header-inner{height:var(--header-h);display:flex;align-items:center;gap:clamp(12px,2vw,28px)}
+.brand{display:flex;align-items:center;gap:11px;flex:0 0 auto}
+.brand img{width:26px;height:auto}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-crumb{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.brand-crumb .bp{font-family:var(--sans);font-weight:500;font-size:0.8125rem;letter-spacing:.01em;color:var(--text-2)}
+.brand-crumb .bsep{font-size:0.75rem;color:var(--gold);opacity:.85}
+.brand-crumb strong{font-family:var(--sans);font-weight:700;font-size:1.25rem;letter-spacing:.02em;color:#F4F2EC}
+.brand-text em{font-style:normal;font-size:0.65625rem;font-weight:500;letter-spacing:.03em;color:var(--gold);margin-top:3px;white-space:nowrap}
+.nav{margin-left:auto;display:flex;align-items:center;gap:clamp(14px,2.1vw,30px)}
+.nav a{position:relative;font-size:0.9375rem;color:var(--text-2);padding:6px 0;letter-spacing:-.01em;transition:color .2s}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .28s ease}
+.nav a:hover,.nav a.active{color:#fff}
+.nav a:hover::after,.nav a.active::after{transform:scaleX(1)}
+.header-call{
+  display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;
+  border:1px solid var(--line);border-radius:2px;
+  padding:10px 17px;font-size:0.90625rem;font-weight:500;color:var(--gold-2);
+  transition:background .2s,border-color .2s,color .2s;
+}
+.header-call:hover{background:rgba(212,175,55,.10);border-color:rgba(212,175,55,.5);color:#fff}
+.header-call svg{width:14px;height:14px;flex:0 0 auto}
+.header-call .hc-lbl{color:var(--gold);font-weight:600;margin-right:3px}
+.menu-toggle{
+  display:none;width:42px;height:42px;margin-left:auto;border:1px solid var(--line);
+  background:transparent;border-radius:2px;cursor:pointer;padding:0;align-items:center;justify-content:center;
+}
+.menu-toggle span{display:block;width:18px;height:1.5px;background:var(--gold-2);position:relative;transition:background .2s}
+.menu-toggle span::before,.menu-toggle span::after{content:"";position:absolute;left:0;width:18px;height:1.5px;background:var(--gold-2);transition:transform .25s}
+.menu-toggle span::before{top:-6px}
+.menu-toggle span::after{top:6px}
+.menu-toggle[aria-expanded="true"] span{background:transparent}
+.menu-toggle[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
+.mobile-menu{display:none;border-top:1px solid var(--line-soft);background:rgba(11,12,16,.98);backdrop-filter:blur(14px)}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:flex;justify-content:space-between;align-items:center;padding:17px 24px;border-bottom:1px solid var(--line-soft);font-size:1rem;color:var(--text-2)}
+.mobile-menu a:last-child{border-bottom:0}
+.mobile-menu a b{font-weight:400;color:var(--gold);font-size:0.6875rem;letter-spacing:.16em}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:16px 28px;border-radius:2px;font-size:0.96875rem;font-weight:500;letter-spacing:-.01em;
+  transition:background .22s,border-color .22s,color .22s,transform .22s;cursor:pointer;border:1px solid transparent;
+}
+.btn svg{width:15px;height:15px;flex:0 0 auto}
+.btn-gold{background:var(--gold);color:#0B0C10;font-weight:700}
+.btn-gold:hover{background:var(--gold-2)}
+.btn-outline{border-color:rgba(212,175,55,.38);color:var(--gold-2);background:rgba(212,175,55,.03)}
+.btn-outline:hover{border-color:var(--gold);background:rgba(212,175,55,.10);color:#fff}
+.btn-num{font-weight:600;letter-spacing:.01em}
+.btn-call svg{width:16px;height:16px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;padding:calc(var(--header-h) + clamp(48px,7vw,92px)) 0 clamp(56px,7vw,96px);border-bottom:1px solid var(--line-soft)}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 70% at 12% 18%, rgba(212,175,55,.16), transparent 62%),
+    radial-gradient(ellipse 46% 60% at 92% 82%, rgba(64,84,120,.22), transparent 66%),
+    linear-gradient(180deg,#0B0C10 0%, #0E1016 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 20%,transparent 78%);
+  mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 20%,transparent 78%);
+}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hero-photo{
+  position:absolute;z-index:-1;right:-90px;top:66px;width:min(56vw,720px);height:min(58vh,500px);
+  background:url('assets/cctv-hero.jpg') center/cover no-repeat;
+  opacity:.14;pointer-events:none;user-select:none;
+  -webkit-mask-image:radial-gradient(ellipse 68% 66% at 55% 46%, #000 8%, transparent 72%);
+  mask-image:radial-gradient(ellipse 68% 66% at 55% 46%, #000 8%, transparent 72%);
+}
+.hero-badges{display:flex;flex-wrap:wrap;gap:9px}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:7px 12px;border:1px solid var(--line);border-radius:2px;
+  font-size:0.8125rem;font-weight:500;color:var(--gold-2);letter-spacing:-.005em;
+  background:rgba(212,175,55,.045);
+}
+.hero-eyebrow svg{width:14px;height:14px;flex:0 0 auto}
+.hero-title{
+  margin-top:clamp(22px,3vw,32px);
+  font-family:var(--serif);font-weight:600;color:#F6F4EE;
+  font-size:clamp(2.05rem,4.1vw,3.3rem);line-height:1.32;letter-spacing:-.025em;
+}
+.hero-title .line{display:block}
+.hero-title .hl{color:var(--gold-2)}
+.hero-title .sub-en{
+  display:block;margin-bottom:14px;
+  font-family:var(--sans);font-weight:500;font-size:0.75rem;letter-spacing:.28em;color:#A98C3C;
+}
+.hero-lede{margin-top:22px;max-width:55ch;font-size:clamp(1rem,1.15vw,1.0625rem);line-height:1.9;color:var(--text-2);font-weight:300}
+.hero-lede strong{font-weight:500;color:#F4F2EC}
+.hero-lede + .hero-lede{margin-top:10px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(26px,3.2vw,36px)}
+.hero-note{margin-top:20px;font-size:0.875rem;color:var(--muted);line-height:1.8}
+.hero-note > span{display:block}
+.hero-note .hn-sub{margin-top:4px;font-size:0.825rem;color:#7D838F}
+.hero-direct{margin-top:12px;display:flex;align-items:center;gap:7px;font-size:0.8125rem;color:var(--muted);line-height:1.5}
+.hero-direct .hd-lbl{color:var(--gold);font-weight:600}
+.hero-direct a{color:var(--gold-2);font-weight:600;letter-spacing:.01em}
+
+/* hero right: system console panel */
+.sys-panel{
+  position:relative;background:linear-gradient(180deg,#161922 0%,#0E1016 100%);
+  border:1px solid rgba(212,175,55,.24);padding:clamp(16px,2vw,22px);
+  box-shadow:0 30px 70px rgba(0,0,0,.45);
+}
+.sys-panel::before{content:"";position:absolute;left:0;top:0;width:100%;height:1px;background:linear-gradient(90deg,var(--gold),rgba(212,175,55,0))}
+.sys-panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:0.75rem;font-weight:500;letter-spacing:.03em;color:#C9A94A}
+.sys-panel-head .dots{display:flex;gap:5px}
+.sys-panel-head .dots i{width:6px;height:6px;border-radius:50%;background:rgba(212,175,55,.45);display:block}
+.sys-stage{
+  position:relative;margin-top:14px;padding:0;
+  border:1px solid var(--line-soft);background:#0A0B0F;
+  height:clamp(196px,19vw,236px);
+  display:grid;place-items:center;overflow:hidden;
+}
+.sys-stage .stage-photo{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 46%;
+  opacity:.55;display:block;
+}
+.sys-stage .stage-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,11,15,.06) 0%,rgba(10,11,15,.12) 45%,rgba(10,11,15,.80) 100%)}
+.sys-stage::before,.sys-stage::after{content:"";position:absolute;width:20px;height:20px;border:1px solid rgba(212,175,55,.62)}
+.sys-stage::before{left:9px;top:9px;border-right:0;border-bottom:0}
+.sys-stage::after{right:9px;bottom:9px;border-left:0;border-top:0}
+.sys-stage svg.cam{width:clamp(132px,15vw,176px);height:auto;color:var(--gold-2);stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.sys-stage .scan{position:absolute;left:8%;right:8%;top:46%;height:1px;background:linear-gradient(90deg,transparent,rgba(234,212,140,.75),transparent);opacity:.8}
+.sys-stage .stage-tag{position:absolute;left:14px;bottom:12px;font-size:0.6875rem;font-weight:500;letter-spacing:.03em;color:var(--gold-2);padding:4px 9px;border:1px solid rgba(212,175,55,.30);background:rgba(10,11,15,.62)}
+.sys-panel-rows{margin-top:14px;display:grid;gap:1px;background:var(--line-soft);border:1px solid var(--line-soft)}
+.sys-row{display:flex;align-items:center;gap:11px;background:#101219;padding:12px 14px;font-size:0.9rem;color:var(--text-2);line-height:1.5}
+.sys-row svg{width:15px;height:15px;flex:0 0 auto;color:var(--gold-2)}
+.sys-row b{margin-left:auto;font-weight:500;font-size:0.8125rem;color:var(--gold-2);white-space:nowrap}
+.sys-row span.txt b{color:#F4F2EC}
+.sys-panel-foot{margin-top:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:0.78125rem;color:#7D838F}
+.sys-panel-foot .pf-lbl{color:var(--gold);font-weight:600;margin-right:3px;font-size:0.7rem;letter-spacing:.02em}
+
+/* ---------- band ---------- */
+.band{border-bottom:1px solid var(--line-soft);background:var(--ink-2)}
+.band-list{display:grid;grid-template-columns:repeat(4,1fr);margin:0}
+.band-item{padding:28px 0;padding-left:clamp(14px,2vw,26px);border-left:1px solid var(--line-soft)}
+.band-item:first-child{border-left:0;padding-left:0}
+.band-item dt{font-size:0.75rem;font-weight:600;letter-spacing:.04em;color:#C9A94A;margin-bottom:8px}
+.band-item dd{margin:0;font-size:0.9rem;color:var(--text-2);line-height:1.6;letter-spacing:-.01em}
+.band-item dd b{color:#F4F2EC;font-weight:500}
+
+/* ---------- sections ---------- */
+.section{padding:clamp(60px,8vw,104px) 0;border-bottom:1px solid var(--line-soft);position:relative;scroll-margin-top:calc(var(--header-h) + 10px)}
+.section.alt{background:var(--ink-2)}
+.sec-head{max-width:780px}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:0.8125rem;letter-spacing:.08em;color:var(--gold);font-weight:600}
+.eyebrow::before{content:"";display:block;width:26px;height:1px;background:var(--gold);opacity:.7}
+.sec-head h2{margin-top:18px;font-family:var(--serif);font-weight:600;color:#F6F4EE;font-size:clamp(1.68rem,3.1vw,2.42rem);line-height:1.42;letter-spacing:-.02em}
+.sec-head .lead{margin-top:16px;color:var(--text-2);font-size:clamp(0.98rem,1.15vw,1.0625rem);font-weight:300;line-height:1.9;max-width:62ch}
+
+/* ---------- services ---------- */
+.services{margin-top:clamp(34px,4.5vw,52px);display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.card{
+  position:relative;background:var(--panel);border:1px solid var(--line-soft);
+  padding:clamp(22px,2.5vw,32px);transition:border-color .3s,background .3s;
+  display:flex;flex-direction:column;
+}
+.card::before{content:"";position:absolute;left:0;top:0;width:100%;height:1px;background:linear-gradient(90deg,var(--gold),rgba(212,175,55,0));opacity:.55}
+.card:hover{border-color:rgba(212,175,55,.34);background:var(--panel-2)}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card .idx{font-family:var(--serif);font-size:0.8125rem;letter-spacing:.16em;color:var(--gold);opacity:.9}
+.card .c-ico{width:38px;height:38px;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold-2);background:rgba(212,175,55,.05)}
+.card .c-ico svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.card h3{margin-top:16px;font-family:var(--serif);font-size:clamp(1.2rem,1.55vw,1.42rem);font-weight:600;color:#F6F4EE;line-height:1.5;letter-spacing:-.015em}
+.card .c-tag{display:inline-block;align-self:flex-start;margin-top:10px;padding:3px 9px;border:1px solid rgba(212,175,55,.42);border-radius:2px;font-size:0.74rem;font-weight:500;letter-spacing:.02em;color:var(--gold-2);background:rgba(212,175,55,.05)}
+.card p{margin-top:12px;font-size:0.95rem;line-height:1.85;color:var(--text-2);font-weight:300}
+.card .checks{margin-top:18px;padding-top:16px;border-top:1px dashed rgba(255,255,255,.10);display:grid;gap:8px}
+.card .checks li{position:relative;padding-left:15px;font-size:0.875rem;color:var(--text-2);line-height:1.65}
+.card .checks li::before{content:"";position:absolute;left:0;top:.66em;width:5px;height:1px;background:var(--gold);opacity:.85}
+.span-2{grid-column:span 2}
+
+/* ---------- places ---------- */
+.places{margin-top:clamp(34px,4.5vw,52px);display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-soft);border:1px solid var(--line-soft)}
+.place{background:var(--ink-2);padding:clamp(22px,2.5vw,32px)}
+.place .p-no{font-family:var(--serif);font-size:0.78rem;letter-spacing:.16em;color:var(--gold);opacity:.9}
+.place h3{margin-top:10px;font-family:var(--serif);font-size:1.14rem;font-weight:600;color:#F6F4EE;line-height:1.5;letter-spacing:-.01em}
+.place p{margin-top:9px;font-size:0.9rem;line-height:1.8;color:var(--text-2);font-weight:300}
+.place .p-tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.place .p-tags span{font-size:0.75rem;line-height:1.6;color:var(--gold-2);border:1px solid rgba(212,175,55,.26);padding:2px 8px;border-radius:2px;background:rgba(212,175,55,.04)}
+
+/* ---------- steps ---------- */
+.steps{margin-top:clamp(34px,4.5vw,52px);display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-soft);border:1px solid var(--line-soft)}
+.step{background:var(--panel);padding:clamp(22px,2.4vw,30px)}
+.step .s-num{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:1.34rem;font-weight:600;color:var(--gold-2);line-height:1}
+.step .s-num::after{content:"";flex:1;height:1px;background:rgba(212,175,55,.25)}
+.step h3{margin-top:16px;font-family:var(--serif);font-size:1.1rem;font-weight:600;color:#F6F4EE;line-height:1.5}
+.step p{margin-top:9px;font-size:0.9rem;line-height:1.8;color:var(--text-2);font-weight:300}
+.step .s-who{display:inline-block;margin-top:12px;font-size:0.72rem;letter-spacing:.04em;color:#A98C3C;border-top:1px solid rgba(212,175,55,.25);padding-top:8px}
+.notice{
+  margin-top:18px;border:1px solid var(--line-soft);border-left:2px solid var(--gold);
+  background:rgba(212,175,55,.045);padding:18px 20px;
+  display:flex;gap:14px;align-items:flex-start;
+}
+.notice svg{width:18px;height:18px;flex:0 0 auto;margin-top:3px;color:var(--gold-2);stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.notice p{font-size:0.9rem;line-height:1.85;color:var(--text-2);font-weight:300}
+.notice p b{color:#F4F2EC;font-weight:500}
+
+/* ---------- contact ---------- */
+.contact-grid{margin-top:clamp(34px,4.5vw,52px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,3vw,40px);align-items:start}
+.contact-info .ci-phone{display:inline-block;font-family:var(--serif);font-size:clamp(1.7rem,2.7vw,2.3rem);font-weight:600;color:var(--gold-2);letter-spacing:.01em;line-height:1.3}
+.contact-info .ci-phones{margin-top:8px}
+.ci-main{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ci-lbl{font-size:0.8125rem;letter-spacing:.04em;color:var(--gold);font-weight:600}
+.ci-direct{display:flex;align-items:baseline;gap:8px;margin-top:3px}
+.ci-direct .ci-lbl{color:var(--muted);font-weight:500}
+.ci-direct a{font-size:0.9375rem;font-weight:500;color:var(--text-2);letter-spacing:.01em}
+.contact-info .ci-sub{margin-top:6px;font-size:0.9rem;color:var(--muted);line-height:1.75}
+.contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.contact-list{margin-top:26px;display:grid;gap:1px;background:var(--line-soft);border:1px solid var(--line-soft)}
+.contact-list div{background:var(--ink);padding:14px 16px;display:grid;grid-template-columns:84px 1fr;gap:12px;font-size:0.875rem;line-height:1.7}
+.contact-list dt{color:#8A909B;margin:0}
+.contact-list dd{margin:0;color:var(--text-2);font-weight:300}
+.contact-list dd b{color:#F4F2EC;font-weight:500}
+.form-card{background:var(--panel);border:1px solid var(--line-soft);padding:clamp(22px,3vw,34px);position:relative}
+.form-card::before{content:"";position:absolute;left:0;top:0;width:100%;height:1px;background:linear-gradient(90deg,var(--gold),rgba(212,175,55,0))}
+.form-card h3{font-family:var(--serif);font-size:1.28rem;color:#F6F4EE;font-weight:600}
+.form-card > p{margin-top:9px;font-size:0.875rem;color:var(--muted);line-height:1.8}
+.field{margin-top:17px}
+.field label{display:block;font-size:0.8125rem;letter-spacing:.04em;color:var(--text-2);margin-bottom:8px}
+.field label .req{color:var(--gold);margin-left:3px}
+.field label .opt{color:var(--muted);font-size:0.75rem;letter-spacing:0;margin-left:3px}
+.field input,.field select,.field textarea{
+  width:100%;background:#0D0F14;border:1px solid rgba(255,255,255,.12);border-radius:2px;
+  color:#F4F2EC;font-family:inherit;font-size:0.9375rem;padding:13px 14px;transition:border-color .2s,background .2s;
+  -webkit-appearance:none;appearance:none;
+}
+.field textarea{min-height:104px;resize:vertical;line-height:1.7}
+.field select{
+  background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23D4AF37' stroke-width='1.4'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;padding-right:38px;
+}
+.field input::placeholder,.field textarea::placeholder{color:#5C6270}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:rgba(212,175,55,.6);background:#101218}
+.consent{margin-top:20px;display:flex;gap:10px;align-items:flex-start;border:1px solid rgba(255,255,255,.09);padding:13px 14px;background:rgba(255,255,255,.015)}
+.consent input{-webkit-appearance:none;appearance:none;margin:2px 0 0;width:16px;height:16px;flex:0 0 auto;cursor:pointer;border:1px solid rgba(212,175,55,.55);background:#0D0F14;display:grid;place-items:center;border-radius:2px}
+.consent input:checked{background:var(--gold);border-color:var(--gold)}
+.consent input:checked::after{content:"";width:9px;height:5px;border-left:1.7px solid #0B0C10;border-bottom:1.7px solid #0B0C10;transform:rotate(-45deg) translate(0,-1px)}
+.consent label{font-size:0.85rem;line-height:1.7;color:var(--text-2);margin:0;letter-spacing:0}
+.consent label .consent-detail{display:block;margin-top:3px;font-size:0.78rem;color:#7D838F;line-height:1.65}
+.submit{margin-top:16px;width:100%;background:var(--gold);color:#0B0C10;border:0;border-radius:2px;padding:16px 20px;font-size:0.96875rem;font-weight:700;letter-spacing:-.01em;cursor:pointer;transition:background .2s}
+.submit:hover{background:var(--gold-2)}
+.submit:disabled{opacity:.7;cursor:progress}
+.form-foot{margin-top:12px;font-size:0.8rem;color:#7D838F;line-height:1.75}
+.form-err{margin-top:12px;font-size:0.825rem;line-height:1.75;color:#E8A87C;border-left:2px solid rgba(232,168,124,.55);padding-left:11px}
+.form-err[hidden]{display:none}
+.form-err a{color:#E8A87C;text-decoration:underline;text-underline-offset:2px}
+.form-status{margin-top:18px;border:1px solid rgba(212,175,55,.34);background:linear-gradient(180deg,rgba(212,175,55,.09),rgba(212,175,55,.025));padding:clamp(20px,3vw,28px)}
+.form-status[hidden]{display:none}
+.form-status .fs-mark{display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(212,175,55,.55);border-radius:50%;margin-bottom:14px}
+.form-status .fs-mark svg{width:17px;height:17px;stroke:var(--gold);fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.form-status h4{font-family:var(--serif);font-size:1.1rem;color:#F6F4EE;font-weight:600;line-height:1.55}
+.form-status p{margin-top:8px;font-size:0.875rem;color:var(--text-2);line-height:1.8;font-weight:300}
+.form-status p a{color:var(--gold-2);border-bottom:1px solid rgba(212,175,55,.45);padding-bottom:1px;font-weight:500}
+.form-status .fs-again{margin-top:16px;background:transparent;border:1px solid rgba(255,255,255,.16);color:var(--text-2);font-size:0.84375rem;padding:11px 18px;border-radius:2px;cursor:pointer}
+.form-status .fs-again:hover{border-color:rgba(212,175,55,.55);color:#F4F2EC}
+
+/* ---------- footer ---------- */
+.site-footer{background:#08090C;padding:clamp(44px,6vw,68px) 0 32px;border-top:1px solid var(--line-soft)}
+.foot-top{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(26px,4vw,54px);align-items:start}
+.foot-brand{display:flex;align-items:center;gap:13px;margin-bottom:12px}
+.foot-brand img{width:34px;height:auto}
+.foot-brand strong{display:block;font-size:clamp(1.25rem,2vw,1.4rem);font-weight:700;letter-spacing:.02em;color:#F4F2EC;line-height:1.3}
+.foot-brand em{display:block;font-style:normal;font-size:0.72rem;font-weight:500;letter-spacing:.03em;color:var(--gold);margin-top:4px}
+.foot-slogan{font-family:var(--serif);font-size:0.94rem;color:var(--gold-2);letter-spacing:-.01em;margin-top:14px}
+.foot-info{margin-top:18px;display:grid;gap:7px}
+.foot-info div{display:grid;grid-template-columns:84px 1fr;gap:12px;font-size:0.875rem;line-height:1.75}
+.foot-info dt{color:#6B7280}
+.foot-info dd{margin:0;color:var(--text-2);font-weight:300}
+.foot-info dd a{color:var(--gold-2)}
+.foot-info dd .flbl{color:#7D838F;margin-right:4px;font-size:0.78125rem}
+.foot-info dd .tel-main{font-size:1.0625rem;font-weight:600;color:#F4F2EC;letter-spacing:.015em}
+.foot-info dd a.tel-direct{font-size:0.8125rem;color:var(--text-2);font-weight:400}
+.legal{border:1px solid rgba(255,255,255,.07);padding:16px 18px;background:rgba(255,255,255,.015)}
+.legal h4{font-size:0.72rem;letter-spacing:.18em;color:#8A909B;margin-bottom:9px}
+.legal p{font-size:0.84rem;line-height:1.85;color:#8A909B;font-weight:300}
+.legal p + p{margin-top:8px}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px}
+.foot-links a{font-size:0.875rem;color:var(--text-2);transition:color .2s}
+.foot-links a:hover{color:var(--gold)}
+.foot-bottom{margin-top:clamp(28px,4vw,42px);padding-top:20px;border-top:1px solid rgba(255,255,255,.06);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;font-size:0.8rem;color:#7D838F}
+
+/* ---------- mobile sticky bar ---------- */
+.mbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:90;background:rgba(11,12,16,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line-soft);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:8px}
+.mbar a{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 10px;border-radius:2px;font-size:0.9rem;font-weight:700}
+.mbar svg{width:15px;height:15px;flex:0 0 auto}
+.mbar .m-call{background:var(--gold);color:#0B0C10}
+.mbar .m-sms{border:1px solid rgba(212,175,55,.42);color:var(--gold-2);background:rgba(212,175,55,.05)}
+
+/* ---------- responsive ---------- */
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .sys-panel{max-width:560px}
+  .services{grid-template-columns:repeat(2,1fr)}
+  .span-2{grid-column:span 1}
+  .places{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .contact-grid{grid-template-columns:1fr}
+  .foot-top{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+  .nav{display:none}
+  .header-call{display:none}
+  .menu-toggle{display:inline-flex}
+}
+@media (max-width:720px){
+  body{font-size:1rem;padding-bottom:66px}
+  .band-list{grid-template-columns:repeat(2,1fr)}
+  .band-item{padding:20px 0 20px 14px}
+  .band-item:nth-child(odd){border-left:0;padding-left:0}
+  .band-item:nth-child(n+3){border-top:1px solid var(--line-soft)}
+  .hero{padding-top:calc(var(--header-h) + 34px)}
+  .hero-actions .btn{flex:1 1 100%}
+  .services{grid-template-columns:1fr}
+  .places{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .contact-list div{grid-template-columns:72px 1fr}
+  .foot-info div{grid-template-columns:72px 1fr}
+  .mbar{display:flex}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="무영시스템 상단으로">
+      <img src="assets/logo-system-mark.png" alt="" width="26" height="32">
+      <span class="brand-text">
+        <span class="brand-crumb"><span class="bp">무영인텔리전스</span><span class="bsep" aria-hidden="true">&gt;</span><strong>무영시스템</strong></span>
+        <em>CCTV·출입통제·유지보수</em>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#services">서비스</a>
+      <a href="#spaces">현장별 안내</a>
+      <a href="#process">진행 절차</a>
+      <a href="#consult">상담 신청</a>
+    </nav>
+    <a class="header-call" href="tel:01074867478">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+      <span class="hc-txt"><span class="hc-lbl">대표</span> 010-7486-7478</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileMenu"><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services">서비스 <b>01</b></a>
+    <a href="#spaces">현장별 안내 <b>02</b></a>
+    <a href="#process">진행 절차 <b>03</b></a>
+    <a href="#consult">상담 신청 <b>04</b></a>
+    <a href="tel:01074867478"><span>전화 상담 · 010-7486-7478</span> <b>☎</b></a>
+    <a href="sms:01074867478?body=%5B%EB%AC%B4%EC%98%81%EC%8B%9C%EC%8A%A4%ED%85%9C%5D%20%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%20%EC%83%81%EB%8B%B4%20%EA%B0%80%EB%8A%A5%20%EC%97%AC%EB%B6%80%EB%A7%8C%20%EB%A8%BC%EC%A0%80%20%EC%97%AC%EC%AD%99%EA%B3%A0%20%EC%8B%B6%EC%8A%B5%EB%8B%88%EB%8B%A4.%20%28%EC%9E%90%EC%84%B8%ED%95%9C%20%EC%82%AC%EC%A0%95%EC%9D%80%20%ED%86%B5%ED%99%94%20%EB%95%8C%20%EB%A7%90%EC%94%80%EB%93%9C%EB%A6%AC%EA%B2%A0%EC%8A%B5%EB%8B%88%EB%8B%A4%29">문자 상담 <b>✉</b></a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <span class="hero-photo" aria-hidden="true"></span>
+    <div class="wrap hero-grid">
+      <div>
+        <div class="hero-badges">
+          <span class="hero-eyebrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2 4 5.5v6c0 5 3.4 9.3 8 10.5 4.6-1.2 8-5.5 8-10.5v-6L12 2Z"/><path d="m8.6 12 2.4 2.4 4.4-4.6"/></svg>
+            사전 상담 후 견적 안내
+          </span>
+          <span class="hero-eyebrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M12 12v3"/></svg>
+            제휴 시공 파트너 연결
+          </span>
+        </div>
+
+        <h1 class="hero-title" id="heroTitle">
+          <span class="line">매장·상가·건물 CCTV,</span>
+          <span class="line"><span class="hl">출입통제 설치·교체</span></span>
+          <span class="line">유지보수까지 상담합니다</span>
+        </h1>
+
+        <p class="hero-lede">
+          무영시스템은 상가·매장·건물의 CCTV와 출입통제 설치·유지보수를 상담합니다.<br>
+          현장을 먼저 보고 필요한 장비와 자리를 정리한 뒤, 시공은 제휴 시공 파트너와 함께합니다.
+        </p>
+        <p class="hero-lede">
+          매장·상가·오피스텔·공장·주차장까지. <strong>기존 CCTV 교체와 추가 설치도 상담합니다.</strong>
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-gold btn-call" href="tel:01074867478">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            전화 상담 <span class="btn-num">010-7486-7478</span>
+          </a>
+          <a class="btn btn-outline" href="#consult">
+            설치 상담·견적 문의
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <p class="hero-note">
+          <span>전화·문자 상담 모두 가능 · <span class="hl">사전 상담 후 견적서를 제출합니다</span></span>
+          <span class="hn-sub">사진 한 장만 보내주셔도 대략적인 안내는 가능합니다.</span>
+        </p>
+      </div>
+
+      <!-- SYSTEM PANEL -->
+      <aside class="sys-panel" aria-label="무영시스템 서비스 요약">
+        <div class="sys-panel-head">
+          <span>무영시스템 · 사전 상담 항목</span>
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+        <div class="sys-stage">
+          <img class="stage-photo" src="assets/cctv-hero.jpg" alt="벽면에 설치된 CCTV 카메라" width="1280" height="731" loading="lazy">
+          <span class="stage-shade" aria-hidden="true"></span>
+          <span class="scan" aria-hidden="true"></span>
+          <span class="stage-tag">사전 설계 · CCTV</span>
+        </div>
+        <div class="sys-panel-rows">
+          <div class="sys-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>
+            <span class="txt">CCTV 설치·유지보수</span>
+            <b>교체·추가 설치</b>
+          </div>
+          <div class="sys-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/></svg>
+            <span class="txt">출입통제</span>
+            <b>지문·카드·번호키</b>
+          </div>
+          <div class="sys-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2 4 5.5v6c0 5 3.4 9.3 8 10.5 4.6-1.2 8-5.5 8-10.5v-6L12 2Z"/><path d="m8.6 12 2.4 2.4 4.4-4.6"/></svg>
+            <span class="txt">유지보수·점검</span>
+            <b>원격 확인·정기 점검</b>
+          </div>
+        </div>
+        <div class="sys-panel-foot">
+          <span><span class="pf-lbl">대표</span>010-7486-7478</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- CREDENTIAL BAND -->
+  <section class="band" aria-label="무영시스템 한눈에 보기">
+    <div class="wrap">
+      <dl class="band-list">
+        <div class="band-item"><dt>맞춤 설계</dt><dd><b>사전 상담 후 설계</b><br>공간·사진에 맞춰 카메라·출입 위치 정리</dd></div>
+        <div class="band-item"><dt>출입통제</dt><dd><b>지문·카드·번호키</b><br>출입 방식 안내</dd></div>
+        <div class="band-item"><dt>시공 파트너</dt><dd><b>제휴 시공 파트너 연결</b><br>사전 상담·설계 안내·일정 조율</dd></div>
+        <div class="band-item"><dt>상담</dt><dd><b class="hl">대표 010-7486-7478</b><br>전화 · 문자 상담</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services" aria-labelledby="servicesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">01 — 서비스 분야</span>
+        <h2 id="servicesTitle">CCTV · 출입통제 · 유지보수,<br>한 곳에서 상담합니다</h2>
+        <p class="lead">CCTV와 출입통제 설치, 유지보수를 한 곳에서 상담합니다. 건물 구조와 운영 시간을 먼저 듣고 꼭 필요한 설비만 정리해 드립니다. 시공은 제휴 시공 파트너가 진행합니다.</p>
+      </div>
+
+      <div class="services">
+        <article class="card span-2">
+          <div class="card-top">
+            <span class="idx">01</span>
+            <span class="c-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="m15 10 6-3.5v11L15 14"/><path d="M6.5 17v3M17 4.5 19.5 6"/></svg>
+            </span>
+          </div>
+          <h3>CCTV 설치 · 유지보수</h3>
+          <p>매장·상가·오피스텔·공장·주차장에 CCTV를 설치하거나 교체합니다. 현장을 보고 카메라 위치와 대수, 녹화 방식을 정리해 드립니다.</p>
+          <ul class="checks">
+            <li>사진·공간 검토 후 카메라 위치·대수 결정</li>
+            <li>기존 CCTV 화질 저하·녹화 오류 점검</li>
+            <li>안 보이는 곳 보완 · 저장 용량·보관 기간 상담</li>
+            <li>휴대폰 원격 확인 설정 · 유지보수</li>
+          </ul>
+        </article>
+
+        <article class="card span-2">
+          <div class="card-top">
+            <span class="idx">02</span>
+            <span class="c-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/><circle cx="17" cy="6" r="2.2"/><path d="M17 3.8V6l1.5 1"/></svg>
+            </span>
+          </div>
+          <h3>출입통제</h3>
+          <p>지문·카드·번호키 출입통제를 설치합니다. 출입 기록이 필요한 사무실, 야간에 비어 있는 매장, 공유 공간에 맞는 방식을 안내합니다.</p>
+          <ul class="checks">
+            <li>지문 · 카드 · 비밀번호 · 번호키 선택</li>
+            <li>무인매장 출입관리·원격 출입 제어</li>
+            <li>직원별 출입 권한·출입 기록 관리</li>
+            <li>도어락·인터폰·자동문 연동 상담</li>
+          </ul>
+        </article>
+
+        <article class="card span-2">
+          <div class="card-top">
+            <span class="idx">03</span>
+            <span class="c-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </span>
+          </div>
+          <h3>기존 설비 점검 · 유지보수</h3>
+          <span class="c-tag">원격 확인 · 정기 점검</span>
+          <p>이미 설치된 CCTV와 출입통제가 제대로 작동하는지 점검합니다. 화질 저하, 녹화 오류, 출입통제 오류처럼 쓰다 보면 생기는 증상을 확인하고 필요한 조치를 안내합니다.</p>
+          <ul class="checks">
+            <li>CCTV 화질·녹화 상태 점검</li>
+            <li>출입통제 장비 작동 상태 점검</li>
+            <li>휴대폰 원격 확인 설정·재연결</li>
+            <li>건물주·관리단 정기 점검 상담</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPACES -->
+  <section class="section alt" id="spaces" aria-labelledby="spacesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">02 — 현장별 안내</span>
+        <h2 id="spacesTitle">공간별로 꼭 필요한<br>위치와 사양만 잡습니다</h2>
+        <p class="lead">출입구·계산대·창고·복도 끝. 현장을 직접 봐야 알 수 있는 자리가 있습니다. 건물 구조와 운영 방식을 듣고 설치 위치를 정합니다.</p>
+      </div>
+
+      <div class="places">
+        <div class="place">
+          <span class="p-no">01</span>
+          <h3>상가 · 매장</h3>
+          <p>출입구와 계산대, 물품 진열 구간을 확인할 수 있게 배치합니다. 무인 시간대 출입관리도 함께 설치합니다.</p>
+          <div class="p-tags"><span>CCTV</span><span>무인매장 출입</span></div>
+        </div>
+        <div class="place">
+          <span class="p-no">02</span>
+          <h3>오피스텔 · 근린생활시설</h3>
+          <p>공용 현관·엘리베이터·주차장 진입로에서 보이지 않는 곳을 점검합니다. 출입 기록이 필요한 곳은 <span class="nw">카드·지문 출입통제로</span> 안내합니다.</p>
+          <div class="p-tags"><span>공용부 CCTV</span><span>공동현관 출입</span><span>카드·지문</span></div>
+        </div>
+        <div class="place">
+          <span class="p-no">03</span>
+          <h3>무인매장</h3>
+          <p>야간 무인 운영에 맞춰 출입 인증과 CCTV 위치를 정합니다. 원격으로 출입 상태를 관리하는 방법도 안내합니다.</p>
+          <div class="p-tags"><span>번호키·카드</span><span>원격 관리</span></div>
+        </div>
+        <div class="place">
+          <span class="p-no">04</span>
+          <h3>사무실 · 공유오피스</h3>
+          <p>부서별·직원별 출입 권한을 나누고, 출입 기록이 남는 방식으로 설치합니다. 문서·장비 보관 구역은 따로 점검합니다.</p>
+          <div class="p-tags"><span>권한별 출입</span><span>출입 기록</span></div>
+        </div>
+        <div class="place">
+          <span class="p-no">05</span>
+          <h3>공장 · 창고 · 주차장</h3>
+          <p>면적이 넓고 야외 구간이 긴 곳은 케이블 거리와 녹화 범위를 먼저 계산합니다. 출입구와 자재 구역을 나눠 카메라 위치를 잡습니다.</p>
+          <div class="p-tags"><span>광역 CCTV</span><span>야외 구간</span><span>자재 구역</span></div>
+        </div>
+        <div class="place">
+          <span class="p-no">06</span>
+          <h3>빌라 · 주거 건물 공용부</h3>
+          <p>현관·계단·주차장 공용부에 필요한 장비만 골라 설치합니다. 공용부 CCTV와 공동현관 출입통제를 현장에 맞춰 정리하고, 정기 점검 일정을 잡습니다.</p>
+          <div class="p-tags"><span>공용부</span><span>정기 점검</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section" id="process" aria-labelledby="processTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">03 — 진행 절차</span>
+        <h2 id="processTitle">상담부터 사후 점검까지<br>네 단계로 진행합니다</h2>
+        <p class="lead">사전 상담과 설계 안내, 일정 조율은 무영시스템이 맡고 실제 시공·설치는 제휴 시공 파트너가 진행합니다. 단계별로 누가 하는 일인지 적어 두었습니다.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <span class="s-num">01</span>
+          <h3>전화 · 문자 상담</h3>
+          <p>공간 유형, 현재 CCTV·출입 상태, 원하는 기능을 간단히 듣습니다. 사진 한 장만 있어도 대략적인 방향을 안내합니다.</p>
+          <span class="s-who">무영시스템</span>
+        </div>
+        <div class="step">
+          <span class="s-num">02</span>
+          <h3>사전 설계 · 범위 정리</h3>
+          <p>사진·도면과 동선을 먼저 검토해 카메라 위치·대수, 출입 방식, 예상 견적 범위를 정리하고 필요 시 방문 일정을 잡습니다.</p>
+          <span class="s-who">무영시스템</span>
+        </div>
+        <div class="step">
+          <span class="s-num">03</span>
+          <h3>파트너 견적 · 일정</h3>
+          <p>정리한 내용을 바탕으로 견적서·계약서는 제휴 시공 파트너 명의로 제출됩니다. 비용은 사전에 합의한 범위에서만 청구합니다.</p>
+          <span class="s-who">제휴 시공 파트너</span>
+        </div>
+        <div class="step">
+          <span class="s-num">04</span>
+          <h3>시공 · 사후 점검</h3>
+          <p>설치와 세팅은 파트너가 진행하고, 완료 후 화면·녹화 상태와 모바일 확인 방법을 점검합니다.</p>
+          <span class="s-who">제휴 시공 파트너 · 무영시스템</span>
+        </div>
+      </div>
+
+      <div class="notice">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+        <p><b>제휴 시공 파트너 안내</b> — 무영시스템은 사전 상담·설계 안내와 제휴 파트너 연결을 맡습니다. 실제 시공·설치는 무영시스템과 협력하는 <b>제휴 시공 파트너 업체</b>가 진행하며, 시공 전에 확정 견적과 일정을 문서로 안내합니다. <b>계약은 각 사업자 명의로 체결됩니다.</b></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONSULT -->
+  <section class="section alt" id="consult" aria-labelledby="consultTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">04 — 설치 상담 · 견적 문의</span>
+        <h2 id="consultTitle">설치 전 사전 상담·견적부터<br>받아보세요</h2>
+        <p class="lead">전화나 문자로 공간과 상황을 알려주시면 필요한 설치 범위와 예상 비용을 안내해 드립니다. 아래 신청서를 남겨주셔도 순서대로 연락드립니다.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <span class="eyebrow">전화 · 문자 상담</span>
+          <div class="ci-phones">
+            <div class="ci-main">
+              <span class="ci-lbl">대표</span>
+              <a class="ci-phone" href="tel:01074867478">010-7486-7478</a>
+            </div>
+          </div>
+          <p class="ci-sub">전화가 어려우면 문자로 남겨주세요. 공간 유형과 궁금한 점을 적어 보내주시면 확인 후 답변드립니다.</p>
+          <div class="contact-actions">
+            <a class="btn btn-gold btn-call" href="tel:01074867478">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+              전화 상담 <span class="btn-num">010-7486-7478</span>
+            </a>
+            <a class="btn btn-outline" href="sms:01074867478?body=%5B%EB%AC%B4%EC%98%81%EC%8B%9C%EC%8A%A4%ED%85%9C%5D%20%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%20%EC%83%81%EB%8B%B4%20%EA%B0%80%EB%8A%A5%20%EC%97%AC%EB%B6%80%EB%A7%8C%20%EB%A8%BC%EC%A0%80%20%EC%97%AC%EC%AD%99%EA%B3%A0%20%EC%8B%B6%EC%8A%B5%EB%8B%88%EB%8B%A4.%20%28%EC%9E%90%EC%84%B8%ED%95%9C%20%EC%82%AC%EC%A0%95%EC%9D%80%20%ED%86%B5%ED%99%94%20%EB%95%8C%20%EB%A7%90%EC%94%80%EB%93%9C%EB%A6%AC%EA%B2%A0%EC%8A%B5%EB%8B%88%EB%8B%A4%29">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
+              문자 상담
+            </a>
+          </div>
+          <dl class="contact-list">
+            <div><dt>상담 분야</dt><dd>CCTV 설치·유지보수 · 출입통제 · 정기 점검</dd></div>
+            <div><dt>대응 지역</dt><dd>광주·전남 현장 상담 / 전국 일정 협의</dd></div>
+            <div><dt>운영 담당</dt><dd><b>무영시스템</b> — 사전 상담·설계 안내·일정 조율</dd></div>
+            <div><dt>시공 담당</dt><dd><b>제휴 시공 파트너 업체</b> — 실제 시공·설치</dd></div>
+          </dl>
+        </div>
+
+        <div class="form-card">
+          <h3>설치 상담·견적 문의서</h3>
+          <p><b style="display:inline-block;margin-bottom:8px;padding:3px 9px;border:1px solid rgba(212,175,55,.45);border-radius:2px;color:var(--gold-2);font-size:.75rem;font-weight:600;letter-spacing:.06em">4칸 · 30초</b><br>연락처와 요청 내용을 남겨주시면 확인 후 연락드립니다. 내용은 상담 목적으로만 사용합니다.</p>
+          <form action="https://api.web3forms.com/submit" method="POST" id="consultForm">
+            <input type="hidden" name="access_key" value="7ca6bff4-0cdd-4e47-9ed4-b55bf9353540">
+            <input type="hidden" name="subject" value="[무영시스템] 홈페이지 설치 상담·견적 문의">
+            <input type="hidden" name="from_name" value="무영시스템 홈페이지">
+            <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+
+            <div class="field">
+              <label for="s-kind">요청 구분<span class="req">*</span></label>
+              <select id="s-kind" name="요청 구분" required>
+                <option value="설치 상담 요청" selected>설치 상담 요청</option>
+                <option value="견적서 제출 요청">견적서 제출 요청</option>
+                <option value="기존 장비 점검·유지보수">기존 장비 점검·유지보수</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="s-tel">연락처<span class="req">*</span></label>
+              <input id="s-tel" name="연락처" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required>
+            </div>
+
+            <div class="field">
+              <label for="s-type">공간 유형<span class="req">*</span></label>
+              <select id="s-type" name="공간 유형" required>
+                <option value="" selected disabled>선택해 주세요</option>
+                <option>상가 · 매장</option>
+                <option>오피스텔 · 근린생활시설</option>
+                <option>무인매장</option>
+                <option>사무실 · 공유오피스</option>
+                <option>공장 · 창고 · 주차장</option>
+                <option>빌라 · 주거 건물 공용부</option>
+                <option>기타</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="s-msg">문의 내용<span class="req">*</span></label>
+              <textarea id="s-msg" name="문의 내용" rows="3" placeholder="예) 매장 CCTV 4대 교체와 출입통제 설치를 생각하고 있습니다. 광주 남구입니다." required></textarea>
+            </div>
+
+            <div class="consent">
+              <input id="s-agree" name="개인정보 수집·이용 동의" type="checkbox" value="동의함" required>
+              <label for="s-agree">
+                <b>개인정보 수집·이용에 동의합니다.</b><span class="req">*</span>
+                <span class="consent-detail">연락처와 문의 내용은 상담 회신 목적으로만 쓰고, 상담 종료 후 3개월 안에 파기합니다.</span>
+              </label>
+            </div>
+
+            <button class="submit" type="submit">요청 보내기</button>
+            <p class="form-err" id="consultError" role="alert" hidden>전송 중 일시적인 오류가 발생했습니다. 다시 시도하거나 <a class="nw" href="tel:01074867478">010-7486-7478</a>로 연락 주세요.</p>
+            <p class="form-foot">전송 후 이 화면에서 접수 완료를 바로 확인할 수 있습니다. 폼 전송이 어려우면 전화(<span class="nw">010-7486-7478</span>)나 문자로 연락 주세요.</p>
+          </form>
+
+          <div class="form-status" id="consultStatus" role="status" aria-live="polite" tabindex="-1" hidden>
+            <span class="fs-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12.5 9.5 17.5 19.5 7"/></svg></span>
+            <h4>상담 신청이 정상 접수되었습니다.</h4>
+            <p>남겨주신 연락처로 확인 후 순서대로 연락드리겠습니다.</p>
+            <p>급한 문의는 <a class="nw" href="tel:01074867478">010-7486-7478</a>로 전화 주세요.</p>
+            <button class="fs-again" type="button" id="consultAgain">다시 작성하기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- PARTNER PROPOSAL · 협력 시공업체 제휴·제안 접수 (12/21~22 후배 업체 미팅 후 공개 예정)
+  <section class="section" id="partner" aria-labelledby="partnerTitle" style="border-top:1px solid rgba(212,175,55,.16);background:rgba(13,16,22,.85)">
+    <div class="wrap">
+      <div class="consult-grid">
+        <div>
+          <div class="sec-head" style="margin-bottom:0">
+            <span class="eyebrow">05 — 시공 파트너 제휴</span>
+            <h2 id="partnerTitle">협력 시공업체<br>제휴·제안 접수</h2>
+            <p class="lead">
+              CCTV·출입통제 시공업체에서 무영시스템으로 제안서를 보내실 수 있습니다.
+            </p>
+            <p class="lead" style="margin-top:10px;font-size:.9rem;color:#9EA4B0">
+              광주·전남 현장 시공 및 유지보수 협력을 원하시는 시공업체는 아래 간이 접수 또는 메일로 제안서(PDF·단가표)를 보내주세요.
+            </p>
+          </div>
+          <dl class="consult-meta" style="margin-top:24px">
+            <div><dt>제안서 메일</dt><dd><a href="mailto:help@muyoung.co.kr?subject=%5B%EB%AC%B4%EC%98%81%EC%8B%9C%EC%8A%A4%ED%85%9C%20%ED%98%91%EB%A0%A5%20%EC%A0%9C%EC%95%88%5D%20%EC%97%85%EC%B2%B4%EB%AA%85" style="color:var(--gold-2);font-weight:600">help@muyoung.co.kr</a></dd></div>
+            <div><dt>안내</dt><dd>본 접수는 제휴·제안 검토용이며 협력 확정을 의미하지 않습니다. 검토 후 필요 시 연락드립니다.</dd></div>
+          </dl>
+          <div style="margin-top:18px">
+            <a class="btn btn-outline" href="mailto:help@muyoung.co.kr?subject=%5B%EB%AC%B4%EC%98%81%EC%8B%9C%EC%8A%A4%ED%85%9C%20%ED%98%91%EB%A0%A5%20%EC%A0%9C%EC%95%88%5D%20%EC%97%85%EC%B2%B4%EB%AA%85">메일로 제안서 PDF 직접 첨부하기 →</a>
+          </div>
+        </div>
+
+        <div class="form-card" style="border-color:rgba(255,255,255,.14);background:rgba(22,26,35,.88)">
+          <h3>협력 시공업체 제안 접수서</h3>
+          <p><b style="display:inline-block;margin-bottom:8px;padding:3px 9px;border:1px solid rgba(255,255,255,.22);border-radius:2px;color:#C8CDD7;font-size:.75rem;font-weight:600;letter-spacing:.06em">시공업체 전용</b><br>고객용 상담 폼이 아닙니다. 제휴·제안 내용을 남겨주시거나 위 메일 버튼으로 제안서 PDF를 보내주세요.</p>
+          <form action="https://api.web3forms.com/submit" method="POST" id="partnerForm">
+            <input type="hidden" name="access_key" value="7ca6bff4-0cdd-4e47-9ed4-b55bf9353540">
+            <input type="hidden" name="subject" value="[무영시스템] 협력 시공업체 제휴·제안 접수">
+            <input type="hidden" name="from_name" value="무영시스템 협력업체 제안 창구">
+            <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+
+            <div class="field">
+              <label for="p-company">업체명 · 담당자명<span class="req">*</span></label>
+              <input id="p-company" name="업체명 및 담당자" type="text" placeholder="예) ○○시큐리티 / 김○○" required>
+            </div>
+
+            <div class="field">
+              <label for="p-tel">담당자 연락처<span class="req">*</span></label>
+              <input id="p-tel" name="연락처" type="tel" inputmode="tel" placeholder="010-0000-0000" required>
+            </div>
+
+            <div class="field">
+              <label for="p-scope">시공 가능 분야 · 면허 범위<span class="req">*</span></label>
+              <select id="p-scope" name="시공 및 면허 범위" required>
+                <option value="" selected disabled>선택해 주세요</option>
+                <option>CCTV 설치·유지보수 (1,000㎡ 이하)</option>
+                <option>CCTV + 정보통신공사업 면허 보유</option>
+                <option>출입통제 설비</option>
+                <option>CCTV · 출입통제 · 유지보수 전체</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="p-msg">제안 내용 (대응 지역 · 제안서 링크 등)<span class="req">*</span></label>
+              <textarea id="p-msg" name="제안 내용" rows="3" placeholder="예) 광주·전남 전지역 대응 가능, 제안서 링크 또는 주요 시공 내역" required></textarea>
+            </div>
+
+            <div class="consent">
+              <input id="p-agree" name="개인정보 수집·이용 동의" type="checkbox" value="동의함" required>
+              <label for="p-agree">
+                <b>제안 검토를 위한 연락처·업체 정보 수집에 동의합니다.</b><span class="req">*</span>
+                <span class="consent-detail">제출 내용은 제휴 검토 목적으로만 사용됩니다.</span>
+              </label>
+            </div>
+
+            <button class="submit" type="submit" style="background:rgba(255,255,255,.1);color:#F4F2EC;border:1px solid rgba(255,255,255,.28)">제안서 접수 보내기</button>
+            <p class="form-err" id="partnerError" role="alert" hidden>전송 중 오류가 발생했습니다. <a href="mailto:help@muyoung.co.kr">help@muyoung.co.kr</a>로 직접 보내주세요.</p>
+          </form>
+
+          <div class="form-status" id="partnerStatus" role="status" aria-live="polite" tabindex="-1" hidden>
+            <span class="fs-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12.5 9.5 17.5 19.5 7"/></svg></span>
+            <h4>협력 제안이 정상 접수되었습니다.</h4>
+            <p>내용을 검토한 뒤 필요 시 남겨주신 연락처로 연락드리겠습니다. 별도 PDF 파일은 <a href="mailto:help@muyoung.co.kr">help@muyoung.co.kr</a>로 보내주세요.</p>
+            <button class="fs-again" type="button" id="partnerAgain">다시 작성하기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  -->
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="foot-brand">
+          <img src="assets/logo-system-mark.png" alt="" width="34" height="42">
+          <span>
+            <strong>무영시스템</strong>
+            <em>CCTV·출입통제·유지보수</em>
+          </span>
+        </div>
+        <p class="foot-slogan">사전 상담 후 필요한 장비만 안내합니다</p>
+        <dl class="foot-info">
+          <div><dt>상호</dt><dd>무영시스템 <span style="color:#7D838F">(무영인텔리전스 사업부)</span></dd></div>
+          <div><dt>상담 분야</dt><dd>CCTV 설치·유지보수 · 출입통제 · 정기 점검</dd></div>
+          <div><dt>연락처</dt><dd><span class="flbl">대표</span> <a class="tel-main" href="tel:01074867478">010-7486-7478</a><br>help@muyoung.co.kr</dd></div>
+          <div><dt>활동 지역</dt><dd>광주·전남 현장 상담 / 전국 일정 협의</dd></div>
+        </dl>
+      </div>
+
+      <div>
+        <div class="legal">
+          <h4>안내</h4>
+          <p>무영시스템은 CCTV·출입통제·유지보수 사전 상담과 설계 안내, 제휴 파트너 연결을 맡습니다. 실제 시공·설치는 제휴 시공 파트너 업체가 진행하며, 시공 전에 확정 견적과 일정을 안내합니다.</p>
+          <p>상담 내용과 견적은 실제 설치 조건과 현장 상황에 따라 달라질 수 있습니다.</p>
+        </div>
+        <div class="foot-links">
+          <a href="#services">서비스</a>
+          <a href="#spaces">현장별 안내</a>
+          <a href="#process">진행 절차</a>
+          <a href="#consult">상담 신청</a>
+          <a href="https://muyoung.co.kr/" target="_blank" rel="noopener">무영인텔리전스</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 무영시스템</span>
+      <span>무영인텔리전스 / 탐정 · 무영시스템</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mbar" aria-label="빠른 상담">
+  <a class="m-call" href="tel:01074867478">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+    전화 상담
+  </a>
+  <a class="m-sms" href="sms:01074867478?body=%5B%EB%AC%B4%EC%98%81%EC%8B%9C%EC%8A%A4%ED%85%9C%5D%20%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%20%EC%83%81%EB%8B%B4%20%EA%B0%80%EB%8A%A5%20%EC%97%AC%EB%B6%80%EB%A7%8C%20%EB%A8%BC%EC%A0%80%20%EC%97%AC%EC%AD%99%EA%B3%A0%20%EC%8B%B6%EC%8A%B5%EB%8B%88%EB%8B%A4.%20%28%EC%9E%90%EC%84%B8%ED%95%9C%20%EC%82%AC%EC%A0%95%EC%9D%80%20%ED%86%B5%ED%99%94%20%EB%95%8C%20%EB%A7%90%EC%94%80%EB%93%9C%EB%A6%AC%EA%B2%A0%EC%8A%B5%EB%8B%88%EB%8B%A4%29">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
+    문자 상담
+  </a>
+</div>
+
+<script>
+(function(){
+  var header = document.getElementById('siteHeader');
+  var onScroll = function(){ header.classList.toggle('scrolled', window.scrollY > 8); };
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  var mt = document.getElementById('menuToggle');
+  var mm = document.getElementById('mobileMenu');
+  if (mt && mm) {
+    mt.addEventListener('click', function(){
+      var open = mm.classList.toggle('open');
+      mt.setAttribute('aria-expanded', open ? 'true' : 'false');
+      mt.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    });
+    mm.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){
+        mm.classList.remove('open');
+        mt.setAttribute('aria-expanded','false');
+      });
+    });
+  }
+
+  /* 상담 폼 & 협력업체 제안 폼 — Web3Forms 전송 */
+  function wireWeb3Form(formId, statusId, againId, errId, focusId, defaultLabel) {
+    var form = document.getElementById(formId);
+    if (!form) return;
+    var btn = form.querySelector('.submit');
+    var status = document.getElementById(statusId);
+    var again = document.getElementById(againId);
+    var err = document.getElementById(errId);
+    var label = btn ? btn.textContent : defaultLabel;
+    var busy = false;
+    var reset = function(){ busy = false; if (btn) { btn.disabled = false; btn.textContent = label; } if (err) err.hidden = true; };
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if (busy) return;
+      busy = true;
+      if (err) err.hidden = true;
+      if (btn) { btn.disabled = true; btn.textContent = '전송 중...'; }
+
+      var fd = new FormData(form);
+      var payload = {};
+      fd.forEach(function(v,k){ if (typeof v === 'string') payload[k] = v; });
+      var ctl = ('AbortController' in window) ? new AbortController() : null;
+      var timer = setTimeout(function(){ if (ctl) ctl.abort(); }, 22000);
+
+      fetch('https://api.web3forms.com/submit', {
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body: JSON.stringify(payload),
+        signal: ctl ? ctl.signal : undefined
+      }).then(function(res){
+        return res.json().catch(function(){ return {}; }).then(function(data){ return {ok:res.ok, data:data||{}}; });
+      }).then(function(r){
+        clearTimeout(timer);
+        var d = r.data || {};
+        var failed = (d.success === false || String(d.success) === 'false');
+        if (r.ok && !failed) {
+          busy = false;
+          if (btn) { btn.disabled = false; btn.textContent = label; }
+          if (err) err.hidden = true;
+          if (status) { status.hidden = false; form.hidden = true; try { status.focus({preventScroll:true}); } catch(_) { status.focus(); } }
+        } else { reset(); if (err) err.hidden = false; }
+      }).catch(function(){
+        clearTimeout(timer); reset(); if (err) err.hidden = false;
+      });
+    });
+
+    if (again) {
+      again.addEventListener('click', function(){
+        form.reset(); reset();
+        form.hidden = false;
+        if (status) status.hidden = true;
+        var first = document.getElementById(focusId);
+        if (first) { try { first.focus({preventScroll:true}); } catch(_) { first.focus(); } }
+      });
+    }
+  }
+
+  wireWeb3Form('consultForm', 'consultStatus', 'consultAgain', 'consultError', 's-tel', '요청 보내기');
+  wireWeb3Form('partnerForm', 'partnerStatus', 'partnerAgain', 'partnerError', 'p-company', '제안서 접수 보내기');
+})();
+</script>
+</body>
+</html>
