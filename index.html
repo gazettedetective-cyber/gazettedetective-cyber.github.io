@@ -528,6 +528,7 @@ button{font-family:inherit}
 }
 .span-3{grid-column:span 3}
 .span-2{grid-column:span 2}
+.services-more{grid-column:1/-1;margin-top:2px;font-size:0.9rem;line-height:1.75;color:var(--text-2);letter-spacing:-.005em}
 
 .limits{
   margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:1px;
@@ -1071,7 +1072,6 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
   .step .rail::before{right:0}
   .contact-grid,.foot-top{grid-template-columns:1fr}
   .s-card{width:clamp(200px,24vw,238px)}
-  .principles{grid-template-columns:repeat(2,1fr)}
   .band-list{grid-template-columns:repeat(2,1fr)}
   .band-item:nth-child(3){border-left:0;padding-left:0}
   .band-item{padding-top:20px;padding-bottom:20px}
@@ -1370,7 +1370,7 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
       <img src="assets/logo-shield.png" alt="" width="26" height="32">
       <span class="brand-text">
         <strong>무영인텔리전스</strong>
-        <em class="kci">탐정 · KCI 한국탐정연맹 5기</em>
+        <em class="kci">탐정 · 무영시스템 CCTV·출입통제</em>
       </span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
@@ -1431,7 +1431,7 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
         </span>
         <span class="hero-scene">
           <span class="hanja">증거</span>
-          <span class="slogan"><span class="sr-only">, </span>감정이 아닌 사실로 답합니다</span>
+          <span class="slogan"><span class="sr-only">는 </span>사실로 답합니다</span>
         </span>
         <span class="hero-scene">
           <span class="hanja">약속</span>
@@ -1457,11 +1457,11 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
       <div class="hero-ledes">
         <p class="hero-lede">
           무영인텔리전스는 법이 허용한 범위 안에서 사실관계를 확인하고, 그 기록을 정리하여 의뢰인에게 전달해드립니다.<br>
-          <strong>미행·위치추적·도청 같은 <span class="hl">위법한 방법은 쓰지 않습니다</span>.</strong>
+          <strong><span class="nw">미행·위치추적·도청</span> 같은 <span class="hl">위법한 방법은 쓰지 않습니다</span>.</strong>
         </p>
         <p class="hero-lede">
-          외도·상간, 사기·잠적, 기업 비리까지 추측이 아닌 확인된 기록만 남깁니다.<br>
-          <strong>일자별 조사보고서와 <span class="hl">원본 자료</span>로 민·형사 절차의 출발점을 만듭니다.</strong>
+          <span class="nw">외도·상간</span>, <span class="nw">사기·잠적</span>, 기업 비리까지 추측이 아닌 확인된 기록만 남깁니다.<br>
+          <strong>일자별 조사보고서와 <span class="hl">원본 자료</span>로 <span class="nw">민·형사</span> 절차의 출발점을 만듭니다.</strong>
         </p>
         <p class="hero-lede">
           비공개 기초상담은 무료이며, 되는 일과 어려운 일을 먼저 솔직히 말씀드립니다.<br>
@@ -1479,7 +1479,7 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
       </div>
-      <p class="hero-note"><span>비공개 기초상담 무료 · <span class="hl">그 외 심층상담 및 대면상담 유료</span></span><span class="hn-sub">신청서는 3칸이면 끝납니다 · 전화·문자 상담도 가능</span></p>
+      <p class="hero-note"><span>비공개 기초상담 무료 · <span class="hl">그 외 심층상담 및 <span class="nw">대면상담 유료</span></span></span><span class="hn-sub">신청서는 3칸이면 끝납니다 · 전화·문자 상담도 가능</span></p>
 
       <div class="hero-ind" role="group" aria-label="히어로 장면">
         <button type="button" class="is-active" aria-current="true" aria-label="01 장면 — 합법 사실확인">01<span class="bar" aria-hidden="true"></span></button>
@@ -1524,24 +1524,12 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
     </div>
   </section>
 
-  <!-- CREDENTIALS -->
-  <section class="band" aria-label="한눈에 보는 무영인텔리전스">
-    <div class="wrap">
-      <dl class="band-list">
-        <div class="band-item"><dt>MEMBERSHIP</dt><dd><b class="kci">(KCI한국탐정연맹중앙회)</b><br>무영인텔리전스 탐정</dd></div>
-        <div class="band-item"><dt>CONTRACT</dt><dd><b>글로싸인 전자 위임계약</b><br>비대면 표준 계약서</dd></div>
-        <div class="band-item"><dt>AREA</dt><dd><b>광주·전남 / 동탄본부</b><br>전국 출장 대응</dd></div>
-        <div class="band-item"><dt>CONTACT</dt><dd><b class="hl"><span class="hc-lbl" style="color:var(--gold);font-weight:600">대표</span> 010-7486-7478</b><br>전화 · 문자 상담</dd></div>
-      </dl>
-    </div>
-  </section>
-
   <!-- SERVICES -->
   <section class="section" id="services" aria-labelledby="servicesTitle">
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="eyebrow">01 — 업무 분야</span>
-        <h2 id="servicesTitle">다섯 가지 분야,<br>확인할 수 있는 것부터</h2>
+        <h2 id="servicesTitle">핵심 세 분야,<br>확인할 수 있는 것부터</h2>
         <p class="lead">
           의뢰인의 상황은 다르지만 확인하는 순서는 같습니다.<br>
           무엇이 확인 가능하고 무엇이 불가능한지 먼저 구분한 뒤, 남은 시간과 비용을 실제로 단서가 있는 곳에 씁니다.
@@ -1549,7 +1537,7 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
       </div>
 
       <div class="services">
-        <article class="card span-3 reveal">
+        <article class="card span-2 reveal">
           <span class="idx">01</span>
           <h3>외도 · 상간 사실관계 확인</h3>
           <p>이혼 소송과 상간자 소송에서 다투는 것은 감정이 아니라 사실입니다.<br>공개된 장소에서 확인되는 동행과 접점, 공개된 기록을 시간과 장소 중심으로 정리해 법정에서 쓸 수 있는 형태로 만듭니다.</p>
@@ -1560,7 +1548,7 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
           </ul>
         </article>
 
-        <article class="card span-3 reveal">
+        <article class="card span-2 reveal">
           <span class="idx">02</span>
           <h3>실종자 · 연락두절 소재 파악 지원</h3>
           <p>연락이 끊긴 가족, 소재를 모르는 채무자, 집을 나간 청소년.<br>수색과 강제 조치는 수사기관의 권한이지만, 공개 정보와 현장 확인만으로도 소재의 단서를 좁힐 수 있습니다.</p>
@@ -1574,7 +1562,7 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
         <article class="card span-2 reveal">
           <span class="idx">03</span>
           <h3>사기 · 잠적 사실관계 확인</h3>
-          <p>돈을 받은 사람이 연락을 끊었을 때 필요한 것은 분노가 아니라 기록입니다.<br>금전 관계와 명의 이전, 연락이 끊긴 시점을 정리해 민·형사 절차의 출발점을 만듭니다.</p>
+          <p>돈을 받은 사람이 연락을 끊었을 때 필요한 것은 분노가 아니라 기록입니다.<br>금전 관계와 명의 이전, 연락이 끊긴 시점을 정리해 <span class="nw">민·형사</span> 절차의 출발점을 만듭니다.</p>
           <ul class="checks">
             <li>차용·이체 기록의 시점 정리</li>
             <li>명의 이전·재산 처분 정황</li>
@@ -1582,27 +1570,7 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
           </ul>
         </article>
 
-        <article class="card span-2 reveal">
-          <span class="idx">04</span>
-          <h3>기업 내부 비리 · 횡령 사실확인</h3>
-          <p>의심만으로는 아무것도 말할 수 없습니다.<br>공개된 등기와 계약, 거래 정황을 통해 의심이 사실인지 먼저 구분하고 근거 있는 보고서로 정리합니다.</p>
-          <ul class="checks">
-            <li>등기·법인 정보 공개 확인</li>
-            <li>거래·계약 정황의 시점 정리</li>
-            <li>사실관계 중심 보고서</li>
-          </ul>
-        </article>
-
-        <article class="card span-2 reveal">
-          <span class="idx">05</span>
-          <h3>해외도피 관련 사실확인</h3>
-          <p>출국은 사라짐이 아닙니다.<br>국내에 남은 금전 기록과 출국 정황, 출국 직전의 재산 처분 흔적을 확인해 회수 가능성을 가늠할 자료를 만듭니다.</p>
-          <ul class="checks">
-            <li>출입국 사실의 공식 확인 절차 안내</li>
-            <li>국내 재산·명의 이전 정황</li>
-            <li>현지 공개 등기·공시 자료 조사</li>
-          </ul>
-        </article>
+        <p class="services-more reveal">+ 기업 내부 비리·횡령, 해외도피 관련 사실확인도 별도 비공개 상담으로 진행합니다.</p>
       </div>
 
       <div class="limits reveal">
@@ -1635,7 +1603,7 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
         <span class="eyebrow">02 — 원칙·절차·비용</span>
         <h2 id="principlesTitle">지키는 것부터 정하고,<br>계약서대로 진행합니다</h2>
         <p class="lead">
-          여섯 가지 원칙을 벗어나지 않고, 다섯 단계로 진행하며, 비용은 계약서에 적힌 그대로입니다.
+          세 가지 원칙을 벗어나지 않고, 다섯 단계로 진행하며, 비용은 계약서에 적힌 그대로입니다.
         </p>
       </div>
 
@@ -1652,28 +1620,13 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
         </div>
         <div class="principle reveal">
           <span class="p-num">02</span>
-          <h3>진행 상황을 실시간 공유</h3>
-          <p>확인이 끝난 시점마다 상황을 전합니다. 현장 확인 중에도 요청하시면 바로 알려 드립니다.</p>
-        </div>
-        <div class="principle reveal">
-          <span class="p-num">03</span>
           <h3>비밀을 문서로 보장</h3>
           <p>상담 내용과 조사 기록은 제3자에게 알리지 않습니다. 글로싸인 전자 위임계약에 비밀유지 조항을 둡니다.</p>
         </div>
         <div class="principle reveal">
-          <span class="p-num">04</span>
-          <h3>보안은 최소 열람으로</h3>
-          <p>자료는 지정된 경로로만 주고받고, 보관과 전달마다 열람 범위를 최소로 좁힙니다. 인도와 파기까지 같은 기준입니다.</p>
-        </div>
-        <div class="principle reveal">
-          <span class="p-num">05</span>
+          <span class="p-num">03</span>
           <h3>법령 안에서만 움직입니다</h3>
           <p>신용정보법·개인정보 보호법·통신비밀보호법·위치정보법을 준수합니다. 미행·위치추적·도청 같은 위법한 방법은 쓰지 않습니다.</p>
-        </div>
-        <div class="principle reveal">
-          <span class="p-num">06</span>
-          <h3>종료 후 즉시 파기</h3>
-          <p>업무 종료와 정산이 끝나면 자료를 인도하거나 안전하게 파기하고, 요청하시면 폐기 사실을 서면으로 확인해 드립니다.</p>
         </div>
       </div>
 
@@ -1848,56 +1801,11 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
     </div>
   </section>
 
-  <!-- CONSULT GUIDE · 망설임 해소 -->
-  <section class="section" id="consult-guide" aria-labelledby="guideTitle">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">04 — 상담 전에</span>
-        <h2 id="guideTitle">전화를 걸기 전에<br>한 번 더 망설이게 됩니다</h2>
-        <p class="lead">
-          번호만 저장해 두고 며칠을 고민하시는 분이 많습니다.<br>
-          그래서 상담에서는 확인할 수 있는 일과 없는 일을 먼저 말씀드립니다.
-        </p>
-      </div>
-
-      <div class="hgrid">
-        <article class="hcard reveal">
-          <span class="hcard-tag">망설임 01</span>
-          <h3>이런 일로 연락해도 될까 싶을 때</h3>
-          <p>번호만 저장해 두고 며칠을 고민하시는 분이 많습니다. 전화를 걸었다고 바로 의뢰가 되는 것도 아닙니다. 억지로 권하지 않고, 확인할 수 있는 일과 어려운 일을 먼저 솔직하게 말씀드립니다.</p>
-        </article>
-        <article class="hcard reveal">
-          <span class="hcard-tag">망설임 02</span>
-          <h3>불법으로 문제가 되지 않을까 걱정될 때</h3>
-          <p>미행·위치추적·도청 같은 방법은 쓰지 않습니다. 신용정보법과 개인정보 보호법이 허용하는 범위 안에서만 확인하고, 법정에 제출할 수 있는 형식의 조사보고서를 기준으로 안내합니다.</p>
-        </article>
-        <article class="hcard reveal">
-          <span class="hcard-tag">망설임 03</span>
-          <h3>비용과 진행 과정이 불투명할까 봐</h3>
-          <p>비공개 기초상담은 무료이고, 심층상담이나 대면상담이 필요할 때는 비용을 먼저 말씀드립니다. 진행하기로 하면 글로싸인 전자 위임계약서에 범위·기간·보수를 적고, 계약서에 적힌 금액 외에 추가로 청구하지 않습니다.</p>
-        </article>
-        <article class="hcard reveal">
-          <span class="hcard-tag">망설임 04</span>
-          <h3>무엇이든 다 해준다는 말이 불안할 때</h3>
-          <p>확인할 수 없는 것까지 해드린다고 말하지 않습니다. 지금 가진 자료와 상황을 보고, 확인 가능한 것과 어려운 것을 나눠서 말씀드린 뒤 진행 여부를 정하시면 됩니다.</p>
-        </article>
-      </div>
-
-      <div class="guide-note reveal">
-        <p>오늘 결정하지 않으셔도 됩니다. 궁금한 것만 물어보고 끊으셔도 괜찮습니다.</p>
-        <div class="guide-actions">
-          <a class="btn btn-gold btn-call" href="tel:01074867478">전화 상담 <span class="btn-num">010-7486-7478</span></a>
-          <a class="btn btn-outline" href="#consult">비공개 상담 신청</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- CONTACT -->
   <section class="section alt" id="contact" aria-labelledby="contactTitle">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="eyebrow">05 — 비공개 상담</span>
+        <span class="eyebrow">04 — 비공개 상담</span>
         <h2 id="contactTitle">말하기 어려운 일일수록<br>먼저 확인할 것이 있습니다</h2>
         <p class="lead">
           공개 댓글에는 상대방 실명과 구체적인 사연을 남기지 마세요.<br>
