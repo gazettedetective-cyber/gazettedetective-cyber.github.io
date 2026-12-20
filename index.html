@@ -127,6 +127,7 @@ button{font-family:inherit}
 
 .wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 clamp(20px,5vw,40px)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.nw{white-space:nowrap}
 .skip{position:absolute;left:16px;top:-60px;z-index:200;background:var(--gold);color:#0B0C10;padding:10px 16px;border-radius:4px;font-weight:700;transition:top .2s}
 .skip:focus{top:12px}
 .serif{font-family:var(--serif)}
@@ -176,6 +177,7 @@ button{font-family:inherit}
 }
 .header-call:hover{background:rgba(212,175,55,.10);border-color:rgba(212,175,55,.5);color:#fff}
 .header-call svg{width:14px;height:14px;flex:0 0 auto}
+.header-call .hc-lbl{color:var(--gold);font-weight:600;margin-right:3px}
 .menu-toggle{
   display:none;width:42px;height:42px;margin-left:auto;border:1px solid var(--line);
   background:transparent;border-radius:2px;cursor:pointer;padding:0;align-items:center;justify-content:center;
@@ -322,6 +324,9 @@ button{font-family:inherit}
 .hero-note{margin-top:22px;font-size:0.875rem;color:var(--muted);letter-spacing:-.005em;line-height:1.8}
 .hero-note > span{display:block}
 .hero-note .hn-sub{margin-top:5px;font-size:0.825rem;color:#7D838F}
+.hero-direct{flex-basis:100%;margin-top:2px;display:flex;align-items:center;gap:7px;font-size:0.84375rem;color:var(--muted);letter-spacing:-.005em;line-height:1.5}
+.hero-direct .hd-lbl{color:var(--gold);font-weight:600}
+.hero-direct a{color:var(--gold-2);font-weight:600;letter-spacing:.01em}
 .btn-num{font-weight:600;letter-spacing:.01em}
 .btn-call svg{width:16px;height:16px}
 
@@ -787,6 +792,8 @@ body.no-scroll{overflow:hidden}
 .foot-info dt{color:#6B7280}
 .foot-info dd{margin:0;color:var(--text-2);font-weight:300}
 .foot-info dd .lbl{color:#7D838F;margin-right:4px}
+.foot-info dd .tel-main{font-size:1.0625rem;font-weight:600;color:#F4F2EC;letter-spacing:.015em}
+.foot-info dd .tel-direct{font-size:0.8125rem;color:var(--text-2)}
 .foot-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:6px}
 .foot-links a,.foot-links button{
   background:none;border:0;padding:0;cursor:pointer;font-size:0.875rem;color:var(--text-2);
@@ -1139,17 +1146,18 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
   #contact{padding-bottom:calc(clamp(64px,9vw,116px) + 16px + env(safe-area-inset-bottom))}
   .form-card{scroll-margin-bottom:calc(84px + env(safe-area-inset-bottom))}
   .mbar{
-    display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:6px;position:fixed;left:0;right:0;bottom:0;z-index:60;
     padding:8px 10px calc(8px + env(safe-area-inset-bottom));
     background:rgba(11,12,16,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
     border-top:1px solid rgba(212,175,55,.3);
   }
-  .mbar a{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;border-radius:2px;
-    font-size:0.9375rem;font-weight:600;letter-spacing:-.01em;text-decoration:none}
-  .mbar a svg{width:16px;height:16px;flex:0 0 auto}
+  .mbar a{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:50px;border-radius:2px;padding:0 4px;
+    font-size:0.84rem;font-weight:600;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+  .mbar a svg{width:14px;height:14px;flex:0 0 auto}
   .mbar{transition:transform .22s ease}
   .mbar.is-hidden{transform:translateY(112%)}
   .mbar .mbar-call{background:var(--gold);color:#0B0C10;font-weight:700}
+  .mbar .mbar-sms{border:1px solid rgba(212,175,55,.42);color:var(--gold-2);background:rgba(212,175,55,.05)}
   .mbar .mbar-form{border:1px solid rgba(212,175,55,.42);color:var(--gold-2);background:rgba(212,175,55,.05)}
 }
 @media (prefers-reduced-motion:reduce){
@@ -1194,6 +1202,111 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
   .hero-eyebrow{font-size:0.8125rem;padding:11px 13px}
   .hero-title .hanja{font-size:3.45rem}
   .hero-title .slogan{font-size:1.35rem}
+}
+/* ===== MUYOUNG SYSTEM 한 줄 띠 (쇼츠 아래) ===== */
+.sys-strip{
+  background:linear-gradient(90deg,rgba(212,175,55,.11),rgba(212,175,55,.025) 46%,rgba(11,12,16,0));
+  border-bottom:1px solid var(--line-soft);
+  scroll-margin-top:calc(var(--header-h) + 10px);
+}
+.sys-strip-link{
+  display:flex;align-items:center;gap:12px;padding:clamp(15px,1.8vw,21px) 0;
+  font-size:clamp(0.9rem,1.05vw,0.984rem);font-weight:500;letter-spacing:-.01em;color:#E9DFC0;
+  transition:color .2s;
+}
+.sys-strip-link::before{
+  content:"";flex:0 0 auto;width:4px;height:4px;border-radius:50%;background:var(--gold);
+  box-shadow:0 0 0 3px rgba(212,175,55,.15);
+}
+.sys-strip-link .ss-arrow{margin-left:auto;font-size:1.05em;color:var(--gold);transition:transform .22s}
+.sys-strip-link .ss-br,.sys-strip-link .ss-br2{display:none}
+.sys-strip-link:hover,.sys-strip-link:focus-visible{color:#fff}
+.sys-strip-link:hover .ss-arrow{transform:translateX(4px)}
+@media (max-width:720px){
+  .sys-strip-link{font-size:0.84375rem;line-height:1.55;gap:9px;padding:13px 0}
+  .sys-strip-link .ss-br,.sys-strip-link .ss-br2{display:inline}
+  .sys-strip-link .ss-arrow{margin-left:4px}
+}
+
+/* ===== MUYOUNG SYSTEM 풀 배너 (상담 신청 폼 아래·푸터 위) ===== */
+.sys-banner{
+  padding:clamp(44px,5.4vw,76px) 0;
+  border-bottom:0;
+  position:relative;scroll-margin-top:calc(var(--header-h) + 10px);
+}
+.sys-card{
+  position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
+  gap:clamp(18px,2.6vw,34px);
+  padding:clamp(26px,3vw,40px) clamp(22px,3vw,42px);
+  border:1px solid rgba(212,175,55,.34);
+  background:
+    radial-gradient(620px 340px at 100% 0%,rgba(212,175,55,.15),rgba(212,175,55,0) 62%),
+    linear-gradient(135deg,#171A24 0%,#101218 52%,#0C0E13 100%);
+  box-shadow:0 34px 70px -46px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.045);
+  overflow:hidden;
+}
+.sys-card::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,var(--gold-2),var(--gold) 55%,rgba(212,175,55,.18));
+}
+.sys-card::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(212,175,55,.055),rgba(212,175,55,0) 38%);
+}
+.sys-icon{
+  position:relative;z-index:1;display:flex;align-items:center;justify-content:center;
+  width:clamp(62px,5.6vw,78px);height:clamp(62px,5.6vw,78px);border-radius:50%;
+  color:var(--gold);border:1px solid rgba(212,175,55,.48);
+  background:radial-gradient(circle at 30% 24%,rgba(212,175,55,.24),rgba(212,175,55,.05) 72%);
+  box-shadow:0 0 0 6px rgba(212,175,55,.055);
+}
+.sys-icon svg{width:63%;height:63%;display:block}
+.sys-copy{position:relative;z-index:1;min-width:0}
+.sys-eyebrow{display:block;font-size:0.75rem;letter-spacing:.05em;color:var(--gold);font-weight:500}
+.sys-copy h2{
+  margin-top:9px;font-family:var(--serif);font-weight:600;
+  font-size:clamp(1.28rem,2vw,1.7rem);line-height:1.45;letter-spacing:-.015em;color:#F6F4EE;
+}
+.sys-copy p{
+  margin-top:11px;max-width:64ch;font-weight:300;
+  font-size:clamp(0.90625rem,1.05vw,1rem);line-height:1.85;color:var(--text-2);
+}
+.sys-btn{
+  position:relative;z-index:1;white-space:nowrap;padding:15px 22px;font-size:0.9375rem;
+}
+.sys-arrow{display:inline-block;transition:transform .22s ease}
+.sys-btn:hover .sys-arrow{transform:translateX(3px)}
+@media (max-width:960px){
+  .sys-card{grid-template-columns:auto minmax(0,1fr);align-items:start}
+  .sys-btn{grid-column:1 / -1;justify-self:start}
+}
+@media (max-width:720px){
+  .sys-card{gap:16px}
+  .sys-btn{width:100%;justify-content:center}
+}
+
+/* ---------- 안 B1: 히어로 아래 2분할 카드 ---------- */
+.split-cards{position:relative;padding:24px 0 28px;background:linear-gradient(180deg,rgba(13,16,22,.96),rgba(10,12,17,1));border-top:1px solid rgba(212,175,55,.16);border-bottom:1px solid rgba(212,175,55,.16)}
+.split-grid{display:grid;grid-template-columns:1fr 1px 1fr;align-items:stretch;background:rgba(20,23,31,.72);border:1px solid rgba(212,175,55,.22);border-radius:14px;overflow:hidden}
+.split-divider{background:linear-gradient(180deg,transparent,rgba(212,175,55,.45),transparent);width:1px}
+.split-card{position:relative;padding:26px 28px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;overflow:hidden}
+.split-card.is-sys::before{content:"";position:absolute;top:-10px;right:-10px;width:210px;height:150px;background:url('assets/cctv-dome-round.jpg') center/cover no-repeat;opacity:.14;filter:sepia(.55) saturate(.8) brightness(.9);mask-image:radial-gradient(ellipse at 75% 25%,#000 10%,transparent 72%);-webkit-mask-image:radial-gradient(ellipse at 75% 25%,#000 10%,transparent 72%);pointer-events:none}
+.split-head{display:flex;align-items:center;gap:12px}
+.split-head img{width:38px;height:46px;object-fit:contain;flex:0 0 auto}
+.split-kicker{font-size:0.75rem;color:var(--gold);letter-spacing:.02em;margin-bottom:2px}
+.split-card h2{font-size:1.32rem;font-weight:700;color:#F6F3EC;line-height:1.25;margin:0}
+.split-desc{font-size:0.94rem;color:#B8BDC8;line-height:1.5;margin:0}
+.split-cta{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-size:0.9rem;font-weight:600;color:var(--gold-2);padding:8px 14px;border-radius:8px;border:1px solid rgba(212,175,55,.32);background:rgba(212,175,55,.06);transition:background .2s,border-color .2s}
+.split-cta:hover{background:rgba(212,175,55,.14);border-color:rgba(212,175,55,.55)}
+@media (max-width:720px){
+  .split-cards{padding:14px 0 18px}
+  .split-card{padding:16px 12px;gap:10px}
+  .split-head{gap:8px}
+  .split-head img{width:26px;height:32px}
+  .split-kicker{font-size:0.65rem}
+  .split-card h2{font-size:0.98rem}
+  .split-desc{font-size:0.78rem;line-height:1.4}
+  .split-cta{font-size:0.78rem;padding:6px 10px}
 }
 </style>
 </head>
@@ -1256,19 +1369,20 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
     <a class="brand" href="#top" aria-label="무영인텔리전스 홈으로">
       <img src="assets/logo-shield.png" alt="" width="26" height="32">
       <span class="brand-text">
-        <strong>무영인텔리전스 탐정</strong>
-        <em class="kci">(KCI한국탐정연맹중앙회)</em>
+        <strong>무영인텔리전스</strong>
+        <em class="kci">탐정 · KCI 한국탐정연맹 5기</em>
       </span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#services">분야안내</a>
       <a href="#principles">원칙·비용</a>
       <a href="#shorts">쇼츠</a>
+      <a href="system.html">무영시스템</a>
       <a href="#contact">상담신청</a>
     </nav>
     <a class="header-call" href="tel:01074867478">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
-      010-7486-7478
+      <span class="hc-txt"><span class="hc-lbl">대표</span> 010-7486-7478</span>
     </a>
     <button class="menu-toggle" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileMenu">
       <span></span>
@@ -1278,8 +1392,9 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
     <a href="#services">분야안내 <b>01</b></a>
     <a href="#principles">원칙·비용 <b>02</b></a>
     <a href="#shorts">쇼츠 <b>03</b></a>
-    <a href="#contact">상담신청 <b>04</b></a>
-    <a href="tel:01074867478">전화 연결 · 010-7486-7478 <b>☎</b></a>
+    <a href="system.html">무영시스템 <b>04</b></a>
+    <a href="#contact">상담신청 <b>05</b></a>
+    <a href="tel:01074867478"><span>전화 상담 · 010-7486-7478</span> <b>☎</b></a>
   </div>
 </header>
 
@@ -1374,6 +1489,41 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
     </div>
   </section>
 
+  <!-- SPLIT CARDS (안 B1: 탐정 · 무영시스템 2분할) -->
+  <section class="split-cards" aria-label="사업부 안내">
+    <div class="wrap">
+      <div class="split-grid">
+        <div class="split-card is-det">
+          <div>
+            <div class="split-head">
+              <img src="assets/logo-shield.png" alt="무영인텔리전스 마크" width="38" height="46">
+              <div>
+                <div class="split-kicker">KCI한국탐정연맹중앙회</div>
+                <h2>무영인텔리전스 탐정</h2>
+              </div>
+            </div>
+            <p class="split-desc" style="margin-top:10px">사실확인조사 · 소송증거수집</p>
+          </div>
+          <a class="split-cta" href="#consult">비공개 상담 신청 →</a>
+        </div>
+        <div class="split-divider" aria-hidden="true"></div>
+        <div class="split-card is-sys">
+          <div>
+            <div class="split-head">
+              <img src="assets/logo-system-mark.png" alt="무영시스템 마크" width="38" height="46">
+              <div>
+                <div class="split-kicker">무영인텔리전스 보안설비 사업부</div>
+                <h2>무영시스템</h2>
+              </div>
+            </div>
+            <p class="split-desc" style="margin-top:10px">CCTV·출입통제 설치·유지보수</p>
+          </div>
+          <a class="split-cta" href="system.html#consult">설치 상담·견적 문의 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- CREDENTIALS -->
   <section class="band" aria-label="한눈에 보는 무영인텔리전스">
     <div class="wrap">
@@ -1381,7 +1531,7 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
         <div class="band-item"><dt>MEMBERSHIP</dt><dd><b class="kci">(KCI한국탐정연맹중앙회)</b><br>무영인텔리전스 탐정</dd></div>
         <div class="band-item"><dt>CONTRACT</dt><dd><b>글로싸인 전자 위임계약</b><br>비대면 표준 계약서</dd></div>
         <div class="band-item"><dt>AREA</dt><dd><b>광주·전남 / 동탄본부</b><br>전국 출장 대응</dd></div>
-        <div class="band-item"><dt>CONTACT</dt><dd><b class="hl">010-7486-7478</b><br>전화 · 문자 상담</dd></div>
+        <div class="band-item"><dt>CONTACT</dt><dd><b class="hl"><span class="hc-lbl" style="color:var(--gold);font-weight:600">대표</span> 010-7486-7478</b><br>전화 · 문자 상담</dd></div>
       </dl>
     </div>
   </section>
@@ -1865,16 +2015,16 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
 
             <button class="submit" type="submit">상담 신청 보내기</button>
             <p class="form-err" id="consultError" role="alert" hidden>
-              전송 중 일시적인 오류가 발생했습니다. 다시 시도하거나 <a href="tel:01074867478">010-7486-7478</a>로 연락 주세요.
+              전송 중 일시적인 오류가 발생했습니다. 다시 시도하거나 <a class="nw" href="tel:01074867478">010-7486-7478</a>로 연락 주세요.
             </p>
-            <p class="form-foot">전송 후 이 화면에서 바로 접수 완료를 확인할 수 있습니다. 폼 전송이 어려우면 전화(010-7486-7478)로 연락 주세요.</p>
+            <p class="form-foot">전송 후 이 화면에서 바로 접수 완료를 확인할 수 있습니다. 폼 전송이 어려우면 전화(<span class="nw">010-7486-7478</span>)로 연락 주세요.</p>
           </form>
 
           <div class="form-status" id="consultStatus" role="status" aria-live="polite" tabindex="-1" hidden>
             <span class="fs-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12.5 9.5 17.5 19.5 7"/></svg></span>
             <h4>비공개 상담 신청이 정상 접수되었습니다.</h4>
             <p>남겨주신 연락처로 확인 후 순서대로 연락드리겠습니다.</p>
-            <p>급한 상황이라면 <a href="tel:01074867478">010-7486-7478</a>로 전화 주세요.</p>
+            <p>급한 상황이라면 <a class="nw" href="tel:01074867478">010-7486-7478</a>로 전화 주세요.</p>
             <button class="fs-again" type="button" id="consultAgain">다시 작성하기</button>
           </div>
         </div>
@@ -1914,6 +2064,31 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
       </div>
     </div>
   </section>
+
+  <!-- MUYOUNG SYSTEM · 별도 사업부 안내 배너 (상담 신청 폼 아래·푸터 위) -->
+  <section class="sys-banner" aria-labelledby="sysBannerTitle">
+    <div class="wrap">
+      <div class="sys-card reveal">
+        <span class="sys-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <g transform="rotate(20 23 19)">
+              <rect x="9" y="12.5" width="25" height="13" rx="3"/>
+              <path d="M34 17.5 41 15v8l-7-2.5"/>
+              <circle cx="15" cy="19" r="1.7" fill="currentColor" stroke="none"/>
+            </g>
+            <path d="M21 12.5V6"/>
+            <path d="M11 6h22"/>
+          </svg>
+        </span>
+        <div class="sys-copy">
+          <span class="sys-eyebrow">무영인텔리전스 사업부</span>
+          <h2 id="sysBannerTitle">무영시스템 · CCTV·출입통제 설치·유지보수</h2>
+          <p>상가·오피스텔·사무실 CCTV와 출입통제 설치, 유지보수를 상담합니다. 사전 상담과 설계 안내를 거쳐 제휴 시공업체가 시공을 맡습니다.</p>
+        </div>
+        <a class="btn btn-gold sys-btn" href="system.html">무영시스템 자세히 보기 <span class="sys-arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
@@ -1923,15 +2098,15 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
         <div class="foot-brand">
           <img src="assets/logo-shield.png" alt="" width="34" height="42">
           <span>
-            <strong>무영인텔리전스 탐정</strong>
-            <em class="kci" style="font-size:0.71875rem">(KCI한국탐정연맹중앙회)</em>
+            <strong>무영인텔리전스</strong>
+            <em class="kci" style="font-size:0.71875rem;letter-spacing:.02em">탐정 · 무영시스템</em>
           </span>
         </div>
         <p class="foot-slogan">無影, 드러나지 않은 진실을 밝히다</p>
         <dl class="foot-info">
           <div><dt>상호</dt><dd>무영인텔리전스 탐정<br><span class="kci" style="font-size:0.8125rem;color:var(--muted)">(KCI한국탐정연맹 5기 정회원)</span></dd></div>
           <div><dt>소속 본부</dt><dd>경기도 화성시 동탄구 동탄대로 646-2<br>메가비즈타워 A동 202호, 209호 <span class="kci">(KCI한국탐정연맹)</span></dd></div>
-          <div><dt>연락처</dt><dd><span class="lbl">직통전화</span> 010-7486-7478<br><span class="lbl">email</span> help@muyoung.co.kr</dd></div>
+          <div><dt>연락처</dt><dd><span class="lbl">대표</span> <a class="tel-main" href="tel:01074867478">010-7486-7478</a><br><span class="lbl">email</span> help@muyoung.co.kr</dd></div>
           <div><dt>활동 지역</dt><dd>광주·전남 현장 대응 / 전국 출장</dd></div>
         </dl>
       </div>
@@ -1957,7 +2132,7 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
 
     <div class="foot-bottom">
       <span>© 2026 무영인텔리전스. All rights reserved.</span>
-      <span>무영인텔리전스 탐정 · <span class="kci">(KCI한국탐정연맹중앙회)</span></span>
+      <span>무영인텔리전스 / 탐정 · 무영시스템</span>
     </div>
   </div>
 </footer>
@@ -1993,9 +2168,13 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
     전화 상담
   </a>
+  <a class="mbar-sms" href="sms:01074867478?body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%20%EC%83%81%EB%8B%B4%20%EA%B0%80%EB%8A%A5%20%EC%97%AC%EB%B6%80%EB%A7%8C%20%EB%A8%BC%EC%A0%80%20%EC%97%AC%EC%AD%99%EA%B3%A0%20%EC%8B%B6%EC%8A%B5%EB%8B%88%EB%8B%A4.%20%28%EC%9E%90%EC%84%B8%ED%95%9C%20%EC%82%AC%EC%A0%95%EC%9D%80%20%ED%86%B5%ED%99%94%20%EB%95%8C%20%EB%A7%90%EC%94%80%EB%93%9C%EB%A6%AC%EA%B2%A0%EC%8A%B5%EB%8B%88%EB%8B%A4%29">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 9 9 0 0 1-3.7-.8L3 20l1.1-5.2A8 8 0 0 1 3.5 11.5 8.4 8.4 0 0 1 12 3.2a8.4 8.4 0 0 1 9 8.3Z"/><path d="M8.5 10.5h7M8.5 14h4.5"/></svg>
+    문자 보내기
+  </a>
   <a class="mbar-form" href="#consult">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
-    비공개 상담 신청
+    상담 신청
   </a>
 </div>
 
