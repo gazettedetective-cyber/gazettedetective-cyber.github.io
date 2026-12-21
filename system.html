@@ -3,404 +3,464 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0B0C10">
+<meta name="theme-color" content="#FFFFFF">
 <title>무영시스템 | CCTV·출입통제 동선·각도 설계 및 시공 연결 — 무영인텔리전스</title>
-<meta name="description" content="무영시스템은 광주·전남 상가·매장·건물의 CCTV·출입통제 동선·각도 사전 설계 및 제휴 시공업체 연결을 진행합니다. 시공 계약과 설치·유지보수는 검증된 제휴 시공업체가 직접 진행합니다. 대표 010-7486-7478.">
+<meta name="description" content="무영시스템은 광주·전남 상가·매장·건물의 CCTV·출입통제 동선·각도 사전 설계 및 제휴 시공업체 연결을 진행합니다. 시공 계약과 설치·유지보수는 검증된 제휴 시공업체 명의로 진행합니다. 대표 010-7486-7478.">
 <meta name="author" content="무영시스템">
 <link rel="canonical" href="https://muyoung.co.kr/system.html">
 
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://hangeul.pstatic.net" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
 
 <style>
-@font-face{font-family:'MU Display';font-style:normal;font-weight:400;src:url('https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Regular.woff2') format('woff2');font-display:swap}
-@font-face{font-family:'MU Display';font-style:normal;font-weight:600;src:url('https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-SemiBold.woff2') format('woff2');font-display:swap}
-@font-face{font-family:'MU Display';font-style:normal;font-weight:700;src:url('https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Bold.woff2') format('woff2');font-display:swap}
 :root{
-  --ink:#0B0C10;
-  --ink-2:#12141A;
-  --panel:#14161D;
-  --panel-2:#181B23;
-  --gold:#D4AF37;
-  --gold-2:#EAD48C;
-  --gold-dim:#7A6425;
-  --text:#E9E7E1;
-  --text-2:#C9C7C1;
-  --muted:#9CA3AF;
-  --line:rgba(212,175,55,.20);
-  --line-soft:rgba(255,255,255,.07);
-  --sans:"Noto Sans KR","Noto Sans CJK KR",-apple-system,BlinkMacSystemFont,"Malgun Gothic",system-ui,sans-serif;
-  --serif:"MU Display","Noto Serif KR","Noto Serif CJK KR",Georgia,"Times New Roman",serif;
+  --black:#05070B;
+  --black-2:#0B1220;
+  --white:#FFFFFF;
+  --off:#F8FAFC;
+  --ice:#F0F5FF;
+  --navy:#0D2448;
+  --blue:#0047BA;
+  --blue-2:#1D4ED8;
+  --blue-3:#2563EB;
+  --blue-soft:#60A5FA;
+  --blue-pale:#93C5FD;
+  --ink:#0F172A;
+  --slate:#334155;
+  --muted:#64748B;
+  --muted-2:#94A3B8;
+  --line:#E2E8F0;
+  --line-dark:rgba(255,255,255,.10);
+  --sans:"Pretendard Variable",Pretendard,"Noto Sans KR","Noto Sans CJK KR",-apple-system,BlinkMacSystemFont,"Malgun Gothic",system-ui,sans-serif;
   --wrap:1180px;
-  --header-h:74px;
+  --header-h:68px;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{font-size:16px;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
 body{
-  margin:0;background:var(--ink);color:var(--text);
-  font-family:var(--sans);font-weight:400;font-size:1.0625rem;line-height:1.78;
+  margin:0;background:var(--white);color:var(--slate);
+  font-family:var(--sans);font-weight:400;font-size:1.0625rem;line-height:1.75;
   letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden;
   word-break:keep-all;overflow-wrap:break-word;
 }
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
-h1,h2,h3,h4{margin:0;font-weight:400;line-height:1.35;letter-spacing:-.02em}
+h1,h2,h3,h4{margin:0;font-weight:800;line-height:1.35;letter-spacing:-.03em;font-family:inherit}
 p{margin:0}
 ul{margin:0;padding:0;list-style:none}
 button{font-family:inherit}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+:focus-visible{outline:2px solid var(--blue-2);outline-offset:3px}
 .wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 clamp(20px,5vw,40px)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .nw{white-space:nowrap}
-.serif{font-family:var(--serif)}
-.gold{color:var(--gold)}
-.hl{color:var(--gold-2);font-weight:600}
-.hl-w{color:#FFFFFF;font-weight:700}
+.hl{color:#7DB0FF;font-weight:800}
 
 /* ---------- header ---------- */
 .site-header{
   position:fixed;top:0;left:0;right:0;z-index:100;
-  border-bottom:1px solid transparent;
-  transition:background .3s ease,border-color .3s ease,backdrop-filter .3s;
+  background:rgba(255,255,255,.96);
+  -webkit-backdrop-filter:saturate(140%) blur(12px);backdrop-filter:saturate(140%) blur(12px);
+  border-bottom:1px solid var(--line);
+  transition:box-shadow .25s ease,border-color .25s ease;
 }
-.site-header.scrolled{
-  background:rgba(11,12,16,.88);
-  backdrop-filter:saturate(140%) blur(14px);
-  -webkit-backdrop-filter:saturate(140%) blur(14px);
-  border-bottom-color:var(--line-soft);
-}
+.site-header.scrolled{background:rgba(255,255,255,.99);box-shadow:0 6px 24px rgba(15,23,42,.08)}
 .header-inner{height:var(--header-h);display:flex;align-items:center;gap:clamp(12px,2vw,28px)}
-.brand{display:flex;align-items:center;gap:11px;flex:0 0 auto}
+.brand{display:flex;align-items:center;gap:10px;flex:0 0 auto}
 .brand img{width:26px;height:auto}
 .brand-text{display:flex;flex-direction:column;line-height:1.15}
 .brand-crumb{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
-.brand-crumb .bp{font-family:var(--sans);font-weight:500;font-size:0.8125rem;letter-spacing:.01em;color:var(--text-2)}
-.brand-crumb .bsep{font-size:0.75rem;color:var(--gold);opacity:.85}
-.brand-crumb strong{font-family:var(--sans);font-weight:700;font-size:1.25rem;letter-spacing:.02em;color:#F4F2EC}
-.brand-text em{font-style:normal;font-size:0.65625rem;font-weight:500;letter-spacing:.03em;color:var(--gold);margin-top:3px;white-space:nowrap}
-.nav{margin-left:auto;display:flex;align-items:center;gap:clamp(14px,2.1vw,30px)}
-.nav a{position:relative;font-size:0.9375rem;color:var(--text-2);padding:6px 0;letter-spacing:-.01em;transition:color .2s}
-.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .28s ease}
-.nav a:hover,.nav a.active{color:#fff}
+.brand-crumb .bp{font-weight:700;font-size:0.78rem;letter-spacing:-.01em;color:var(--blue-2)}
+.brand-crumb .bsep{font-size:0.68rem;color:#94A3B8}
+.brand-crumb strong{font-weight:800;font-size:1.22rem;letter-spacing:-.02em;color:var(--ink)}
+.brand-text em{font-style:normal;font-size:0.64rem;font-weight:600;letter-spacing:.02em;color:var(--muted);margin-top:2px;white-space:nowrap}
+.nav{margin-left:auto;display:flex;align-items:center;gap:clamp(14px,2vw,28px)}
+.nav a{position:relative;font-size:0.93rem;font-weight:600;color:var(--slate);padding:6px 1px;letter-spacing:-.01em;transition:color .2s}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--blue-2);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.nav a:hover,.nav a.active{color:var(--blue-2)}
 .nav a:hover::after,.nav a.active::after{transform:scaleX(1)}
 .header-call{
   display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;
-  border:1px solid var(--line);border-radius:2px;
-  padding:10px 17px;font-size:0.90625rem;font-weight:500;color:var(--gold-2);
-  transition:background .2s,border-color .2s,color .2s;
+  background:var(--blue);border-radius:8px;
+  padding:11px 16px;font-size:0.875rem;font-weight:800;color:#fff;letter-spacing:-.01em;
+  transition:background .2s;
 }
-.header-call:hover{background:rgba(212,175,55,.10);border-color:rgba(212,175,55,.5);color:#fff}
+.header-call:hover{background:var(--blue-2)}
 .header-call svg{width:14px;height:14px;flex:0 0 auto}
-.header-call .hc-lbl{color:var(--gold);font-weight:600;margin-right:3px}
+.header-call .hc-lbl{color:#fff;font-weight:700;margin-right:2px}
 .menu-toggle{
-  display:none;width:42px;height:42px;margin-left:auto;border:1px solid var(--line);
-  background:transparent;border-radius:2px;cursor:pointer;padding:0;align-items:center;justify-content:center;
+  display:none;width:40px;height:40px;flex:0 0 auto;border:0;background:transparent;
+  cursor:pointer;padding:0;align-items:center;justify-content:center;
 }
-.menu-toggle span{display:block;width:18px;height:1.5px;background:var(--gold-2);position:relative;transition:background .2s}
-.menu-toggle span::before,.menu-toggle span::after{content:"";position:absolute;left:0;width:18px;height:1.5px;background:var(--gold-2);transition:transform .25s}
+.menu-toggle span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;position:relative;transition:background .2s}
+.menu-toggle span::before,.menu-toggle span::after{content:"";position:absolute;left:0;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s}
 .menu-toggle span::before{top:-6px}
 .menu-toggle span::after{top:6px}
 .menu-toggle[aria-expanded="true"] span{background:transparent}
 .menu-toggle[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
 .menu-toggle[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
-.mobile-menu{display:none;border-top:1px solid var(--line-soft);background:rgba(11,12,16,.98);backdrop-filter:blur(14px)}
+.mobile-menu{display:none;border-top:1px solid var(--line);background:#fff}
 .mobile-menu.open{display:block}
-.mobile-menu a{display:flex;justify-content:space-between;align-items:center;padding:17px 24px;border-bottom:1px solid var(--line-soft);font-size:1rem;color:var(--text-2)}
+.mobile-menu a{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line);font-size:0.97rem;font-weight:600;color:var(--ink)}
 .mobile-menu a:last-child{border-bottom:0}
-.mobile-menu a b{font-weight:400;color:var(--gold);font-size:0.6875rem;letter-spacing:.16em}
+.mobile-menu a b{font-weight:800;color:var(--blue-2);font-size:0.68rem;letter-spacing:.12em}
 
 /* ---------- buttons ---------- */
 .btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  padding:16px 28px;border-radius:2px;font-size:0.96875rem;font-weight:500;letter-spacing:-.01em;
-  transition:background .22s,border-color .22s,color .22s,transform .22s;cursor:pointer;border:1px solid transparent;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:15px 26px;border-radius:10px;font-size:0.95rem;font-weight:800;letter-spacing:-.015em;
+  transition:background .2s,border-color .2s,color .2s,box-shadow .2s;cursor:pointer;border:1px solid transparent;
 }
 .btn svg{width:15px;height:15px;flex:0 0 auto}
-.btn-gold{background:var(--gold);color:#0B0C10;font-weight:700}
-.btn-gold:hover{background:var(--gold-2)}
-.btn-outline{border-color:rgba(212,175,55,.38);color:var(--gold-2);background:rgba(212,175,55,.03)}
-.btn-outline:hover{border-color:var(--gold);background:rgba(212,175,55,.10);color:#fff}
-.btn-num{font-weight:600;letter-spacing:.01em}
+.btn-blue{background:var(--blue);color:#fff;box-shadow:0 10px 26px rgba(0,71,186,.28)}
+.btn-blue:hover{background:var(--blue-2)}
+.btn-outline{border-color:#CBD5E1;color:var(--ink);background:#fff}
+.btn-outline:hover{border-color:var(--blue-2);color:var(--blue-2);background:var(--ice)}
+.btn-ghost-dark{border-color:rgba(255,255,255,.26);color:#fff;background:rgba(255,255,255,.05)}
+.btn-ghost-dark:hover{border-color:#fff;background:rgba(255,255,255,.12)}
+.btn-num{font-weight:700;letter-spacing:.01em}
 .btn-call svg{width:16px;height:16px}
 
-/* ---------- hero ---------- */
-.hero{position:relative;overflow:hidden;padding:calc(var(--header-h) + clamp(48px,7vw,92px)) 0 clamp(56px,7vw,96px);border-bottom:1px solid var(--line-soft)}
+/* ---------- hero (DEEP BLACK) ---------- */
+.hero{position:relative;overflow:hidden;background:var(--black);color:#fff;padding:calc(var(--header-h) + clamp(52px,7vw,92px)) 0 clamp(48px,6vw,84px)}
 .hero::before{
-  content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
   background:
-    radial-gradient(ellipse 60% 70% at 12% 18%, rgba(212,175,55,.16), transparent 62%),
-    radial-gradient(ellipse 46% 60% at 92% 82%, rgba(64,84,120,.22), transparent 66%),
-    linear-gradient(180deg,#0B0C10 0%, #0E1016 100%);
+    radial-gradient(ellipse 55% 60% at 80% 28%, rgba(0,71,186,.36), transparent 66%),
+    radial-gradient(ellipse 46% 52% at 8% 86%, rgba(29,78,216,.20), transparent 70%),
+    linear-gradient(180deg,#05070B 0%,#070B12 60%,#05070B 100%);
 }
 .hero::after{
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;
-  background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.6;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
   background-size:64px 64px;
-  -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 20%,transparent 78%);
-  mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 20%,transparent 78%);
+  -webkit-mask-image:radial-gradient(ellipse 78% 68% at 55% 28%,#000 18%,transparent 78%);
+  mask-image:radial-gradient(ellipse 78% 68% at 55% 28%,#000 18%,transparent 78%);
 }
-.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(28px,4vw,56px);align-items:center}
 .hero-photo{
-  position:absolute;z-index:-1;right:-90px;top:66px;width:min(56vw,720px);height:min(58vh,500px);
+  position:absolute;z-index:1;right:-6%;top:calc(var(--header-h) + 12px);width:min(58vw,760px);height:min(68vh,540px);
   background:url('assets/cctv-hero.jpg') center/cover no-repeat;
-  opacity:.14;pointer-events:none;user-select:none;
-  -webkit-mask-image:radial-gradient(ellipse 68% 66% at 55% 46%, #000 8%, transparent 72%);
-  mask-image:radial-gradient(ellipse 68% 66% at 55% 46%, #000 8%, transparent 72%);
+  filter:grayscale(1) contrast(1.08) brightness(.62);
+  opacity:.32;pointer-events:none;user-select:none;
+  -webkit-mask-image:radial-gradient(ellipse 68% 66% at 55% 46%,#000 8%,transparent 72%);
+  mask-image:radial-gradient(ellipse 68% 66% at 55% 46%,#000 8%,transparent 72%);
 }
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,56px);align-items:center}
 .hero-badges{display:flex;flex-wrap:wrap;gap:9px}
 .hero-eyebrow{
   display:inline-flex;align-items:center;gap:8px;
-  padding:7px 12px;border:1px solid var(--line);border-radius:2px;
-  font-size:0.8125rem;font-weight:500;color:var(--gold-2);letter-spacing:-.005em;
-  background:rgba(212,175,55,.045);
+  padding:7px 13px;border:1px solid rgba(255,255,255,.18);border-radius:999px;
+  font-size:0.8rem;font-weight:600;color:#DBEAFE;letter-spacing:-.005em;
+  background:rgba(255,255,255,.05);
 }
-.hero-eyebrow svg{width:14px;height:14px;flex:0 0 auto}
+.hero-eyebrow svg{width:14px;height:14px;flex:0 0 auto;color:var(--blue-soft)}
 .hero-title{
   margin-top:clamp(22px,3vw,32px);
-  font-family:var(--serif);font-weight:600;color:#F6F4EE;
-  font-size:clamp(2.05rem,4.1vw,3.3rem);line-height:1.32;letter-spacing:-.025em;
+  font-weight:800;color:#fff;
+  font-size:clamp(2.2rem,4.5vw,3.55rem);line-height:1.24;letter-spacing:-.035em;
 }
 .hero-title .line{display:block}
-.hero-title .hl{color:var(--gold-2)}
-.hero-title .sub-en{
-  display:block;margin-bottom:14px;
-  font-family:var(--sans);font-weight:500;font-size:0.75rem;letter-spacing:.28em;color:#A98C3C;
-}
-.hero-lede{margin-top:22px;max-width:55ch;font-size:clamp(1rem,1.15vw,1.0625rem);line-height:1.9;color:var(--text-2);font-weight:300}
-.hero-lede strong{font-weight:500;color:#F4F2EC}
-.hero-lede + .hero-lede{margin-top:10px}
+.hero-title .hl{color:#7DB0FF}
+.hero-lede{margin-top:22px;max-width:56ch;font-size:clamp(1rem,1.2vw,1.1rem);line-height:1.85;color:#CBD5E1;font-weight:400}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(26px,3.2vw,36px)}
-.hero-note{margin-top:20px;font-size:0.875rem;color:var(--muted);line-height:1.8}
+.hero-note{margin-top:20px;font-size:0.875rem;color:#94A3B8;line-height:1.8}
 .hero-note > span{display:block}
-.hero-note .hn-sub{margin-top:4px;font-size:0.825rem;color:#7D838F}
-.hero-direct{margin-top:12px;display:flex;align-items:center;gap:7px;font-size:0.8125rem;color:var(--muted);line-height:1.5}
-.hero-direct .hd-lbl{color:var(--gold);font-weight:600}
-.hero-direct a{color:var(--gold-2);font-weight:600;letter-spacing:.01em}
+.hero-note .hl{color:#BFDBFE;font-weight:700}
+.hero-note .hn-sub{margin-top:4px;font-size:0.825rem;color:#7C8BA1}
 
 /* hero right: system console panel */
 .sys-panel{
-  position:relative;background:linear-gradient(180deg,#161922 0%,#0E1016 100%);
-  border:1px solid rgba(212,175,55,.24);padding:clamp(16px,2vw,22px);
-  box-shadow:0 30px 70px rgba(0,0,0,.45);
+  position:relative;background:linear-gradient(180deg,#0C1424 0%,#080C15 100%);
+  border:1px solid rgba(125,176,255,.22);border-radius:16px;padding:clamp(16px,2vw,22px);
+  box-shadow:0 30px 70px rgba(0,0,0,.5);
 }
-.sys-panel::before{content:"";position:absolute;left:0;top:0;width:100%;height:1px;background:linear-gradient(90deg,var(--gold),rgba(212,175,55,0))}
-.sys-panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:0.75rem;font-weight:500;letter-spacing:.03em;color:#C9A94A}
+.sys-panel::before{content:"";position:absolute;left:18px;right:18px;top:0;height:1px;background:linear-gradient(90deg,rgba(96,165,250,0),rgba(96,165,250,.85),rgba(96,165,250,0))}
+.sys-panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:0.75rem;font-weight:600;letter-spacing:.04em;color:#93C5FD}
 .sys-panel-head .dots{display:flex;gap:5px}
-.sys-panel-head .dots i{width:6px;height:6px;border-radius:50%;background:rgba(212,175,55,.45);display:block}
+.sys-panel-head .dots i{width:6px;height:6px;border-radius:50%;background:rgba(96,165,250,.55);display:block}
 .sys-stage{
-  position:relative;margin-top:14px;padding:0;
-  border:1px solid var(--line-soft);background:#0A0B0F;
-  height:clamp(196px,19vw,236px);
+  position:relative;margin-top:14px;padding:0;border-radius:10px;
+  border:1px solid rgba(255,255,255,.10);background:#05070B;
+  height:clamp(180px,18vw,222px);
   display:grid;place-items:center;overflow:hidden;
 }
 .sys-stage .stage-photo{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 46%;
-  opacity:.55;display:block;
+  opacity:.72;display:block;filter:grayscale(1) contrast(1.06) brightness(.8);
 }
-.sys-stage .stage-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,11,15,.06) 0%,rgba(10,11,15,.12) 45%,rgba(10,11,15,.80) 100%)}
-.sys-stage::before,.sys-stage::after{content:"";position:absolute;width:20px;height:20px;border:1px solid rgba(212,175,55,.62)}
-.sys-stage::before{left:9px;top:9px;border-right:0;border-bottom:0}
-.sys-stage::after{right:9px;bottom:9px;border-left:0;border-top:0}
-.sys-stage svg.cam{width:clamp(132px,15vw,176px);height:auto;color:var(--gold-2);stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.sys-stage .scan{position:absolute;left:8%;right:8%;top:46%;height:1px;background:linear-gradient(90deg,transparent,rgba(234,212,140,.75),transparent);opacity:.8}
-.sys-stage .stage-tag{position:absolute;left:14px;bottom:12px;font-size:0.6875rem;font-weight:500;letter-spacing:.03em;color:var(--gold-2);padding:4px 9px;border:1px solid rgba(212,175,55,.30);background:rgba(10,11,15,.62)}
-.sys-panel-rows{margin-top:14px;display:grid;gap:1px;background:var(--line-soft);border:1px solid var(--line-soft)}
-.sys-row{display:flex;align-items:center;gap:11px;background:#101219;padding:12px 14px;font-size:0.9rem;color:var(--text-2);line-height:1.5}
-.sys-row svg{width:15px;height:15px;flex:0 0 auto;color:var(--gold-2)}
-.sys-row b{margin-left:auto;font-weight:500;font-size:0.8125rem;color:var(--gold-2);white-space:nowrap}
-.sys-row span.txt b{color:#F4F2EC}
-.sys-panel-foot{margin-top:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:0.78125rem;color:#7D838F}
-.sys-panel-foot .pf-lbl{color:var(--gold);font-weight:600;margin-right:3px;font-size:0.7rem;letter-spacing:.02em}
+.sys-stage .stage-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,7,11,.04) 0%,rgba(5,7,11,.14) 45%,rgba(5,7,11,.84) 100%)}
+.sys-stage::before,.sys-stage::after{content:"";position:absolute;width:20px;height:20px;border:1.5px solid rgba(96,165,250,.75);z-index:1}
+.sys-stage::before{left:10px;top:10px;border-right:0;border-bottom:0;border-top-left-radius:4px}
+.sys-stage::after{right:10px;bottom:10px;border-left:0;border-top:0;border-bottom-right-radius:4px}
+.sys-stage .scan{position:absolute;left:8%;right:8%;top:46%;height:1px;z-index:1;background:linear-gradient(90deg,transparent,rgba(125,176,255,.85),transparent);opacity:.8}
+.sys-stage .stage-tag{position:absolute;left:14px;bottom:12px;z-index:2;font-size:0.6875rem;font-weight:700;letter-spacing:.03em;color:#BFDBFE;padding:4px 9px;border:1px solid rgba(96,165,250,.4);border-radius:6px;background:rgba(5,7,11,.72)}
+.sys-panel-rows{margin-top:14px;display:grid;gap:1px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);border-radius:10px;overflow:hidden}
+.sys-row{display:flex;align-items:center;gap:11px;background:#0B1322;padding:12px 14px;font-size:0.88rem;color:#CBD5E1;line-height:1.5}
+.sys-row svg{width:15px;height:15px;flex:0 0 auto;color:var(--blue-soft)}
+.sys-row b{margin-left:auto;font-weight:600;font-size:0.8rem;color:#93C5FD;white-space:nowrap}
+.sys-panel-foot{margin-top:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:0.78rem;color:#7C8BA1}
+.sys-panel-foot .pf-lbl{color:var(--blue-soft);font-weight:700;margin-right:4px;font-size:0.7rem;letter-spacing:.02em}
 
-/* ---------- band ---------- */
-.band{border-bottom:1px solid var(--line-soft);background:var(--ink-2)}
+/* ---------- band (black strip) ---------- */
+.band{border-top:1px solid var(--line-dark);background:var(--black);color:#CBD5E1}
 .band-list{display:grid;grid-template-columns:repeat(4,1fr);margin:0}
-.band-item{padding:28px 0;padding-left:clamp(14px,2vw,26px);border-left:1px solid var(--line-soft)}
+.band-item{padding:26px 0;padding-left:clamp(14px,2vw,26px);border-left:1px solid var(--line-dark)}
 .band-item:first-child{border-left:0;padding-left:0}
-.band-item dt{font-size:0.75rem;font-weight:600;letter-spacing:.04em;color:#C9A94A;margin-bottom:8px}
-.band-item dd{margin:0;font-size:0.9rem;color:var(--text-2);line-height:1.6;letter-spacing:-.01em}
-.band-item dd b{color:#F4F2EC;font-weight:500}
+.band-item dt{font-size:0.72rem;font-weight:700;letter-spacing:.08em;color:var(--blue-soft);margin-bottom:7px}
+.band-item dd{margin:0;font-size:0.88rem;color:#CBD5E1;line-height:1.6;letter-spacing:-.01em}
+.band-item dd b{color:#fff;font-weight:700}
+.band-item dd b.hl{color:#93C5FD;font-weight:700}
 
-/* ---------- sections ---------- */
-.section{padding:clamp(60px,8vw,104px) 0;border-bottom:1px solid var(--line-soft);position:relative;scroll-margin-top:calc(var(--header-h) + 10px)}
-.section.alt{background:var(--ink-2)}
-.sec-head{max-width:780px}
-.eyebrow{display:flex;align-items:center;gap:12px;font-size:0.8125rem;letter-spacing:.08em;color:var(--gold);font-weight:600}
-.eyebrow::before{content:"";display:block;width:26px;height:1px;background:var(--gold);opacity:.7}
-.sec-head h2{margin-top:18px;font-family:var(--serif);font-weight:600;color:#F6F4EE;font-size:clamp(1.68rem,3.1vw,2.42rem);line-height:1.42;letter-spacing:-.02em}
-.sec-head .lead{margin-top:16px;color:var(--text-2);font-size:clamp(0.98rem,1.15vw,1.0625rem);font-weight:300;line-height:1.9;max-width:62ch}
+/* ---------- sections (light) ---------- */
+.section{padding:clamp(60px,8vw,104px) 0;position:relative;background:var(--white);scroll-margin-top:calc(var(--header-h) + 8px)}
+.section.light-alt{background:var(--off)}
+.sec-head{max-width:800px}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:0.8rem;letter-spacing:.05em;color:var(--blue);font-weight:800}
+.eyebrow::before{content:"";display:block;width:24px;height:2px;border-radius:2px;background:var(--blue-2)}
+.sec-head h2{margin-top:16px;font-weight:800;color:var(--ink);font-size:clamp(1.7rem,3.1vw,2.45rem);line-height:1.36;letter-spacing:-.03em}
+.sec-head .lead{margin-top:16px;color:var(--slate);font-size:clamp(0.97rem,1.15vw,1.06rem);font-weight:400;line-height:1.85;max-width:62ch}
 
-/* ---------- services ---------- */
-.services{margin-top:clamp(34px,4.5vw,52px);display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+/* ---------- services (white cards) ---------- */
+.services{margin-top:clamp(32px,4.5vw,52px);display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
 .card{
-  position:relative;background:var(--panel);border:1px solid var(--line-soft);
-  padding:clamp(22px,2.5vw,32px);transition:border-color .3s,background .3s;
+  position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;
+  padding:clamp(22px,2.5vw,32px);transition:border-color .25s,box-shadow .25s,transform .25s;
   display:flex;flex-direction:column;
 }
-.card::before{content:"";position:absolute;left:0;top:0;width:100%;height:1px;background:linear-gradient(90deg,var(--gold),rgba(212,175,55,0));opacity:.55}
-.card:hover{border-color:rgba(212,175,55,.34);background:var(--panel-2)}
+.card:hover{border-color:#BFD4FF;box-shadow:0 16px 40px rgba(15,23,42,.08);transform:translateY(-2px)}
 .card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.card .idx{font-family:var(--serif);font-size:0.8125rem;letter-spacing:.16em;color:var(--gold);opacity:.9}
-.card .c-ico{width:38px;height:38px;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold-2);background:rgba(212,175,55,.05)}
-.card .c-ico svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.card h3{margin-top:16px;font-family:var(--serif);font-size:clamp(1.2rem,1.55vw,1.42rem);font-weight:600;color:#F6F4EE;line-height:1.5;letter-spacing:-.015em}
-.card .c-tag{display:inline-block;align-self:flex-start;margin-top:10px;padding:3px 9px;border:1px solid rgba(212,175,55,.42);border-radius:2px;font-size:0.74rem;font-weight:500;letter-spacing:.02em;color:var(--gold-2);background:rgba(212,175,55,.05)}
-.card p{margin-top:12px;font-size:0.95rem;line-height:1.85;color:var(--text-2);font-weight:300}
-.card .checks{margin-top:18px;padding-top:16px;border-top:1px dashed rgba(255,255,255,.10);display:grid;gap:8px}
-.card .checks li{position:relative;padding-left:15px;font-size:0.875rem;color:var(--text-2);line-height:1.65}
-.card .checks li::before{content:"";position:absolute;left:0;top:.66em;width:5px;height:1px;background:var(--gold);opacity:.85}
+.card .idx{font-size:0.78rem;font-weight:800;letter-spacing:.06em;color:var(--blue-2);background:var(--ice);border-radius:999px;padding:4px 11px;line-height:1.5}
+.card .c-ico{width:44px;height:44px;border-radius:12px;background:var(--ice);display:grid;place-items:center;color:var(--blue)}
+.card .c-ico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.card h3{margin-top:18px;font-weight:800;font-size:clamp(1.18rem,1.5vw,1.36rem);color:var(--ink);line-height:1.45;letter-spacing:-.025em}
+.card p{margin-top:12px;font-size:0.94rem;line-height:1.82;color:var(--slate)}
+.card .checks{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:9px}
+.card .checks li{position:relative;padding-left:22px;font-size:0.875rem;color:var(--slate);line-height:1.62}
+.card .checks li::before{content:"";position:absolute;left:2px;top:0.42em;width:10px;height:5px;border-left:2px solid var(--blue-2);border-bottom:2px solid var(--blue-2);transform:rotate(-45deg);border-radius:1px}
 .span-2{grid-column:span 2}
 
-/* ---------- places ---------- */
-.places{margin-top:clamp(34px,4.5vw,52px);display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-soft);border:1px solid var(--line-soft)}
-.place{background:var(--ink-2);padding:clamp(22px,2.5vw,32px)}
-.place .p-no{font-family:var(--serif);font-size:0.78rem;letter-spacing:.16em;color:var(--gold);opacity:.9}
-.place h3{margin-top:10px;font-family:var(--serif);font-size:1.14rem;font-weight:600;color:#F6F4EE;line-height:1.5;letter-spacing:-.01em}
-.place p{margin-top:9px;font-size:0.9rem;line-height:1.8;color:var(--text-2);font-weight:300}
-.place .p-tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
-.place .p-tags span{font-size:0.75rem;line-height:1.6;color:var(--gold-2);border:1px solid rgba(212,175,55,.26);padding:2px 8px;border-radius:2px;background:rgba(212,175,55,.04)}
-
-/* ---------- steps ---------- */
-.steps{margin-top:clamp(34px,4.5vw,52px);display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-soft);border:1px solid var(--line-soft)}
-.step{background:var(--panel);padding:clamp(22px,2.4vw,30px)}
-.step .s-num{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:1.34rem;font-weight:600;color:var(--gold-2);line-height:1}
-.step .s-num::after{content:"";flex:1;height:1px;background:rgba(212,175,55,.25)}
-.step h3{margin-top:16px;font-family:var(--serif);font-size:1.1rem;font-weight:600;color:#F6F4EE;line-height:1.5}
-.step p{margin-top:9px;font-size:0.9rem;line-height:1.8;color:var(--text-2);font-weight:300}
-.step .s-who{display:inline-block;margin-top:12px;font-size:0.72rem;letter-spacing:.04em;color:#A98C3C;border-top:1px solid rgba(212,175,55,.25);padding-top:8px}
-.notice{
-  margin-top:18px;border:1px solid var(--line-soft);border-left:2px solid var(--gold);
-  background:rgba(212,175,55,.045);padding:18px 20px;
-  display:flex;gap:14px;align-items:flex-start;
+/* ---------- core POINT box (ice blue) ---------- */
+.point-box{margin-top:clamp(32px,4vw,48px);background:var(--ice);border:1px solid #DCE8FF;border-radius:22px;padding:clamp(22px,3vw,36px)}
+.point-box > h3{font-size:clamp(1.14rem,1.6vw,1.32rem);font-weight:800;color:var(--blue-2);letter-spacing:-.02em;margin-bottom:16px}
+.point-list{display:grid;gap:12px}
+.point-item{
+  display:grid;grid-template-columns:auto 1fr;align-items:start;gap:clamp(14px,2vw,22px);
+  background:#fff;border:1px solid rgba(226,232,240,.7);border-radius:14px;
+  padding:clamp(16px,2vw,22px) clamp(16px,2.2vw,24px);box-shadow:0 2px 10px rgba(15,23,42,.04);
 }
-.notice svg{width:18px;height:18px;flex:0 0 auto;margin-top:3px;color:var(--gold-2);stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.notice p{font-size:0.9rem;line-height:1.85;color:var(--text-2);font-weight:300}
-.notice p b{color:#F4F2EC;font-weight:500}
+.point-pill{
+  display:inline-flex;align-items:center;justify-content:center;min-width:88px;
+  padding:8px 16px;border-radius:999px;background:linear-gradient(180deg,#1D4ED8 0%,#0047BA 100%);
+  color:#fff;font-size:0.82rem;font-weight:800;letter-spacing:.03em;line-height:1.2;white-space:nowrap;
+}
+.point-body b{display:block;font-size:1rem;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.5}
+.point-body span{display:block;margin-top:5px;font-size:0.92rem;line-height:1.75;color:var(--slate)}
 
-/* ---------- contact ---------- */
-.contact-grid{margin-top:clamp(34px,4.5vw,52px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,3vw,40px);align-items:start}
-.contact-info .ci-phone{display:inline-block;font-family:var(--serif);font-size:clamp(1.7rem,2.7vw,2.3rem);font-weight:600;color:var(--gold-2);letter-spacing:.01em;line-height:1.3}
-.contact-info .ci-phones{margin-top:8px}
+/* ---------- six criteria (white table) ---------- */
+.criteria{margin-top:clamp(40px,5vw,64px)}
+.criteria-lead{max-width:760px;display:grid;gap:14px}
+.criteria-lead p{font-size:clamp(1.05rem,1.5vw,1.24rem);line-height:1.9;color:var(--muted);letter-spacing:-.01em}
+.criteria-lead p strong{color:var(--ink);font-weight:800}
+.criteria-grid{margin-top:clamp(26px,3.4vw,40px);display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#E2E8F0;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden}
+.criteria-item{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:10px;background:#fff;padding:clamp(20px,2.6vw,30px) clamp(12px,1.6vw,20px);text-align:center}
+.criteria-item .cri-no{font-size:clamp(0.94rem,1.2vw,1.05rem);font-weight:800;color:#1D4ED8;letter-spacing:.02em;font-variant-numeric:tabular-nums;line-height:1.4}
+.criteria-item b{font-size:clamp(1rem,1.4vw,1.16rem);font-weight:800;color:#0F172A;letter-spacing:-.02em;line-height:1.45}
+
+/* ---------- concerns slider (NAVY) ---------- */
+.concerns{position:relative;overflow:hidden;background:var(--navy);color:#fff;padding:clamp(60px,8vw,100px) 0 clamp(46px,6vw,76px);scroll-margin-top:calc(var(--header-h) + 8px)}
+.concerns::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 70% at 86% 10%, rgba(29,78,216,.42), transparent 64%),
+    radial-gradient(ellipse 50% 60% at 4% 92%, rgba(0,71,186,.30), transparent 70%);
+}
+.concerns .wrap{position:relative;z-index:1}
+.concerns .eyebrow{color:var(--blue-pale)}
+.concerns .eyebrow::before{background:var(--blue-soft)}
+.concerns h2{margin-top:16px;font-weight:800;color:#fff;font-size:clamp(1.68rem,3vw,2.4rem);line-height:1.36;letter-spacing:-.03em}
+.concerns .c-lead{margin-top:14px;color:#C7D7F2;font-size:clamp(0.95rem,1.1vw,1.04rem);line-height:1.8;max-width:60ch}
+.c-slider{margin-top:clamp(26px,3.4vw,40px)}
+.c-track{
+  display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
+  padding:4px 4px 18px;margin:-4px -4px 0;
+  scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;
+}
+.c-track::-webkit-scrollbar{display:none}
+.c-card{
+  flex:0 0 clamp(270px,27vw,310px);scroll-snap-align:start;
+  background:#fff;color:var(--ink);border-radius:18px;padding:24px 22px 22px;
+  display:flex;flex-direction:column;min-height:296px;box-shadow:0 16px 36px rgba(3,10,28,.28);
+}
+.c-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.c-ico{width:44px;height:44px;border-radius:12px;background:var(--ice);color:var(--blue);display:grid;place-items:center}
+.c-ico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.c-no{font-size:0.78rem;font-weight:800;letter-spacing:.08em;color:#94A3B8}
+.c-card h3{margin-top:16px;font-weight:800;font-size:1.08rem;color:var(--ink);line-height:1.45;letter-spacing:-.02em}
+.c-card p{margin-top:10px;font-size:0.9rem;line-height:1.72;color:var(--slate);flex:1}
+.c-fix{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);display:flex;gap:8px;align-items:flex-start;font-size:0.83rem;line-height:1.55;color:var(--blue-2);font-weight:700}
+.c-fix b{flex:0 0 auto;background:var(--ice);color:var(--blue);border-radius:6px;padding:2px 7px;font-size:0.72rem;font-weight:800;letter-spacing:.02em;margin-top:1px}
+.c-dots{margin-top:6px;display:flex;align-items:center;justify-content:center;gap:8px}
+.c-dot{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:rgba(255,255,255,.3);cursor:pointer;transition:width .2s,background .2s}
+.c-dot.active{width:24px;background:#fff}
+
+/* ---------- contact (OFF-WHITE) ---------- */
+.contact-grid{margin-top:clamp(32px,4.5vw,52px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,3.2vw,44px);align-items:start}
+.contact-info .eyebrow{margin-bottom:10px}
+.contact-info .ci-phone{display:inline-block;font-size:clamp(1.7rem,2.9vw,2.4rem);font-weight:800;color:var(--blue);letter-spacing:-.02em;line-height:1.25}
 .ci-main{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.ci-lbl{font-size:0.8125rem;letter-spacing:.04em;color:var(--gold);font-weight:600}
-.ci-direct{display:flex;align-items:baseline;gap:8px;margin-top:3px}
-.ci-direct .ci-lbl{color:var(--muted);font-weight:500}
-.ci-direct a{font-size:0.9375rem;font-weight:500;color:var(--text-2);letter-spacing:.01em}
-.contact-info .ci-sub{margin-top:6px;font-size:0.9rem;color:var(--muted);line-height:1.75}
-.contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.contact-list{margin-top:26px;display:grid;gap:1px;background:var(--line-soft);border:1px solid var(--line-soft)}
-.contact-list div{background:var(--ink);padding:14px 16px;display:grid;grid-template-columns:84px 1fr;gap:12px;font-size:0.875rem;line-height:1.7}
-.contact-list dt{color:#8A909B;margin:0}
-.contact-list dd{margin:0;color:var(--text-2);font-weight:300}
-.contact-list dd b{color:#F4F2EC;font-weight:500}
-.form-card{background:var(--panel);border:1px solid var(--line-soft);padding:clamp(22px,3vw,34px);position:relative}
-.form-card::before{content:"";position:absolute;left:0;top:0;width:100%;height:1px;background:linear-gradient(90deg,var(--gold),rgba(212,175,55,0))}
-.form-card h3{font-family:var(--serif);font-size:1.28rem;color:#F6F4EE;font-weight:600}
-.form-card > p{margin-top:9px;font-size:0.875rem;color:var(--muted);line-height:1.8}
-.field{margin-top:17px}
-.field label{display:block;font-size:0.8125rem;letter-spacing:.04em;color:var(--text-2);margin-bottom:8px}
-.field label .req{color:var(--gold);margin-left:3px}
-.field label .opt{color:var(--muted);font-size:0.75rem;letter-spacing:0;margin-left:3px}
+.ci-lbl{font-size:0.8rem;letter-spacing:.02em;color:var(--muted);font-weight:700}
+.contact-info .ci-sub{margin-top:10px;font-size:0.92rem;color:var(--slate);line-height:1.8;max-width:46ch}
+.contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.contact-list{margin-top:28px;display:grid;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.contact-list div{padding:14px 16px;display:grid;grid-template-columns:86px 1fr;gap:12px;font-size:0.875rem;line-height:1.65;border-top:1px solid var(--line)}
+.contact-list div:first-child{border-top:0}
+.contact-list dt{color:var(--muted);margin:0;font-weight:600}
+.contact-list dd{margin:0;color:var(--slate)}
+.contact-list dd b{color:var(--ink);font-weight:700}
+.form-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(22px,3vw,34px);box-shadow:0 14px 40px rgba(15,23,42,.06)}
+.form-card h3{font-size:1.22rem;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.form-card > p{margin-top:9px;font-size:0.875rem;color:var(--muted);line-height:1.75}
+.form-card .f-tag{display:inline-block;margin-bottom:8px;padding:3px 10px;border:1px solid #CFE0FF;border-radius:999px;background:var(--ice);color:var(--blue);font-size:0.74rem;font-weight:800;letter-spacing:.04em}
+.field{margin-top:16px}
+.field label{display:block;font-size:0.8rem;font-weight:700;letter-spacing:.02em;color:var(--slate);margin-bottom:7px}
+.field label .req{color:var(--blue-2);margin-left:2px}
 .field input,.field select,.field textarea{
-  width:100%;background:#0D0F14;border:1px solid rgba(255,255,255,.12);border-radius:2px;
-  color:#F4F2EC;font-family:inherit;font-size:0.9375rem;padding:13px 14px;transition:border-color .2s,background .2s;
+  width:100%;background:#fff;border:1px solid #CBD5E1;border-radius:10px;
+  color:var(--ink);font-family:inherit;font-size:0.94rem;padding:12px 14px;transition:border-color .2s,box-shadow .2s;
   -webkit-appearance:none;appearance:none;
 }
 .field textarea{min-height:104px;resize:vertical;line-height:1.7}
 .field select{
-  background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23D4AF37' stroke-width='1.4'/%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231D4ED8' stroke-width='1.6'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:right 14px center;padding-right:38px;
 }
-.field input::placeholder,.field textarea::placeholder{color:#5C6270}
-.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:rgba(212,175,55,.6);background:#101218}
-.consent{margin-top:20px;display:flex;gap:10px;align-items:flex-start;border:1px solid rgba(255,255,255,.09);padding:13px 14px;background:rgba(255,255,255,.015)}
-.consent input{-webkit-appearance:none;appearance:none;margin:2px 0 0;width:16px;height:16px;flex:0 0 auto;cursor:pointer;border:1px solid rgba(212,175,55,.55);background:#0D0F14;display:grid;place-items:center;border-radius:2px}
-.consent input:checked{background:var(--gold);border-color:var(--gold)}
-.consent input:checked::after{content:"";width:9px;height:5px;border-left:1.7px solid #0B0C10;border-bottom:1.7px solid #0B0C10;transform:rotate(-45deg) translate(0,-1px)}
-.consent label{font-size:0.85rem;line-height:1.7;color:var(--text-2);margin:0;letter-spacing:0}
-.consent label .consent-detail{display:block;margin-top:3px;font-size:0.78rem;color:#7D838F;line-height:1.65}
-.submit{margin-top:16px;width:100%;background:var(--gold);color:#0B0C10;border:0;border-radius:2px;padding:16px 20px;font-size:0.96875rem;font-weight:700;letter-spacing:-.01em;cursor:pointer;transition:background .2s}
-.submit:hover{background:var(--gold-2)}
+.field input::placeholder,.field textarea::placeholder{color:#94A3B8}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--blue-2);box-shadow:0 0 0 3px rgba(29,78,216,.12)}
+.consent{margin-top:18px;display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);padding:13px 14px;border-radius:10px;background:var(--off)}
+.consent input{-webkit-appearance:none;appearance:none;margin:2px 0 0;width:17px;height:17px;flex:0 0 auto;cursor:pointer;border:1.5px solid #94A3B8;background:#fff;display:grid;place-items:center;border-radius:5px}
+.consent input:checked{background:var(--blue-2);border-color:var(--blue-2)}
+.consent input:checked::after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(0,-1px)}
+.consent label{font-size:0.84rem;line-height:1.65;color:var(--slate);margin:0;letter-spacing:0}
+.consent label b{color:var(--ink);font-weight:700}
+.consent label .consent-detail{display:block;margin-top:3px;font-size:0.77rem;color:var(--muted);line-height:1.6}
+/* CCTV 대수 카운터 위젯 */
+.cctv-count{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:14px;background:#F1F5F9;border:1px solid #E6EBF2;border-radius:12px;padding:18px 20px}
+.cctv-count .cc-label{font-size:1.04rem;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.4}
+.cctv-count .cc-help{margin-top:5px;font-size:0.8rem;color:var(--muted);line-height:1.55;letter-spacing:-.01em}
+.cctv-count .cc-ctrl{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.cctv-count button{width:42px;height:42px;border:0;border-radius:8px;cursor:pointer;display:grid;place-items:center;padding:0;font-size:1.45rem;font-weight:700;line-height:1;transition:background .2s,opacity .2s}
+.cctv-count .cc-minus{background:#64748B;color:#fff}
+.cctv-count .cc-minus:hover:not(:disabled){background:#475569}
+.cctv-count .cc-minus:disabled{background:#94A3B8;color:#fff;cursor:default;opacity:.85}
+.cctv-count .cc-plus{background:var(--ink);color:#fff}
+.cctv-count .cc-plus:hover:not(:disabled){background:#1E293B}
+.cctv-count .cc-plus:disabled{opacity:.4;cursor:default}
+.cctv-count .cc-num{min-width:30px;text-align:center;font-size:1.18rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1}
+@media (max-width:420px){.cctv-count{padding:15px 16px;gap:10px}.cctv-count .cc-help{font-size:0.75rem}.cctv-count button{width:38px;height:38px;font-size:1.3rem}}
+.submit{margin-top:16px;width:100%;background:var(--blue-2);color:#fff;border:0;border-radius:10px;padding:16px 20px;font-size:0.96rem;font-weight:800;letter-spacing:-.01em;cursor:pointer;transition:background .2s}
+.submit:hover{background:var(--blue)}
 .submit:disabled{opacity:.7;cursor:progress}
-.form-foot{margin-top:12px;font-size:0.8rem;color:#7D838F;line-height:1.75}
-.form-err{margin-top:12px;font-size:0.825rem;line-height:1.75;color:#E8A87C;border-left:2px solid rgba(232,168,124,.55);padding-left:11px}
+.form-foot{margin-top:12px;font-size:0.8rem;color:var(--muted);line-height:1.7}
+.form-err{margin-top:12px;font-size:0.82rem;line-height:1.7;color:#B45309;border-left:2px solid #F59E0B;padding-left:11px}
 .form-err[hidden]{display:none}
-.form-err a{color:#E8A87C;text-decoration:underline;text-underline-offset:2px}
-.form-status{margin-top:18px;border:1px solid rgba(212,175,55,.34);background:linear-gradient(180deg,rgba(212,175,55,.09),rgba(212,175,55,.025));padding:clamp(20px,3vw,28px)}
+.form-err a{color:#B45309;text-decoration:underline;text-underline-offset:2px}
+.form-status{margin-top:16px;border:1px solid #CFE0FF;background:var(--ice);border-radius:14px;padding:clamp(20px,3vw,28px)}
 .form-status[hidden]{display:none}
-.form-status .fs-mark{display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(212,175,55,.55);border-radius:50%;margin-bottom:14px}
-.form-status .fs-mark svg{width:17px;height:17px;stroke:var(--gold);fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
-.form-status h4{font-family:var(--serif);font-size:1.1rem;color:#F6F4EE;font-weight:600;line-height:1.55}
-.form-status p{margin-top:8px;font-size:0.875rem;color:var(--text-2);line-height:1.8;font-weight:300}
-.form-status p a{color:var(--gold-2);border-bottom:1px solid rgba(212,175,55,.45);padding-bottom:1px;font-weight:500}
-.form-status .fs-again{margin-top:16px;background:transparent;border:1px solid rgba(255,255,255,.16);color:var(--text-2);font-size:0.84375rem;padding:11px 18px;border-radius:2px;cursor:pointer}
-.form-status .fs-again:hover{border-color:rgba(212,175,55,.55);color:#F4F2EC}
+.form-status .fs-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--blue-2);margin-bottom:14px}
+.form-status .fs-mark svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.form-status h4{font-size:1.08rem;font-weight:800;color:var(--ink);line-height:1.5}
+.form-status p{margin-top:8px;font-size:0.87rem;color:var(--slate);line-height:1.75}
+.form-status p a{color:var(--blue-2);border-bottom:1px solid #93C5FD;padding-bottom:1px;font-weight:700}
+.form-status .fs-again{margin-top:16px;background:#fff;border:1px solid #CBD5E1;color:var(--slate);font-size:0.84rem;padding:11px 18px;border-radius:8px;cursor:pointer}
+.form-status .fs-again:hover{border-color:var(--blue-2);color:var(--blue-2)}
 
-/* ---------- footer ---------- */
-.site-footer{background:#08090C;padding:clamp(44px,6vw,68px) 0 32px;border-top:1px solid var(--line-soft)}
-.foot-top{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(26px,4vw,54px);align-items:start}
-.foot-brand{display:flex;align-items:center;gap:13px;margin-bottom:12px}
+/* ---------- footer (#0A0C10 dark) ---------- */
+.site-footer{background:#0A0C10;color:#9CA3AF;padding:clamp(48px,6vw,76px) 0 30px;border-top:1px solid rgba(255,255,255,.06)}
+.foot-top{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(26px,4vw,54px);align-items:start}
+.foot-crumb{display:flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;color:#6B7280;margin-bottom:7px}
+.foot-crumb a{color:#93C5FD}
+.foot-crumb a:hover{color:#fff}
+.foot-brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .foot-brand img{width:34px;height:auto}
-.foot-brand strong{display:block;font-size:clamp(1.25rem,2vw,1.4rem);font-weight:700;letter-spacing:.02em;color:#F4F2EC;line-height:1.3}
-.foot-brand em{display:block;font-style:normal;font-size:0.72rem;font-weight:500;letter-spacing:.03em;color:var(--gold);margin-top:4px}
-.foot-slogan{font-family:var(--serif);font-size:0.94rem;color:var(--gold-2);letter-spacing:-.01em;margin-top:14px}
-.foot-info{margin-top:18px;display:grid;gap:7px}
-.foot-info div{display:grid;grid-template-columns:84px 1fr;gap:12px;font-size:0.875rem;line-height:1.75}
+.foot-brand strong{display:block;font-size:clamp(1.3rem,2.1vw,1.55rem);font-weight:800;letter-spacing:-.02em;color:#F3F4F6;line-height:1.25}
+.foot-brand em{display:block;font-style:normal;font-size:0.72rem;font-weight:600;letter-spacing:.03em;color:#60A5FA;margin-top:3px}
+.foot-slogan{font-size:0.95rem;font-weight:600;color:#D1D5DB;letter-spacing:-.01em;margin-top:14px}
+.foot-info{margin-top:16px;display:grid;gap:8px}
+.foot-info div{display:grid;grid-template-columns:84px 1fr;gap:12px;font-size:0.875rem;line-height:1.7}
 .foot-info dt{color:#6B7280}
-.foot-info dd{margin:0;color:var(--text-2);font-weight:300}
-.foot-info dd a{color:var(--gold-2)}
-.foot-info dd .flbl{color:#7D838F;margin-right:4px;font-size:0.78125rem}
-.foot-info dd .tel-main{font-size:1.0625rem;font-weight:600;color:#F4F2EC;letter-spacing:.015em}
-.foot-info dd a.tel-direct{font-size:0.8125rem;color:var(--text-2);font-weight:400}
-.legal{border:1px solid rgba(255,255,255,.07);padding:16px 18px;background:rgba(255,255,255,.015)}
-.legal h4{font-size:0.72rem;letter-spacing:.18em;color:#8A909B;margin-bottom:9px}
-.legal p{font-size:0.84rem;line-height:1.85;color:#8A909B;font-weight:300}
+.foot-info dd{margin:0;color:#9CA3AF}
+.foot-info dd .flbl{color:#6B7280;margin-right:4px;font-size:0.78rem}
+.foot-info dd .tel-main{font-size:1.28rem;font-weight:800;color:#F3F4F6;letter-spacing:.01em}
+.foot-info dd a.tel-main:hover{color:#93C5FD}
+.foot-info dd .sep{color:#4B5563;margin:0 6px}
+.legal{border-top:1px solid rgba(255,255,255,.08);padding-top:18px}
+.legal h4{font-size:0.7rem;letter-spacing:.16em;color:#93C5FD;margin-bottom:9px;font-weight:700}
+.legal p{font-size:0.83rem;line-height:1.8;color:#9CA3AF}
 .legal p + p{margin-top:8px}
-.foot-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px}
-.foot-links a{font-size:0.875rem;color:var(--text-2);transition:color .2s}
-.foot-links a:hover{color:var(--gold)}
-.foot-bottom{margin-top:clamp(28px,4vw,42px);padding-top:20px;border-top:1px solid rgba(255,255,255,.06);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;font-size:0.8rem;color:#7D838F}
+.foot-links{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:clamp(26px,4vw,40px);padding-top:22px;border-top:1px solid rgba(255,255,255,.08)}
+.foot-links a{font-size:0.9rem;font-weight:600;color:#9CA3AF;transition:color .2s}
+.foot-links a:first-child{color:#F3F4F6}
+.foot-links a:hover{color:#fff}
+.foot-utils{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px}
+.foot-sns{display:flex;align-items:center;gap:10px}
+.sns-btn{width:48px;height:48px;border-radius:50%;background:#262930;color:#F3F4F6;display:grid;place-items:center;transition:background .2s,transform .2s}
+.sns-btn:hover{background:#343842;transform:translateY(-1px)}
+.sns-btn svg{width:21px;height:21px}
+.sns-btn .sns-n{font-size:1.12rem;font-weight:800;letter-spacing:-.03em;line-height:1}
+.to-top{width:48px;height:48px;border-radius:50%;background:#262930;color:#F3F4F6;display:grid;place-items:center;transition:background .2s,transform .2s}
+.to-top:hover{background:#343842;transform:translateY(-2px)}
+.to-top svg{width:19px;height:19px}
+.foot-bottom{margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.07);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;font-size:0.8rem;color:#6B7280}
 
 /* ---------- mobile sticky bar ---------- */
-.mbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:90;background:rgba(11,12,16,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line-soft);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:8px}
-.mbar a{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 10px;border-radius:2px;font-size:0.9rem;font-weight:700}
+.mbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:90;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:9px 12px calc(9px + env(safe-area-inset-bottom));gap:8px;box-shadow:0 -6px 20px rgba(15,23,42,.08)}
+.mbar a{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:13px 10px;border-radius:10px;font-size:0.9rem;font-weight:800}
 .mbar svg{width:15px;height:15px;flex:0 0 auto}
-.mbar .m-call{background:var(--gold);color:#0B0C10}
-.mbar .m-sms{border:1px solid rgba(212,175,55,.42);color:var(--gold-2);background:rgba(212,175,55,.05)}
+.mbar .m-call{background:var(--blue);color:#fff}
+.mbar .m-sms{border:1px solid #CBD5E1;color:var(--ink);background:#fff}
 
 /* ---------- responsive ---------- */
 @media (max-width:960px){
   .hero-grid{grid-template-columns:1fr;gap:34px}
-  .sys-panel{max-width:560px}
+  .sys-panel{max-width:600px}
   .services{grid-template-columns:repeat(2,1fr)}
   .span-2{grid-column:span 1}
-  .places{grid-template-columns:repeat(2,1fr)}
-  .steps{grid-template-columns:repeat(2,1fr)}
+  .services .card:last-child{grid-column:1/-1}
   .contact-grid{grid-template-columns:1fr}
   .foot-top{grid-template-columns:1fr}
 }
 @media (max-width:820px){
   .nav{display:none}
-  .header-call{display:none}
-  .menu-toggle{display:inline-flex}
+  .header-call{margin-left:auto;padding:9px 12px;font-size:0.8rem}
+  .header-call .hc-num{display:none}
+  .header-call .hc-lbl{margin:0;font-weight:800}
+  .header-call svg{width:13px;height:13px}
+  .menu-toggle{display:inline-flex;margin-left:2px}
 }
 @media (max-width:720px){
-  body{font-size:1rem;padding-bottom:66px}
+  body{font-size:1rem;padding-bottom:68px}
   .band-list{grid-template-columns:repeat(2,1fr)}
-  .band-item{padding:20px 0 20px 14px}
+  .band-item{padding:18px 0 18px 14px}
   .band-item:nth-child(odd){border-left:0;padding-left:0}
-  .band-item:nth-child(n+3){border-top:1px solid var(--line-soft)}
-  .hero{padding-top:calc(var(--header-h) + 34px)}
+  .band-item:nth-child(n+3){border-top:1px solid var(--line-dark)}
+  .hero{padding-top:calc(var(--header-h) + 36px)}
   .hero-actions .btn{flex:1 1 100%}
   .services{grid-template-columns:1fr}
-  .places{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr}
-  .contact-list div{grid-template-columns:72px 1fr}
-  .foot-info div{grid-template-columns:72px 1fr}
+  .services .card:last-child{grid-column:auto}
+  .point-item{grid-template-columns:1fr;gap:10px}
+  .point-pill{width:auto;justify-self:start}
+  .criteria-grid{grid-template-columns:repeat(2,1fr)}
+  .c-track{gap:12px}
+  .contact-list div{grid-template-columns:76px 1fr}
+  .foot-info div{grid-template-columns:76px 1fr}
   .mbar{display:flex}
+}
+@media (max-width:400px){
+  .brand-text em{display:none}
+  .brand-crumb .bp,.brand-crumb .bsep{display:none}
 }
 </style>
 </head>
@@ -417,16 +477,18 @@ button{font-family:inherit}
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#services">동선·각도 설계</a>
+      <a href="#concerns">현장 고민</a>
       <a href="#consult">상담 신청</a>
     </nav>
     <a class="header-call" href="tel:01074867478">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
-      <span class="hc-txt"><span class="hc-lbl">대표</span> 010-7486-7478</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+      <span class="hc-lbl">상담·견적</span><span class="hc-num">010-7486-7478</span>
     </a>
     <button class="menu-toggle" id="menuToggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileMenu"><span></span></button>
   </div>
   <div class="mobile-menu" id="mobileMenu">
     <a href="#services">동선·각도 설계 <b>01</b></a>
+    <a href="#concerns">현장 고민 <b>CHECK</b></a>
     <a href="#consult">상담 신청 <b>02</b></a>
     <a href="tel:01074867478"><span>전화 상담 · 010-7486-7478</span> <b>☎</b></a>
     <a href="sms:01074867478?body=%5B%EB%AC%B4%EC%98%81%EC%8B%9C%EC%8A%A4%ED%85%9C%5D%20%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%20%EC%83%81%EB%8B%B4%20%EA%B0%80%EB%8A%A5%20%EC%97%AC%EB%B6%80%EB%A7%8C%20%EB%A8%BC%EC%A0%80%20%EC%97%AC%EC%AD%99%EA%B3%A0%20%EC%8B%B6%EC%8A%B5%EB%8B%88%EB%8B%A4.%20%28%EC%9E%90%EC%84%B8%ED%95%9C%20%EC%82%AC%EC%A0%95%EC%9D%80%20%ED%86%B5%ED%99%94%20%EB%95%8C%20%EB%A7%90%EC%94%80%EB%93%9C%EB%A6%AC%EA%B2%A0%EC%8A%B5%EB%8B%88%EB%8B%A4%29">문자 상담 <b>✉</b></a>
@@ -442,37 +504,32 @@ button{font-family:inherit}
       <div>
         <div class="hero-badges">
           <span class="hero-eyebrow">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2 4 5.5v6c0 5 3.4 9.3 8 10.5 4.6-1.2 8-5.5 8-10.5v-6L12 2Z"/><path d="m8.6 12 2.4 2.4 4.4-4.6"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 2 4 5.5v6c0 5 3.4 9.3 8 10.5 4.6-1.2 8-5.5 8-10.5v-6L12 2Z"/><path d="m8.6 12 2.4 2.4 4.4-4.6"/></svg>
             사전 상담 후 견적 안내
           </span>
           <span class="hero-eyebrow">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M12 12v3"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M12 12v3"/></svg>
             제휴 시공 파트너 연결
           </span>
         </div>
 
         <h1 class="hero-title" id="heroTitle">
-          <span class="line">매장·상가·건물 CCTV,</span>
-          <span class="line"><span class="hl">출입통제 설계·시공 연결</span></span>
-          <span class="line">놓치지 않게 설계합니다</span>
+          <span class="line">놓치지 않는 자리를</span>
+          <span class="line"><span class="hl">설계합니다</span></span>
         </h1>
 
         <p class="hero-lede">
-          무영시스템은 현장 동선과 사각지대, 역광 시간대까지 먼저 보고 꼭 맞는 카메라 자리와 녹화 기준을 설계합니다.<br>
-          설계 후 시공과 유지보수는 검증된 제휴 시공업체가 직접 계약·진행합니다.
-        </p>
-        <p class="hero-lede">
-          매장·상가·오피스텔·공장·주차장까지. <strong>동선부터 보고 대수보다 각도를 먼저 잡습니다.</strong>
+          CCTV는 설치보다 촬영 위치와 시야 판단이 먼저입니다. 무영시스템은 동선과 사각지대를 먼저 보고, 필요한 자리와 각도를 설계해 제휴 시공업체와 연결합니다.
         </p>
 
         <div class="hero-actions">
-          <a class="btn btn-gold btn-call" href="tel:01074867478">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+          <a class="btn btn-blue btn-call" href="tel:01074867478">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
             전화 상담 <span class="btn-num">010-7486-7478</span>
           </a>
-          <a class="btn btn-outline" href="#consult">
-            설치 상담·견적 문의
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <a class="btn btn-ghost-dark" href="#consult">
+            상담·견적 문의
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
         </div>
         <p class="hero-note">
@@ -488,30 +545,31 @@ button{font-family:inherit}
           <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
         </div>
         <div class="sys-stage">
-          <img class="stage-photo" src="assets/cctv-hero.jpg" alt="벽면에 설치된 CCTV 카메라" width="1280" height="731" loading="lazy">
+          <img class="stage-photo" src="assets/cctv-hero.jpg" alt="천장에 설치된 CCTV 카메라" width="1280" height="731" loading="lazy">
           <span class="stage-shade" aria-hidden="true"></span>
           <span class="scan" aria-hidden="true"></span>
           <span class="stage-tag">사전 설계 · CCTV</span>
         </div>
         <div class="sys-panel-rows">
           <div class="sys-row">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>
-            <span class="txt">CCTV 설치·유지보수</span>
-            <b>교체·추가 설치</b>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>
+            <span class="txt">CCTV 위치·각도 설계</span>
+            <b>위치·화각 설계</b>
           </div>
           <div class="sys-row">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/></svg>
             <span class="txt">출입통제</span>
             <b>지문·카드·번호키</b>
           </div>
           <div class="sys-row">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2 4 5.5v6c0 5 3.4 9.3 8 10.5 4.6-1.2 8-5.5 8-10.5v-6L12 2Z"/><path d="m8.6 12 2.4 2.4 4.4-4.6"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 2 4 5.5v6c0 5 3.4 9.3 8 10.5 4.6-1.2 8-5.5 8-10.5v-6L12 2Z"/><path d="m8.6 12 2.4 2.4 4.4-4.6"/></svg>
             <span class="txt">유지보수·점검</span>
             <b>원격 확인·정기 점검</b>
           </div>
         </div>
         <div class="sys-panel-foot">
           <span><span class="pf-lbl">대표</span>010-7486-7478</span>
+          <span>사진 한 장으로 사전 안내</span>
         </div>
       </aside>
     </div>
@@ -529,13 +587,13 @@ button{font-family:inherit}
     </div>
   </section>
 
-  <!-- SERVICES -->
+  <!-- 01 SERVICES -->
   <section class="section" id="services" aria-labelledby="servicesTitle">
     <div class="wrap">
       <div class="sec-head">
         <span class="eyebrow">01 — 동선 · 각도 설계</span>
         <h2 id="servicesTitle">사람의 동선과 시선 각도,<br>시공 전에 먼저 설계합니다</h2>
-        <p class="lead">출입구 역광, 계산대 사각지대, 주차장·복도 진입 동선까지 먼저 읽습니다. 설계 후 시공과 유지보수는 검증된 제휴 시공업체가 직접 계약·진행합니다.</p>
+        <p class="lead">출입구 역광, 계산대 사각지대, 주차장·복도 진입 동선까지 먼저 읽습니다. 설계 후 시공과 유지보수는 검증된 제휴 시공업체가 진행합니다.</p>
       </div>
 
       <div class="services">
@@ -546,13 +604,13 @@ button{font-family:inherit}
               <svg viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="m15 10 6-3.5v11L15 14"/><path d="M6.5 17v3M17 4.5 19.5 6"/></svg>
             </span>
           </div>
-          <h3>동선 · 각도 CCTV 설계</h3>
-          <p>사람이 드나드는 길목과 손·얼굴이 잡히는 높이·화각을 먼저 계산합니다. 무조건 대수를 늘리지 않고 꼭 필요한 자리만 잡습니다.</p>
+          <h3>위치가 먼저입니다</h3>
+          <p>증설보다 위치 조정이 먼저인지부터 구분합니다. 출입구·계산대 동선과 역광 시간대까지 계산해 꼭 필요한 자리만 잡습니다.</p>
           <ul class="checks">
-            <li>출입구 역광 시간대 · 실내외 조도 편차 보정</li>
-            <li>계산대·복도 끝·사각지대 최소 대수 배치</li>
-            <li>확인 시점에 쓸 수 있는 화질·녹화 보존 기간 기준</li>
-            <li>설계 완료 후 제휴 시공업체 직통 연결</li>
+            <li>출입구·계산대 동선과 역광 시간대, 조도 편차 보정</li>
+            <li>얼굴·번호판이 잡히는 높이와 화각 계산</li>
+            <li>꼭 필요한 자리만 남기는 최소 대수 배치</li>
+            <li>사각지대는 도면·사진으로 먼저 확인</li>
           </ul>
         </article>
 
@@ -560,16 +618,16 @@ button{font-family:inherit}
           <div class="card-top">
             <span class="idx">02</span>
             <span class="c-ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/><circle cx="17" cy="6" r="2.2"/><path d="M17 3.8V6l1.5 1"/></svg>
+              <svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 10h7M8.5 14h7M8.5 18h4"/></svg>
             </span>
           </div>
-          <h3>출입통제 동선 설계</h3>
-          <p>출입 기록이 남고 야간·무인 시간대에 빈틈이 생기지 않는 동선을 잡습니다. 공간 구조와 운영 시간에 맞춘 인증 방식을 정리합니다.</p>
+          <h3>견적은 금액만 보지 않습니다</h3>
+          <p>배선 마감, 녹화 저장기간(15·30·60일), 카메라 각도, 스마트폰 연동, 출입통제 동선까지 한 번에 함께 확인합니다.</p>
           <ul class="checks">
-            <li>지문 · 카드 · 번호키 현장별 인증 방식 선정</li>
-            <li>무인매장 원격 출입 제어 · 문 열림 동선 분리</li>
-            <li>직원·방문자 출입 권한과 기록 관리 기준</li>
-            <li>도어락 · 자동문 · 인터폰 연동 사전 점검</li>
+            <li>배선 경로와 마감 방식까지 포함한 견적</li>
+            <li>녹화 저장기간 15일·30일·60일 — 목적에 맞춰 선택</li>
+            <li>스마트폰 앱 원격 확인·알림 연동</li>
+            <li>출입통제 동선과 인증 방식(지문·카드·번호키) 함께 설계</li>
           </ul>
         </article>
 
@@ -580,27 +638,129 @@ button{font-family:inherit}
               <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
             </span>
           </div>
-          <h3>기존 장비 사각지대 점검</h3>
-          <span class="c-tag">화각·녹화 정밀 진단</span>
-          <p>이미 달린 CCTV에서 안 보이는 각도와 끊기는 구간을 먼저 찾아냅니다. 전체 교체가 아니라 필요한 보완 범위만 정확히 짚습니다.</p>
+          <h3>고칠 수 있으면 먼저 고칩니다</h3>
+          <p>무조건 교체를 권하지 않습니다. 기존 카메라 사각지대 점검·화각 조정·수리만으로도 해결되는 범위를 먼저 짚습니다.</p>
           <ul class="checks">
-            <li>기존 카메라 화각 · 역광 · 사각지대 정밀 진단</li>
-            <li>녹화 누락 · 저장 용량 · 보존 기간 점검</li>
-            <li>휴대폰 원격 확인 설정 및 교체 범위 정리</li>
-            <li>필요한 부분만 제휴 시공업체 연결</li>
+            <li>기존 카메라 화각·역광·사각지대 점검</li>
+            <li>녹화 누락·저장 용량·보존 기간 확인</li>
+            <li>각도 조정·수리로 해결되는 범위 먼저 정리</li>
+            <li>필요한 범위만 제휴 시공업체와 연결</li>
           </ul>
         </article>
+      </div>
+
+      <!-- 핵심 POINT (reference: ice-blue container + blue pill + white cards) -->
+      <div class="point-box" aria-labelledby="pointTitle">
+        <h3 id="pointTitle">핵심 POINT</h3>
+        <div class="point-list">
+          <div class="point-item">
+            <span class="point-pill">POINT 1</span>
+            <div class="point-body">
+              <b>출입구·계산대 동선과 역광 시야</b>
+              <span>사람이 드나드는 동선과 계산대 앞, 역광이 드는 시간대까지 계산해 얼굴과 번호판이 실제로 잡히는 자리와 각도를 먼저 정합니다.</span>
+            </div>
+          </div>
+          <div class="point-item">
+            <span class="point-pill">POINT 2</span>
+            <div class="point-body">
+              <b>사각지대 최소 대수 · 배선 · 15·30·60일 저장기간</b>
+              <span>대수부터 늘리지 않습니다. 꼭 필요한 자리만 남기고, 배선 마감과 녹화 저장기간(15·30·60일)을 사용 목적에 맞춰 함께 정합니다.</span>
+            </div>
+          </div>
+          <div class="point-item">
+            <span class="point-pill">POINT 3</span>
+            <div class="point-body">
+              <b>기존 장비 점검·수리 우선, 제휴 시공 연결</b>
+              <span>무조건 교체를 권하지 않습니다. 기존 카메라의 사각지대와 화각을 점검해 수리·각도 조정으로 해결되는 범위를 먼저 짚고, 필요한 시공만 제휴 시공업체와 연결합니다.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIX CRITERIA (white table) -->
+      <div class="criteria" aria-labelledby="criteriaTitle">
+        <div class="criteria-lead">
+          <p>CCTV는 설치한 날부터 오랫동안 사용하는 장비입니다. 가격과 화질은 물론, 동선 설계와 사후 관리까지 살펴야 하는 이유입니다.</p>
+          <p>무영시스템은 자리 선정부터 설계, 시공 연결 이후까지 <strong id="criteriaTitle">여섯 가지 기준으로 공간을 살핍니다.</strong></p>
+        </div>
+        <ul class="criteria-grid">
+          <li class="criteria-item"><span class="cri-no">01</span><b>동선·각도 우선</b></li>
+          <li class="criteria-item"><span class="cri-no">02</span><b>불필요한 증설 배제</b></li>
+          <li class="criteria-item"><span class="cri-no">03</span><b>꼼꼼한 배선·마감</b></li>
+          <li class="criteria-item"><span class="cri-no">04</span><b>제휴 파트너 연결</b></li>
+          <li class="criteria-item"><span class="cri-no">05</span><b>목적별 저장기간</b></li>
+          <li class="criteria-item"><span class="cri-no">06</span><b>사후 점검·관리</b></li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- CONSULT -->
-  <section class="section alt" id="consult" aria-labelledby="consultTitle">
+  <!-- CONCERNS SLIDER (NAVY) -->
+  <section class="concerns" id="concerns" aria-labelledby="concernsTitle">
+    <div class="wrap">
+      <span class="eyebrow">현장 고민</span>
+      <h2 id="concernsTitle">이런 고민, 무영시스템으로 해결하세요</h2>
+      <p class="c-lead">현장에서 자주 듣는 질문 네 가지입니다. 카드를 좌우로 넘겨 확인해 보세요.</p>
+
+      <div class="c-slider">
+        <div class="c-track" id="concernTrack" aria-label="현장 고민 카드">
+          <article class="c-card">
+            <div class="c-card-top">
+              <span class="c-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 3 18 18"/><path d="M10.6 5.2A10 10 0 0 1 12 5c5 0 9 4.5 10 7a13.6 13.6 0 0 1-2.6 3.7"/><path d="M6.7 6.7A13.7 13.7 0 0 0 2 12c1 2.5 5 7 10 7a10.3 10.3 0 0 0 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></span>
+              <span class="c-no">01</span>
+            </div>
+            <h3>카메라가 있는데 얼굴·번호판이 안 보여요</h3>
+            <p>불 켜진 출입구와 어두운 실내, 역광 창가처럼 빛이 다르면 같은 카메라도 못 잡습니다. 촬영 높이와 각도, 조도 보정을 다시 계산합니다.</p>
+            <div class="c-fix"><b>해결</b> 역광·화각·조도 편차 보정 설계</div>
+          </article>
+
+          <article class="c-card">
+            <div class="c-card-top">
+              <span class="c-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.2"/><path d="M12 16.2V18"/></svg></span>
+              <span class="c-no">02</span>
+            </div>
+            <h3>무인매장·야간 출입 관리가 불안해요</h3>
+            <p>누가, 언제, 어느 문으로 들어왔는지 기록이 남아야 합니다. 출입 인증 방식과 동선을 정리하고 야간 사각지대를 없앱니다.</p>
+            <div class="c-fix"><b>해결</b> 출입통제 동선·원격 제어·사각지대 제거</div>
+          </article>
+
+          <article class="c-card">
+            <div class="c-card-top">
+              <span class="c-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+              <span class="c-no">03</span>
+            </div>
+            <h3>며칠 전 영상이 이미 지워져 있어요</h3>
+            <p>확인이 필요한 시점보다 저장기간이 짧으면 영상은 남지 않습니다. 사용 목적에 맞춰 15·30·60일 중 저장기간을 설계합니다.</p>
+            <div class="c-fix"><b>해결</b> 15·30·60일 목적별 녹화 저장기간 설계</div>
+          </article>
+
+          <article class="c-card">
+            <div class="c-card-top">
+              <span class="c-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+              <span class="c-no">04</span>
+            </div>
+            <h3>전체 교체를 해야 할지, 일부만 고칠지 모르겠어요</h3>
+            <p>기존 카메라의 화각과 녹화 상태를 점검해, 수리·각도 조정으로 될 부분과 교체가 필요한 부분을 나눠 짚습니다.</p>
+            <div class="c-fix"><b>해결</b> 기존 장비 정밀 점검 후 필요 범위만 연결</div>
+          </article>
+        </div>
+        <div class="c-dots" id="concernDots" role="tablist" aria-label="현장 고민 카드 위치">
+          <button class="c-dot active" type="button" aria-label="1번 카드"></button>
+          <button class="c-dot" type="button" aria-label="2번 카드"></button>
+          <button class="c-dot" type="button" aria-label="3번 카드"></button>
+          <button class="c-dot" type="button" aria-label="4번 카드"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 CONSULT (OFF-WHITE) -->
+  <section class="section light-alt" id="consult" aria-labelledby="consultTitle">
     <div class="wrap">
       <div class="sec-head">
         <span class="eyebrow">02 — 설계 상담 · 견적 문의</span>
-        <h2 id="consultTitle">시공 전 동선·각도 설계부터<br>받아보세요</h2>
-        <p class="lead">사진 한 장이나 공간 유형만 알려주셔도 필요한 카메라 자리와 예상 범위를 먼저 잡아드립니다. 시공 계약은 제휴 시공업체 명의로 진행됩니다.</p>
+        <h2 id="consultTitle">달기 전에, 자리부터 정하세요</h2>
+        <p class="lead">사진 몇 장과 공간 유형만 알려주셔도 대략적인 범위와 견적이 나옵니다. 저장기간은 15일, 30일, 60일 중 사용 목적에 맞춰 정합니다. 시공 계약은 제휴 시공업체 명의로 진행됩니다.</p>
       </div>
 
       <div class="contact-grid">
@@ -614,12 +774,12 @@ button{font-family:inherit}
           </div>
           <p class="ci-sub">전화가 어려우면 문자로 남겨주세요. 공간 유형과 궁금한 점을 적어 보내주시면 확인 후 답변드립니다.</p>
           <div class="contact-actions">
-            <a class="btn btn-gold btn-call" href="tel:01074867478">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            <a class="btn btn-blue btn-call" href="tel:01074867478">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
               전화 상담 <span class="btn-num">010-7486-7478</span>
             </a>
             <a class="btn btn-outline" href="sms:01074867478?body=%5B%EB%AC%B4%EC%98%81%EC%8B%9C%EC%8A%A4%ED%85%9C%5D%20%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%20%EC%83%81%EB%8B%B4%20%EA%B0%80%EB%8A%A5%20%EC%97%AC%EB%B6%80%EB%A7%8C%20%EB%A8%BC%EC%A0%80%20%EC%97%AC%EC%AD%99%EA%B3%A0%20%EC%8B%B6%EC%8A%B5%EB%8B%88%EB%8B%A4.%20%28%EC%9E%90%EC%84%B8%ED%95%9C%20%EC%82%AC%EC%A0%95%EC%9D%80%20%ED%86%B5%ED%99%94%20%EB%95%8C%20%EB%A7%90%EC%94%80%EB%93%9C%EB%A6%AC%EA%B2%A0%EC%8A%B5%EB%8B%88%EB%8B%A4%29">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
               문자 상담
             </a>
           </div>
@@ -633,7 +793,7 @@ button{font-family:inherit}
 
         <div class="form-card">
           <h3>설치 상담·견적 문의서</h3>
-          <p><b style="display:inline-block;margin-bottom:8px;padding:3px 9px;border:1px solid rgba(212,175,55,.45);border-radius:2px;color:var(--gold-2);font-size:.75rem;font-weight:600;letter-spacing:.06em">4칸 · 30초</b><br>연락처와 요청 내용을 남겨주시면 확인 후 연락드립니다. 내용은 상담 목적으로만 사용합니다.</p>
+          <p><span class="f-tag">4칸 · 30초</span><br>연락처와 요청 내용을 남겨주시면 확인 후 연락드립니다. 내용은 상담 목적으로만 사용합니다.</p>
           <form action="https://api.web3forms.com/submit" method="POST" id="consultForm">
             <input type="hidden" name="access_key" value="7ca6bff4-0cdd-4e47-9ed4-b55bf9353540">
             <input type="hidden" name="subject" value="[무영시스템] 홈페이지 설치 상담·견적 문의">
@@ -668,6 +828,19 @@ button{font-family:inherit}
               </select>
             </div>
 
+            <div class="cctv-count" role="group" aria-labelledby="cctvCountLabel">
+              <div class="cc-text">
+                <div class="cc-label" id="cctvCountLabel">CCTV 대수</div>
+                <div class="cc-help">* 9대 이상은 별도 맞춤 설계 상담이 필요합니다.</div>
+              </div>
+              <div class="cc-ctrl">
+                <button type="button" class="cc-minus" id="cctvMinus" aria-label="CCTV 대수 줄이기" disabled>−</button>
+                <span class="cc-num" id="cctvCountNum" aria-live="polite">0</span>
+                <button type="button" class="cc-plus" id="cctvPlus" aria-label="CCTV 대수 늘리기">+</button>
+              </div>
+              <input type="hidden" name="cctv_count" id="cctvCountInput" value="0대">
+            </div>
+
             <div class="field">
               <label for="s-msg">문의 내용<span class="req">*</span></label>
               <textarea id="s-msg" name="문의 내용" rows="3" placeholder="예) 매장 CCTV 4대 교체와 출입통제 설치를 생각하고 있습니다. 광주 남구입니다." required></textarea>
@@ -698,7 +871,7 @@ button{font-family:inherit}
     </div>
   </section>
   <!-- PARTNER PROPOSAL · 협력 시공업체 제휴·제안 접수 (12/21~22 후배 업체 미팅 후 공개 예정)
-  <section class="section" id="partner" aria-labelledby="partnerTitle" style="border-top:1px solid rgba(212,175,55,.16);background:rgba(13,16,22,.85)">
+  <section class="section" id="partner" aria-labelledby="partnerTitle">
     <div class="wrap">
       <div class="consult-grid">
         <div>
@@ -708,22 +881,22 @@ button{font-family:inherit}
             <p class="lead">
               CCTV·출입통제 시공업체에서 무영시스템으로 제안서를 보내실 수 있습니다.
             </p>
-            <p class="lead" style="margin-top:10px;font-size:.9rem;color:#9EA4B0">
+            <p class="lead" style="margin-top:10px;font-size:.9rem;color:#64748B">
               광주·전남 현장 시공 및 유지보수 협력을 원하시는 시공업체는 아래 간이 접수 또는 메일로 제안서(PDF·단가표)를 보내주세요.
             </p>
           </div>
-          <dl class="consult-meta" style="margin-top:24px">
-            <div><dt>제안서 메일</dt><dd><a href="mailto:help@muyoung.co.kr?subject=%5B%EB%AC%B4%EC%98%81%EC%8B%9C%EC%8A%A4%ED%85%9C%20%ED%98%91%EB%A0%A5%20%EC%A0%9C%EC%95%88%5D%20%EC%97%85%EC%B2%B4%EB%AA%85" style="color:var(--gold-2);font-weight:600">help@muyoung.co.kr</a></dd></div>
+          <dl class="contact-list" style="margin-top:24px">
+            <div><dt>제안서 메일</dt><dd><a href="mailto:help@muyoung.co.kr?subject=%5B%EB%AC%B4%EC%98%81%EC%8B%9C%EC%8A%A4%ED%85%9C%20%ED%98%91%EB%A0%A5%20%EC%A0%9C%EC%95%88%5D%20%EC%97%85%EC%B2%B4%EB%AA%85" style="color:var(--blue-2);font-weight:700">help@muyoung.co.kr</a></dd></div>
             <div><dt>안내</dt><dd>본 접수는 제휴·제안 검토용이며 협력 확정을 의미하지 않습니다. 검토 후 필요 시 연락드립니다.</dd></div>
           </dl>
           <div style="margin-top:18px">
-            <a class="btn btn-outline" href="mailto:help@muyoung.co.kr?subject=%5B%EB%AC%B4%EC%98%81%EC%8B%9C%EC%8A%A4%ED%85%9C%20%ED%98%91%EB%A0%A5%20%EC%A0%9C%EC%95%88%5D%20%EC%97%85%EC%B2%B4%EB%AA%85">메일로 제안서 PDF 직접 첨부하기 →</a>
+            <a class="btn btn-outline" href="mailto:help@muyoung.co.kr?subject=%5B%EB%AC%B4%EC%98%81%EC%8B%9C%EC%8A%A4%ED%85%9C%20%ED%98%91%EB%A0%A5%20%EC%A0%9C%EC%95%88%5D%20%EC%97%85%EC%B2%B4%EB%AA%85">메일로 제안서 PDF 첨부하기 →</a>
           </div>
         </div>
 
-        <div class="form-card" style="border-color:rgba(255,255,255,.14);background:rgba(22,26,35,.88)">
+        <div class="form-card">
           <h3>협력 시공업체 제안 접수서</h3>
-          <p><b style="display:inline-block;margin-bottom:8px;padding:3px 9px;border:1px solid rgba(255,255,255,.22);border-radius:2px;color:#C8CDD7;font-size:.75rem;font-weight:600;letter-spacing:.06em">시공업체 전용</b><br>고객용 상담 폼이 아닙니다. 제휴·제안 내용을 남겨주시거나 위 메일 버튼으로 제안서 PDF를 보내주세요.</p>
+          <p><span class="f-tag">시공업체 전용</span><br>고객용 상담 폼이 아닙니다. 제휴·제안 내용을 남겨주시거나 위 메일 버튼으로 제안서 PDF를 보내주세요.</p>
           <form action="https://api.web3forms.com/submit" method="POST" id="partnerForm">
             <input type="hidden" name="access_key" value="7ca6bff4-0cdd-4e47-9ed4-b55bf9353540">
             <input type="hidden" name="subject" value="[무영시스템] 협력 시공업체 제휴·제안 접수">
@@ -764,8 +937,8 @@ button{font-family:inherit}
               </label>
             </div>
 
-            <button class="submit" type="submit" style="background:rgba(255,255,255,.1);color:#F4F2EC;border:1px solid rgba(255,255,255,.28)">제안서 접수 보내기</button>
-            <p class="form-err" id="partnerError" role="alert" hidden>전송 중 오류가 발생했습니다. <a href="mailto:help@muyoung.co.kr">help@muyoung.co.kr</a>로 직접 보내주세요.</p>
+            <button class="submit" type="submit">제안서 접수 보내기</button>
+            <p class="form-err" id="partnerError" role="alert" hidden>전송 중 오류가 발생했습니다. <a href="mailto:help@muyoung.co.kr">help@muyoung.co.kr</a>로 보내주세요.</p>
           </form>
 
           <div class="form-status" id="partnerStatus" role="status" aria-live="polite" tabindex="-1" hidden>
@@ -785,6 +958,7 @@ button{font-family:inherit}
   <div class="wrap">
     <div class="foot-top">
       <div>
+        <div class="foot-crumb"><a href="https://muyoung.co.kr/" target="_blank" rel="noopener">무영인텔리전스</a><span aria-hidden="true">&gt;</span><span>무영시스템</span></div>
         <div class="foot-brand">
           <img src="assets/logo-system-mark.png" alt="" width="34" height="42">
           <span>
@@ -794,10 +968,9 @@ button{font-family:inherit}
         </div>
         <p class="foot-slogan">사전 상담 후 필요한 장비만 안내합니다</p>
         <dl class="foot-info">
-          <div><dt>상호</dt><dd>무영시스템 <span style="color:#7D838F">(무영인텔리전스 사업부)</span></dd></div>
-          <div><dt>상담 분야</dt><dd>CCTV 설치·유지보수 · 출입통제 · 정기 점검</dd></div>
-          <div><dt>연락처</dt><dd><span class="flbl">대표</span> <a class="tel-main" href="tel:01074867478">010-7486-7478</a><br>help@muyoung.co.kr</dd></div>
+          <div><dt>연락처</dt><dd><span class="flbl">대표</span> <a class="tel-main" href="tel:01074867478">010-7486-7478</a><span class="sep">·</span>help@muyoung.co.kr</dd></div>
           <div><dt>활동 지역</dt><dd>광주·전남 현장 상담 / 전국 일정 협의</dd></div>
+          <div><dt>상담 분야</dt><dd>CCTV 설치·유지보수 · 출입통제 · 정기 점검</dd></div>
         </dl>
       </div>
 
@@ -807,16 +980,37 @@ button{font-family:inherit}
           <p>무영시스템은 CCTV·출입통제·유지보수 사전 상담과 설계 안내, 제휴 파트너 연결을 맡습니다. 실제 시공·설치는 제휴 시공 파트너 업체가 진행하며, 시공 전에 확정 견적과 일정을 안내합니다.</p>
           <p>상담 내용과 견적은 실제 설치 조건과 현장 상황에 따라 달라질 수 있습니다.</p>
         </div>
-        <div class="foot-links">
-          <a href="#services">동선·각도 설계</a>
-          <a href="#consult">상담 신청</a>
-          <a href="https://muyoung.co.kr/" target="_blank" rel="noopener">무영인텔리전스</a>
-        </div>
       </div>
     </div>
+
+    <nav class="foot-links" aria-label="바로가기">
+      <a href="#services">동선·각도 설계</a>
+      <a href="#concerns">현장 고민</a>
+      <a href="#consult">상담 신청</a>
+      <a href="https://muyoung.co.kr/" target="_blank" rel="noopener">무영인텔리전스</a>
+    </nav>
+
+    <div class="foot-utils">
+      <div class="foot-sns" aria-label="공식 채널">
+        <a class="sns-btn" href="https://www.youtube.com/channel/UCs7Qh192m1C7WeRemXHxA0Q" target="_blank" rel="noopener" aria-label="유튜브 채널 새 창 열기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10.4 9.4 5.2 2.6-5.2 2.6Z"/></svg>
+        </a>
+        <a class="sns-btn" href="https://m.blog.naver.com/detective_muyoung" target="_blank" rel="noopener" aria-label="네이버 블로그 새 창 열기"><span class="sns-n" aria-hidden="true">N</span></a>
+        <a class="sns-btn" href="https://www.instagram.com/detective_muyoung/" target="_blank" rel="noopener" aria-label="인스타그램 새 창 열기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a class="sns-btn" href="https://www.threads.net/@detective_muyoung" target="_blank" rel="noopener" aria-label="스레드 새 창 열기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 12v1.2a3 3 0 0 0 6 0V12a10 10 0 1 0-4.2 8.1"/></svg>
+        </a>
+      </div>
+      <a class="to-top" href="#top" aria-label="맨 위로 이동">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+      </a>
+    </div>
+
     <div class="foot-bottom">
-      <span>© 2026 무영시스템</span>
-      <span>무영인텔리전스 / 탐정 · 무영시스템</span>
+      <span>© 2026 무영시스템. All rights reserved.</span>
+      <span>무영인텔리전스 · 무영시스템</span>
     </div>
   </div>
 </footer>
@@ -835,7 +1029,7 @@ button{font-family:inherit}
 <script>
 (function(){
   var header = document.getElementById('siteHeader');
-  var onScroll = function(){ header.classList.toggle('scrolled', window.scrollY > 8); };
+  var onScroll = function(){ if (header) header.classList.toggle('scrolled', window.scrollY > 8); };
   onScroll();
   window.addEventListener('scroll', onScroll, {passive:true});
 
@@ -853,6 +1047,43 @@ button{font-family:inherit}
         mt.setAttribute('aria-expanded','false');
       });
     });
+  }
+
+  /* 현장 고민 카드 슬라이더 · 점 인디케이터 */
+  var track = document.getElementById('concernTrack');
+  var dotWrap = document.getElementById('concernDots');
+  if (track && dotWrap) {
+    var dots = Array.prototype.slice.call(dotWrap.querySelectorAll('.c-dot'));
+    var cards = Array.prototype.slice.call(track.querySelectorAll('.c-card'));
+    var sync = function(){
+      if (!cards.length) return;
+      var base = cards[0].offsetLeft;
+      var idx = 0;
+      var minDist = Infinity;
+      cards.forEach(function(c, i){
+        var d = Math.abs((c.offsetLeft - base) - track.scrollLeft);
+        if (d < minDist) { minDist = d; idx = i; }
+      });
+      dots.forEach(function(d, i){
+        var on = (i === idx);
+        d.classList.toggle('active', on);
+        d.setAttribute('aria-current', on ? 'true' : 'false');
+      });
+    };
+    var raf = null;
+    track.addEventListener('scroll', function(){
+      if (raf) cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(sync);
+    }, {passive:true});
+    dots.forEach(function(d, i){
+      d.addEventListener('click', function(){
+        var target = cards[Math.min(i, cards.length - 1)];
+        if (!target) return;
+        track.scrollTo({left: target.offsetLeft - cards[0].offsetLeft, behavior:'smooth'});
+      });
+    });
+    window.addEventListener('resize', sync);
+    sync();
   }
 
   /* 상담 폼 & 협력업체 제안 폼 — Web3Forms 전송 */
@@ -912,6 +1143,28 @@ button{font-family:inherit}
       });
     }
   }
+
+  /* CCTV 대수 카운터 위젯 */
+  (function(){
+    var box = document.querySelector('.cctv-count');
+    if (!box) return;
+    var minus = document.getElementById('cctvMinus');
+    var plus = document.getElementById('cctvPlus');
+    var numEl = document.getElementById('cctvCountNum');
+    var input = document.getElementById('cctvCountInput');
+    var count = 0, MAX = 99;
+    var render = function(){
+      numEl.textContent = String(count);
+      if (input) input.value = count + '대';
+      minus.disabled = (count <= 0);
+      plus.disabled = (count >= MAX);
+    };
+    minus.addEventListener('click', function(){ if (count > 0) { count--; render(); } });
+    plus.addEventListener('click', function(){ if (count < MAX) { count++; render(); } });
+    var form = box.closest ? box.closest('form') : null;
+    if (form) form.addEventListener('reset', function(){ count = 0; render(); });
+    render();
+  })();
 
   wireWeb3Form('consultForm', 'consultStatus', 'consultAgain', 'consultError', 's-tel', '요청 보내기');
   wireWeb3Form('partnerForm', 'partnerStatus', 'partnerAgain', 'partnerError', 'p-company', '제안서 접수 보내기');
