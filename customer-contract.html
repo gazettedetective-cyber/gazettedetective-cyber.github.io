@@ -217,6 +217,7 @@ input,textarea{font-family:inherit}
 .inp-suffix .pre{font-size:.8rem;font-weight:600;color:var(--slate);white-space:nowrap}
 .pay-card.invalid{border-color:#DC2626;background:#FEF2F2}
 .pay-err{margin-top:8px;font-size:.75rem;color:#B91C1C;font-weight:600}
+.pay-card .fhint{margin-top:7px;font-size:.72rem;color:var(--muted);line-height:1.55}
 
 /* ---------- 05 terms ---------- */
 .terms{border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.2vw,22px);background:#FBFDFF}
@@ -733,23 +734,23 @@ input,textarea{font-family:inherit}
 
             <div class="pay-grid">
               <div class="pay-card" id="pay-deposit">
-                <div class="pay-head"><span class="pay-badge">착수금</span><b>계약 체결 시 지급</b></div>
+                <div class="pay-head"><span class="pay-badge">계약금</span><b>계약 체결 시 지급</b></div>
                 <div class="pay-row">
                   <label for="depositRate">비율</label>
-                  <div class="inp-suffix"><input id="depositRate" name="depositRate" type="text" inputmode="numeric" placeholder="예) 20" maxlength="3"><span class="sfx">%</span></div>
+                  <div class="inp-suffix"><input id="depositRate" name="depositRate" type="text" inputmode="numeric" placeholder="예) 0" maxlength="3"><span class="sfx">%</span></div>
                 </div>
                 <div class="pay-row"><span class="pr-lbl">금액</span><b class="pv" id="depositAmt">0원</b></div>
-                <p class="pay-err" id="err-depositRate" hidden>착수금 비율(%)을 0~100 사이로 입력해 주세요.</p>
+                <p class="fhint">계약금 없이 설치 완료 후 전액 지급하려면 0을 입력합니다.</p>
+                <p class="pay-err" id="err-depositRate" hidden>계약금 비율(%)을 0~100 사이로 입력해 주세요.</p>
               </div>
               <div class="pay-card" id="pay-balance">
-                <div class="pay-head"><span class="pay-badge navy">잔금</span><b>검수 완료 후 지급</b></div>
+                <div class="pay-head"><span class="pay-badge navy">잔금</span><b>설치 완료 후 즉시 지급</b></div>
                 <div class="pay-row">
                   <span class="pr-lbl">비율</span><b class="pv" id="balanceRate">—</b>
                 </div>
                 <div class="pay-row"><span class="pr-lbl">금액</span><b class="pv" id="balanceAmt">0원</b></div>
                 <div class="pay-row">
-                  <label for="payDays">지급 기한</label>
-                  <div class="inp-suffix"><span class="pre">검수 완료 후</span><input id="payDays" name="payDays" type="text" inputmode="numeric" placeholder="예) 7" maxlength="3" style="max-width:74px" aria-label="잔금 지급 기한(일)"><span class="sfx">일 이내</span></div>
+                  <span class="pr-lbl">지급 기한</span><b class="pv">설치 완료 후 즉시</b>
                 </div>
               </div>
             </div>
@@ -801,7 +802,7 @@ input,textarea{font-family:inherit}
                 <ol>
                   <li><span class="cir">①</span>을은 공사 완료 후 갑에게 완공을 통지하고, 갑은 지체 없이 현장에서 장비 작동·녹화·출입통제 연동 등을 검수한다.</li>
                   <li><span class="cir">②</span>검수 결과 지적사항이 있는 경우 을은 이를 보완한 뒤 재검수를 요청하고, 갑의 확인(서명 또는 문자)으로 검수를 마친다.</li>
-                  <li><span class="cir">③</span>갑은 검수 완료 후 ‘계약 금액 및 지급 조건’란에서 정한 기한 안에 잔금을 수급인(을) 명의 계좌로 지급한다.</li>
+                  <li><span class="cir">③</span>갑은 계약금은 계약 체결 시, 잔금은 설치 완료 후 즉시 수급인(을) 명의 계좌로 지급한다.</li>
                   <li><span class="cir">④</span>세금계산서는 수급인(을) 명의로 발행하며, 부가가치세는 공급가액과 별도로 지급한다.</li>
                 </ol>
               </article>
@@ -1265,11 +1266,6 @@ input,textarea{font-family:inherit}
     $('err-depositRate').hidden = true;
     calcTax();
   });
-  var payDaysInput = $('payDays');
-  payDaysInput.addEventListener('input', function(){
-    payDaysInput.value = digits(payDaysInput.value).slice(0, 3);
-  });
-
   /* ---------- 하자보수 기간 에코 ---------- */
   var warrantyInput = $('warranty');
   warrantyInput.addEventListener('input', function(){
@@ -1447,7 +1443,7 @@ input,textarea{font-family:inherit}
     var rateStr = getVal('depositRate');
     var rate = Number(rateStr);
     if (rateStr === '' || !(rate >= 0 && rate <= 100)) {
-      fail('pay-deposit', 'err-depositRate', '착수금 비율(%)을 0~100 사이로 입력해 주세요.', depositRateInput);
+      fail('pay-deposit', 'err-depositRate', '계약금 비율(%)을 0~100 사이로 입력해 주세요.', depositRateInput);
     }
 
     if (!dateInput.value) {
@@ -1509,7 +1505,6 @@ input,textarea{font-family:inherit}
       items: itemRowsData(),
       supply: supply, vat: vat, total: total,
       depositRate: rate, depositAmt: dep, balanceAmt: total - dep, balanceRate: 100 - rate,
-      payDays: digits(getVal('payDays')),
       bank: getVal('bankName'), holder: getVal('acctHolder'), acct: getVal('acctNo'),
       agreeDate: dateInput.value,
       termsAgree: $('c1').checked ? '동의함' : '미동의',
@@ -1531,7 +1526,6 @@ input,textarea{font-family:inherit}
         '<td class="num">' + (r.amt ? fmt(r.amt) : '<span class="pd-blank">—</span>') + '</td>' +
         '</tr>';
     }).join('');
-    var payDaysTxt = st.payDays ? esc(st.payDays) + '일 이내' : '____일 이내';
     var acctTxt = '수급인 명의 · ' + (st.bank ? esc(st.bank) : '은행 ____') + ' · 예금주 ' + (st.holder ? esc(st.holder) : '____') + ' · 계좌번호 ' + (st.acct ? esc(st.acct) : '____');
     var sigImg = st.signatureData ? '<img src="' + st.signatureData + '" alt="발주자(고객) 전자서명">' : '<span class="hint">서명</span>';
     var sigCap = st.signatureData
@@ -1599,8 +1593,8 @@ input,textarea{font-family:inherit}
           '<colgroup><col style="width:20%"><col style="width:34%"><col style="width:24%"><col style="width:22%"></colgroup>' +
           '<thead><tr><th>구분</th><th>지급 시기</th><th>금액(원)</th><th>비율</th></tr></thead>' +
           '<tbody>' +
-            '<tr><td class="k">착수금(계약금)</td><td>계약 체결 시</td><td class="num">' + fmt(st.depositAmt) + '</td><td>' + esc(String(st.depositRate)) + '%</td></tr>' +
-            '<tr><td class="k">잔금</td><td>검수 완료 후 ' + payDaysTxt + '</td><td class="num">' + fmt(st.balanceAmt) + '</td><td>' + esc(String(st.balanceRate)) + '%</td></tr>' +
+            '<tr><td class="k">계약금</td><td>계약 체결 시</td><td class="num">' + fmt(st.depositAmt) + '</td><td>' + esc(String(st.depositRate)) + '%</td></tr>' +
+            '<tr><td class="k">잔금</td><td>설치 완료 후 즉시</td><td class="num">' + fmt(st.balanceAmt) + '</td><td>' + esc(String(st.balanceRate)) + '%</td></tr>' +
             '<tr><td class="k">입금 계좌</td><td colspan="3">' + acctTxt + '</td></tr>' +
           '</tbody>' +
         '</table>' +
@@ -1736,8 +1730,8 @@ input,textarea{font-family:inherit}
       '공급가액': fmt(st.supply) + '원',
       '부가가치세': fmt(st.vat) + '원',
       '합계': fmt(st.total) + '원',
-      '착수금': fmt(st.depositAmt) + '원 (' + st.depositRate + '%) · 계약 체결 시',
-      '잔금': fmt(st.balanceAmt) + '원 (' + st.balanceRate + '%) · 검수 완료 후 ' + (st.payDays ? st.payDays + '일 이내' : '(기한 미기재)'),
+      '계약금': fmt(st.depositAmt) + '원 (' + st.depositRate + '%) · 계약 체결 시',
+      '잔금': fmt(st.balanceAmt) + '원 (' + st.balanceRate + '%) · 설치 완료 후 즉시 지급',
       '착공_예정일': dateToKo(st.startDate),
       '완공_예정일': dateToKo(st.endDate),
       '무상_하자보수_기간': st.warranty + '개월',
