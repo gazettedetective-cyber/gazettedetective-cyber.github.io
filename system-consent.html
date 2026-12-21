@@ -152,6 +152,8 @@ input,textarea{font-family:inherit}
 .f input:focus{outline:none;border-color:var(--blue-2);box-shadow:0 0 0 3px rgba(29,78,216,.13)}
 .f.invalid input{border-color:#DC2626;box-shadow:0 0 0 3px rgba(220,38,38,.10)}
 .f .fhint{font-size:.72rem;color:var(--muted);margin-top:5px;line-height:1.55}
+.f .fixed-val{display:flex;align-items:center;gap:9px;min-height:48px;padding:12px 13px;border:1px solid #D6E4FF;border-radius:10px;background:var(--ice);font-size:.95rem;font-weight:700;color:var(--ink);line-height:1.4}
+.f .fixed-val::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue-2);flex:0 0 auto}
 .f .ferr{font-size:.75rem;color:#B91C1C;margin-top:5px;font-weight:600;line-height:1.5}
 
 /* ---------- 02 consent ---------- */
@@ -402,9 +404,10 @@ input,textarea{font-family:inherit}
                 <p class="ferr" id="err-region" hidden>설치 예정 지역(동/주소)을 입력해 주세요.</p>
               </div>
               <div class="f span-2" id="f-partner">
-                <label for="partner">연결 예정 제휴업체명<span class="opt-tag">(선택 · 미입력 시 ‘무영시스템 배정 제휴 시공업체’)</span></label>
-                <input id="partner" name="partner" type="text" placeholder="미입력 시 무영시스템 배정 제휴 시공업체로 접수됩니다" maxlength="60">
-                <p class="fhint">안내받은 제휴 시공업체가 있으면 입력해 주세요.</p>
+                <label id="partnerLabel">제휴 시공업체</label>
+                <div class="fixed-val" id="partnerDisplay" aria-labelledby="partnerLabel">무영시스템 배정 제휴 시공업체</div>
+                <input id="partner" name="partner" type="hidden" value="무영시스템 배정 제휴 시공업체">
+                <p class="fhint">시공업체는 무영시스템에서 배정하여 안내해 드립니다.</p>
               </div>
             </div>
           </div>
@@ -589,12 +592,27 @@ input,textarea{font-family:inherit}
     clearFieldError('f-tel', 'err-tel');
   });
 
+  /* ---------- 제휴 시공업체 (무영시스템 배정 고정 표시) ---------- */
+  var DEFAULT_PARTNER = '무영시스템 배정 제휴 시공업체';
+  var partnerInput = $('partner');
+  var partnerDisplay = $('partnerDisplay');
+  (function initPartner(){
+    var val = '';
+    try {
+      var params = new URLSearchParams(window.location.search);
+      val = (params.get('company') || '').replace(/[<>]/g, '').trim().slice(0, 60);
+    } catch(_){}
+    if (!val) val = DEFAULT_PARTNER;
+    partnerInput.value = val;
+    partnerDisplay.textContent = val;
+  })();
+
   /* ---------- field error helpers ---------- */
   function clearFieldError(wrapId, errId){
     var w = $(wrapId); if (w) w.classList.remove('invalid');
     var e = $(errId); if (e) e.hidden = true;
   }
-  ['name','region','partner'].forEach(function(id){
+  ['name','region'].forEach(function(id){
     var el = $(id);
     el.addEventListener('input', function(){ clearFieldError('f-' + id, 'err-' + id); });
   });
@@ -803,8 +821,7 @@ input,textarea{font-family:inherit}
     var name = $('name').value.trim();
     var tel = $('tel').value.trim();
     var region = $('region').value.trim();
-    var partner = $('partner').value.trim();
-    var partnerFinal = partner || '무영시스템 배정 제휴 시공업체';
+    var partnerFinal = partnerInput.value.trim() || DEFAULT_PARTNER;
     var receiptNo = makeReceipt();
     var signedAtStr = kstStamp(signedAt || now);
     var submittedAtStr = kstStamp(now);
@@ -821,7 +838,7 @@ input,textarea{font-family:inherit}
       '고객명': name,
       '연락처': tel,
       '설치_예정_지역': region,
-      '연결_예정_제휴업체': partnerFinal,
+      '제휴_시공업체명': partnerFinal,
       '동의_1_개인정보_제3자_제공': $('c1').checked ? '동의함' : '미동의',
       '동의_2_역할_책임_분리_확인': $('c2').checked ? '동의함' : '미동의',
       '동의_3_설계안_확인': $('c3').checked ? '동의함' : '미동의',
