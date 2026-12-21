@@ -120,6 +120,9 @@ input,textarea{font-family:inherit}
 .readonly-grid dt{font-size:.72rem;font-weight:700;color:var(--muted);letter-spacing:.03em;margin-bottom:3px}
 .readonly-grid dd{margin:0;font-size:.95rem;font-weight:700;color:var(--ink);letter-spacing:-.01em}
 .readonly-grid dd a:hover{color:var(--blue-3)}
+.readonly-grid dd .ro-line{display:block;line-height:1.45}
+.readonly-grid dd .ro-direct{font-size:.82rem;font-weight:600;color:var(--slate);margin-top:2px}
+.readonly-grid dd .ro-direct .ro-lbl{color:var(--muted);font-weight:700;margin-right:3px}
 
 /* ---------- tables ---------- */
 .doc-table{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.65;table-layout:auto}
@@ -489,7 +492,7 @@ input,textarea{font-family:inherit}
               </div>
               <dl class="readonly-grid">
                 <div><dt>성명</dt><dd>박래혁</dd></div>
-                <div><dt>연락처</dt><dd><a href="tel:01074867478">010-7486-7478</a></dd></div>
+                <div><dt>연락처</dt><dd><span class="ro-line"><a href="tel:05053020112">0505-302-0112</a></span><span class="ro-line ro-direct"><span class="ro-lbl">직통</span><a href="tel:01074867478">010-7486-7478</a></span></dd></div>
                 <div><dt>이메일</dt><dd><a href="mailto:help@muyoung.co.kr">help@muyoung.co.kr</a></dd></div>
               </dl>
             </div>
@@ -728,7 +731,8 @@ input,textarea{font-family:inherit}
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9V3.5h11V9"/><rect x="3.5" y="9" width="17" height="8.5" rx="2"/><path d="M6.5 14.5h11v6h-11z"/></svg>
           인쇄 / PDF 저장
         </button>
-        <a class="sa-call" href="tel:01074867478">전화 문의 · 010-7486-7478</a>
+        <a class="sa-call" href="tel:05053020112">대표 0505-302-0112</a>
+        <a class="sa-call" href="tel:01074867478">직통 010-7486-7478</a>
         <span class="sa-note">A4 1~2장 분량으로 인쇄되며, 인쇄 대화상자에서 ‘PDF로 저장’을 선택하실 수 있습니다.</span>
       </div>
       <div class="print-doc" id="printDoc" aria-label="제출된 합의서 사본"></div>
@@ -755,7 +759,7 @@ input,textarea{font-family:inherit}
       </div>
       <div class="foot-info">
         업무 협력 및 정산 합의서 (온라인 전자서명) · MS-CON-01 · v3.0<br>
-        <a href="tel:01074867478">010-7486-7478</a> · <a href="mailto:help@muyoung.co.kr">help@muyoung.co.kr</a>
+        <a href="tel:05053020112">대표 0505-302-0112</a> · <a href="tel:01074867478">직통 010-7486-7478</a> · <a href="mailto:help@muyoung.co.kr">help@muyoung.co.kr</a>
       </div>
     </div>
     <div class="foot-bottom">
@@ -1216,7 +1220,7 @@ input,textarea{font-family:inherit}
 
     var foot = document.createElement('div');
     foot.className = 'pd-foot';
-    foot.innerHTML = '<span>본 문서는 온라인 전자서명으로 작성된 「업무 협력 및 정산 합의서」 사본입니다.</span><span>무영시스템 · MUYOUNG SYSTEM · help@muyoung.co.kr</span>';
+    foot.innerHTML = '<span>본 문서는 온라인 전자서명으로 작성된 「업무 협력 및 정산 합의서」 사본입니다.</span><span>무영시스템 · MUYOUNG SYSTEM · 대표 0505-302-0112 · 직통 010-7486-7478 · help@muyoung.co.kr</span>';
     doc.appendChild(foot);
 
     return doc;
@@ -1283,7 +1287,7 @@ input,textarea{font-family:inherit}
       '갑_연락처': tel,
       '갑_이메일': email || '(미기재)',
       '을_성명': '박래혁',
-      '을_연락처': '010-7486-7478',
+      '을_연락처': '대표 0505-302-0112 / 직통 010-7486-7478',
       '정산방식': settlement,
       'CCTV': cctv,
       'CCTV_가능범위': values.cctvScope || '(미기재)',
