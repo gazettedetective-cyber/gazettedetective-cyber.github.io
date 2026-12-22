@@ -304,6 +304,21 @@ input,textarea{font-family:inherit}
 .success-actions .sa-call{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;color:var(--gold-ink);padding:10px 4px}
 .success-actions .sa-call:hover{text-decoration:underline;text-underline-offset:2px}
 
+/* ---------- kakao complete notice ---------- */
+.kakao-panel{margin-top:12px;border:1px solid #E8DDB6;border-radius:14px;background:#FFFDF4;padding:14px}
+.kk-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.kk-head strong{font-size:.9rem;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.kk-badge{font-size:.66rem;font-weight:800;color:var(--gold-ink);background:var(--gold-3);border:1px solid #E3D5A5;border-radius:999px;padding:2px 8px;line-height:1.4}
+.kk-summary{margin:10px 0 0;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-family:var(--sans);font-size:.8rem;line-height:1.75;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.kk-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.btn-kakao{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 18px;border:0;border-radius:10px;background:#FEE500;color:#191600;font-size:.88rem;font-weight:800;cursor:pointer;letter-spacing:-.01em}
+.btn-kakao:hover{filter:brightness(.96)}
+.btn-kakao.copied,.btn-ghost.copied{background:#166534;border-color:#166534;color:#fff}
+.kk-guide{margin-top:9px;font-size:.78rem;color:var(--slate);line-height:1.6}
+.kk-guide b{color:var(--ink);font-weight:800}
+.kk-note{margin-top:4px;font-size:.73rem;color:var(--muted);line-height:1.55}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:300;max-width:calc(100vw - 32px);background:#0B0C10;color:#EAD48C;border:1px solid rgba(212,175,55,.5);border-radius:12px;padding:12px 16px;font-size:.82rem;font-weight:700;line-height:1.5;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+
 /* ---------- print doc (paper preview + print) ---------- */
 .print-doc{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,36px);box-shadow:0 14px 40px rgba(15,23,42,.07)}
 .print-doc .pd-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:2px solid var(--black);margin-bottom:16px}
@@ -877,6 +892,20 @@ input,textarea{font-family:inherit}
         <p class="dg-note">계약번호 · 계약 조항 핵심 · 당사자 입력값 · 체결 시각(KST)을 조합해 계산한 64자 SHA-256 해시입니다. 제출 메일과 인쇄본에 같은 값이 기록됩니다.</p>
       </div>
 
+      <div class="kakao-panel no-print">
+        <div class="kk-head">
+          <strong>카카오톡으로 완료 알림 보내기</strong>
+          <span class="kk-badge">계약 요약</span>
+        </div>
+        <pre class="kk-summary" id="kakaoSummary">—</pre>
+        <div class="kk-actions">
+          <button type="button" class="btn-kakao" id="copyKakaoBtn">카카오톡 전송용 완료 문구 복사</button>
+          <button type="button" class="btn-ghost" id="shareKakaoBtn">카톡 등 앱으로 바로 공유</button>
+        </div>
+        <p class="kk-guide">받는 방이 <b>무영인텔리전스</b> 카카오톡 채팅방인지 확인한 뒤, 복사한 내용을 붙여 넣어 전송해 주세요.</p>
+        <p class="kk-note">성명은 가운데 글자를 가려 표시하며, 생년월일·연락처·주소·이메일은 요약에 포함하지 않습니다.</p>
+      </div>
+
       <div class="success-actions no-print">
         <button type="button" class="btn-print" id="printBtn">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9V3.5h11V9"/><rect x="3.5" y="9" width="17" height="8.5" rx="2"/><path d="M6.5 14.5h11v6h-11z"/></svg>
@@ -894,6 +923,8 @@ input,textarea{font-family:inherit}
 
   </div>
 </main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <footer class="site-footer">
   <div class="wrap">
@@ -970,14 +1001,43 @@ input,textarea{font-family:inherit}
   function escapeHtml(s){
     return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
-  function copyText(text, btn){
+  function maskName(name){
+    var s = String(name || '').trim();
+    if (!s) return '—';
+    if (s.length === 1) return s;
+    if (s.length === 2) return s.charAt(0) + '*';
+    var mid = '';
+    for (var i = 1; i < s.length - 1; i++) mid += '*';
+    return s.charAt(0) + mid + s.charAt(s.length - 1);
+  }
+  function kakaoSummaryText(d){
+    var feeText = String((d.fee && d.fee.totalText) || '—').replace(/\s+원\s*$/, '원');
+    return '[무영인텔리전스 위임계약서 체결 완료]\n' +
+      '계약번호 : ' + d.contractNo + '\n' +
+      '성명 : ' + maskName(d.name) + '\n' +
+      '의뢰내용 : ' + (d.jobTitle || '—') + '\n' +
+      '총 보수 : ' + feeText + '\n' +
+      '체결시각 : ' + d.submittedAtStr + '\n' +
+      '문서지문(SHA-256) : ' + String(d.digest || '').slice(0, 16) + '...';
+  }
+  function showToast(msg){
+    var t = $('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.hidden = false;
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function(){ t.hidden = true; }, 3000);
+  }
+  function copyText(text, btn, toastMsg){
     function done(ok){
-      if (!btn) return;
-      var old = btn.getAttribute('data-old') || btn.textContent;
-      btn.setAttribute('data-old', old);
-      btn.textContent = ok ? '복사됨 ✓' : '복사 실패';
-      btn.classList.add('copied');
-      setTimeout(function(){ btn.textContent = old; btn.classList.remove('copied'); }, 1600);
+      if (btn) {
+        var old = btn.getAttribute('data-old') || btn.textContent;
+        btn.setAttribute('data-old', old);
+        btn.textContent = ok ? '복사됨 ✓' : '복사 실패';
+        btn.classList.add('copied');
+        setTimeout(function(){ btn.textContent = old; btn.classList.remove('copied'); }, 1600);
+      }
+      if (toastMsg) showToast(ok ? toastMsg : '복사에 실패했습니다. 요약 문구를 길게 눌러 직접 복사해 주세요.');
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(fallbackCopy(text)); });
@@ -1705,6 +1765,7 @@ input,textarea{font-family:inherit}
     $('doneTime').textContent = data.submittedAtStr;
     $('doneFee').textContent = data.fee.totalText;
     $('digestText').textContent = data.digest;
+    $('kakaoSummary').textContent = kakaoSummaryText(data);
 
     var printDoc = $('printDoc');
     printDoc.innerHTML = '';
@@ -1742,6 +1803,26 @@ input,textarea{font-family:inherit}
   $('copyDigestBtn').addEventListener('click', function(){
     if (!lastResult) return;
     copyText('계약번호: ' + lastResult.contractNo + '\n체결 시각: ' + lastResult.submittedAtStr + '\n문서지문(SHA-256): ' + lastResult.digest, this);
+  });
+  function kakaoCopy(text, btn){
+    copyText(text, btn, '복사 완료! 카카오톡 채팅방에 붙여 넣어 전송해 주세요.');
+  }
+  $('copyKakaoBtn').addEventListener('click', function(){
+    if (!lastResult) return;
+    kakaoCopy(kakaoSummaryText(lastResult), this);
+  });
+  $('shareKakaoBtn').addEventListener('click', function(){
+    if (!lastResult) return;
+    var txt = kakaoSummaryText(lastResult);
+    var btn = this;
+    if (navigator.share) {
+      navigator.share({ title: '무영인텔리전스 위임계약서 체결 완료', text: txt }).catch(function(err){
+        if (err && err.name === 'AbortError') return;
+        kakaoCopy(txt, btn);
+      });
+    } else {
+      kakaoCopy(txt, btn);
+    }
   });
   $('copyResultBtn').addEventListener('click', function(){
     if (!lastResult) return;
