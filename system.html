@@ -478,14 +478,12 @@ button{font-family:inherit}
 .foot-info dd .tel-direct{font-size:1.02rem;font-weight:700;color:#D1D5DB;letter-spacing:.01em;white-space:nowrap}
 .foot-info dd a.tel-direct:hover{color:#93C5FD}
 .foot-info dd a.tel-main:hover{color:#93C5FD}
-.foot-info dd .sep{color:#4B5563;margin:0 6px}
 .foot-info dd.foot-contact{display:flex;flex-wrap:wrap;align-items:baseline;row-gap:2px}
 .foot-info dd .fc-tel{display:inline-flex;align-items:baseline;white-space:nowrap;flex:0 0 auto}
 .foot-info dd .fc-tel + .fc-tel{margin-left:12px}
 .foot-info dd .fc-mail{white-space:nowrap;flex:0 0 auto}
-.foot-info dd .fc-mailrow{display:inline-flex;align-items:baseline;white-space:nowrap;flex:0 0 auto}
+.foot-info dd .fc-mailrow{display:flex;flex:0 0 100%;align-items:baseline;white-space:nowrap}
 .foot-info dd a.fc-mail:hover,.foot-info dd a.fc-home:hover{color:#93C5FD}
-.foot-info dd .sep{flex:0 0 auto}
 .legal{border-top:1px solid rgba(255,255,255,.08);padding-top:18px}
 .legal h4{font-size:0.75rem;letter-spacing:.16em;color:#93C5FD;margin-bottom:9px;font-weight:700}
 .legal p{font-size:0.83rem;line-height:1.8;color:#9CA3AF}
@@ -565,8 +563,6 @@ button{font-family:inherit}
 }
 @media (max-width:470px){
   .foot-info dd .fc-tel + .fc-tel{margin-left:0}
-  .foot-contact .sep{display:none}
-  .foot-info dd .fc-mailrow{display:flex;flex:0 0 100%;align-items:baseline}
 }
 </style>
 </head>
@@ -1136,7 +1132,7 @@ button{font-family:inherit}
         </div>
         <p class="foot-slogan">사전 상담 후 필요한 장비만 안내합니다</p>
         <dl class="foot-info">
-          <div><dt>연락처</dt><dd class="foot-contact"><span class="fc-tel"><span class="flbl">대표</span> <a class="tel-main" href="tel:05053020112">0505-302-0112</a></span><span class="fc-tel"><span class="flbl">직통</span> <a class="tel-direct" href="tel:01074867478">010-7486-7478</a></span><span class="sep" aria-hidden="true">·</span><span class="fc-mailrow"><span class="flbl">이메일</span> <a class="fc-mail" href="mailto:help@muyoung.co.kr">help@muyoung.co.kr</a></span></dd></div>
+          <div><dt>연락처</dt><dd class="foot-contact"><span class="fc-tel"><span class="flbl">대표</span> <a class="tel-main" href="tel:05053020112">0505-302-0112</a></span><span class="fc-tel"><span class="flbl">직통</span> <a class="tel-direct" href="tel:01074867478">010-7486-7478</a></span><span class="fc-mailrow"><span class="flbl">이메일</span> <a class="fc-mail" href="mailto:help@muyoung.co.kr">help@muyoung.co.kr</a></span></dd></div>
           <div><dt>홈페이지</dt><dd><a class="fc-home" href="https://muyoung.co.kr/system.html">https://muyoung.co.kr/system.html</a></dd></div>
           <div><dt>활동 지역</dt><dd>광주·전남 현장 상담</dd></div>
           <div><dt>상담 분야</dt><dd>CCTV·출입통제 설계 상담 · 제휴 시공 연결</dd></div>
