@@ -184,10 +184,6 @@ input,textarea{font-family:inherit}
 .money-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .money-row input{flex:1 1 180px;font-weight:800;font-size:1.08rem;letter-spacing:.01em;text-align:right;font-variant-numeric:tabular-nums}
 .money-row .won{font-weight:800;color:var(--ink);font-size:.95rem;flex:0 0 auto}
-.neg-row{margin-top:9px;display:flex;align-items:center;gap:9px;min-height:48px;padding:0 2px;cursor:pointer;font-size:.88rem;font-weight:700;color:var(--slate)}
-.neg-row input{-webkit-appearance:none;appearance:none;width:22px;height:22px;flex:0 0 auto;border:1.5px solid #9CA3AF;border-radius:6px;background:#fff;margin:0;display:grid;place-items:center;cursor:pointer}
-.neg-row input:checked{background:var(--gold-ink);border-color:var(--gold-ink)}
-.neg-row input:checked::after{content:"";width:11px;height:6px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(0,-1px)}
 .fee-split{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .fee-split > div{border:1px solid #E8DDB6;background:var(--cream);border-radius:11px;padding:10px 12px;min-width:0}
 .fee-split span{display:block;font-size:.72rem;font-weight:700;color:#6B5A22}
@@ -234,8 +230,6 @@ input,textarea{font-family:inherit}
 .f .check-grid label.chk{display:flex;margin-bottom:0;font-size:.86rem;font-weight:600;letter-spacing:0;color:var(--slate)}
 .f .check-grid input[type="checkbox"]{width:22px;height:22px;min-height:0;padding:0;flex:0 0 auto;border-radius:6px}
 .f .check-grid .chk-etc input[type="text"]{min-height:44px;padding:8px 10px;font-size:.88rem;font-weight:600}
-.f .neg-row{display:flex;margin-bottom:0;font-size:.88rem;font-weight:700;letter-spacing:0;color:var(--slate)}
-.f .neg-row input[type="checkbox"]{width:22px;height:22px;min-height:0;padding:0;flex:0 0 auto;border-radius:6px}
 
 .period-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 9px;margin-top:4px}
 .period-row input[type="date"]{flex:0 1 auto;min-height:46px;padding:9px 11px;border:1px solid #CBD5E1;border-radius:9px;background:#fff;font:inherit;font-size:.92rem;font-weight:700;color:var(--ink);-webkit-appearance:none;appearance:none}
@@ -568,6 +562,7 @@ input,textarea{font-family:inherit}
           <span class="qs-job-lbl">의뢰 내용</span><strong id="qsJobTitle" class="is-empty">아래에서 선택</strong>
           <p id="qsJobNote"></p>
         </div>
+        <div class="qs-fine"><b>보수 안내</b>총 위임 보수·착수금·잔금은 모두 부가가치세(VAT) 포함 금액입니다.</div>
         <div class="qs-fine"><b>해지·환불</b>업무 개시 전 단순변심 해지 시 총 보수의 20%＋발생 실비 공제 · 수임인 귀책 시 전액 반환</div>
         <a class="qs-clauses" id="qsClausesLink" href="#clausesAcc">계약 조항 전문 보기 (제1조 ~ 제6조) <span aria-hidden="true">▾</span></a>
       </div>
@@ -609,21 +604,17 @@ input,textarea{font-family:inherit}
                 <p class="ferr no-print" id="err-job" hidden>의뢰 내용을 하나 이상 선택해 주세요.</p>
               </div>
               <div class="f span-2" id="f-amt">
-                <label for="amt">총 위임 보수<span class="opt-tag no-print">(금액 입력 또는 협의 금액)</span></label>
+                <label for="amt">총 위임 보수<span class="req">*</span><span class="opt-tag no-print">(필수 입력 · VAT 포함)</span></label>
                 <div class="money-row">
-                  <input id="amt" name="amt" type="text" inputmode="numeric" autocomplete="off" placeholder="금액 입력(원)" maxlength="15" aria-describedby="amtHint">
+                  <input id="amt" name="amt" type="text" inputmode="numeric" autocomplete="off" placeholder="금액 입력(원 · VAT 포함)" maxlength="15" aria-describedby="amtHint">
                   <span class="won no-print">원</span>
                 </div>
-                <p class="fhint no-print" id="amtHint">금액을 직접 입력하거나 아래 <b>협의 금액으로 진행</b>을 선택해 주세요.</p>
-                <label class="neg-row no-print" for="amtNegotiable">
-                  <input id="amtNegotiable" name="amtNegotiable" type="checkbox">
-                  <span>협의 금액으로 진행 (금액은 추후 합의로 확정)</span>
-                </label>
+                <p class="fhint no-print" id="amtHint">부가가치세(VAT) 포함 금액을 입력해 주세요.</p>
                 <div class="fee-split">
-                  <div><span>착수금 50% · 계약 시</span><strong id="pay1Box">금액 입력 후 자동 계산</strong></div>
-                  <div><span>잔금 50% · 업무 개시 후 즉시</span><strong id="pay2Box">금액 입력 후 자동 계산</strong></div>
+                  <div><span>착수금 50% · 계약 시 (VAT 포함)</span><strong id="pay1Box">금액 입력 후 자동 계산</strong></div>
+                  <div><span>잔금 50% · 업무 개시 후 즉시 (VAT 포함)</span><strong id="pay2Box">금액 입력 후 자동 계산</strong></div>
                 </div>
-                <p class="ferr no-print" id="err-amt" hidden>총 위임 보수를 입력하거나 ‘협의 금액으로 진행’을 선택해 주세요.</p>
+                <p class="ferr no-print" id="err-amt" hidden>총 위임 보수를 입력해 주세요.</p>
               </div>
             </div>
           </div>
@@ -772,7 +763,7 @@ input,textarea{font-family:inherit}
               <div class="sec-head"><span class="sec-num">05</span><h2 id="sec05">제3조 (보수 및 비용 지급 조건)</h2></div>
               <div class="sec-body">
                 <ol class="clauses">
-                  <li><span class="cnum" aria-hidden="true">1.</span>총 위임 보수: <strong class="fill-val" id="mTotal">금액 입력 후 자동 계산</strong></li>
+                  <li><span class="cnum" aria-hidden="true">1.</span>총 위임 보수: <strong class="fill-val" id="mTotal">금액 입력 후 자동 계산</strong> (부가가치세(VAT) 포함)</li>
                   <li><span class="cnum" aria-hidden="true">2.</span>착수금(계약 시 50%): <strong class="fill-val" id="mPay1">금액 입력 후 자동 계산</strong> / 잔금(업무 개시 후 즉시 50%): <strong class="fill-val" id="mPay2">금액 입력 후 자동 계산</strong></li>
                   <li><span class="cnum" aria-hidden="true">3.</span>실비: 숙박비·유료시설 이용료 등 사전에 합의된 항목에 한하여 증빙에 따라 별도 정산한다.
                     <ul class="sub-list"><li>사전 합의 항목: 숙박비(1박 3만 원 이내), 유료시설 이용료(사전 승인 시 증빙 정산)</li></ul>
@@ -1065,7 +1056,7 @@ input,textarea{font-family:inherit}
       '계약번호 : ' + d.contractNo + '\n' +
       '성명 : ' + maskName(d.name) + '\n' +
       '의뢰내용 : ' + (d.jobTitle || '—') + '\n' +
-      '총 보수 : ' + feeText + '\n' +
+      '총 보수 : ' + feeText + ' (VAT 포함)\n' +
       '체결시각 : ' + d.submittedAtStr + '\n' +
       '문서지문(SHA-256) : ' + String(d.digest || '').slice(0, 16) + '...';
   }
@@ -1198,7 +1189,6 @@ input,textarea{font-family:inherit}
   var jobEtcInput = $('jobEtc');
   var ctypeEtcInput = $('ctypeEtc');
   var amtInput = $('amt');
-  var amtNeg = $('amtNegotiable');
   var scopeInput = $('scope');
   var startInput = $('startDate');
   var endInput = $('endDate');
@@ -1310,8 +1300,6 @@ input,textarea{font-family:inherit}
 
     var types = paramOf('type', 'ctype').slice(0, 120);
     if (types) applyTitleParam(types);
-
-    if (!amtInput.value && paramOf('amt', 'amount') === '' && paramOf('negotiable') === '1') amtNeg.checked = true;
   })();
 
   /* ---------- 금액 계산 · 표시 ---------- */
@@ -1319,18 +1307,6 @@ input,textarea{font-family:inherit}
   function calcFees(){
     var d = digits(amtInput.value).slice(0, 12);
     if (d !== digits(amtInput.value)) amtInput.value = d ? fmtNum(parseInt(d, 10)) : '';
-    if (amtNeg.checked) amtInput.readOnly = true; else amtInput.readOnly = false;
-
-    if (amtNeg.checked) {
-      $('pay1Box').textContent = '협의 금액의 50%';
-      $('pay2Box').textContent = '협의 금액의 50%';
-      $('qsPay1').textContent = '계약 시 · 총 위임 보수의 50% (협의 금액)';
-      $('qsPay2').textContent = '업무 개시 후 즉시 · 총 위임 보수의 50% (협의 금액)';
-      $('mTotal').textContent = '협의 금액 (추후 확정)';
-      $('mPay1').textContent = '협의 금액의 50%';
-      $('mPay2').textContent = '협의 금액의 50%';
-      return { hasAmount:false, negotiable:true, totalRaw:'협의 금액', totalText:'협의 금액 (추후 확정)', pay1Raw:'협의 금액의 50%', pay2Raw:'협의 금액의 50%', total:0, p1:0, p2:0 };
-    }
     if (!d || parseInt(d, 10) <= 0) {
       $('pay1Box').textContent = '금액 입력 후 자동 계산';
       $('pay2Box').textContent = '금액 입력 후 자동 계산';
@@ -1339,14 +1315,14 @@ input,textarea{font-family:inherit}
       $('mTotal').textContent = '금액 입력 후 자동 계산';
       $('mPay1').textContent = '금액 입력 후 자동 계산';
       $('mPay2').textContent = '금액 입력 후 자동 계산';
-      return { hasAmount:false, negotiable:false, totalRaw:'', totalText:'금액 미정', pay1Raw:'', pay2Raw:'', total:0, p1:0, p2:0 };
+      return { hasAmount:false, totalRaw:'', totalText:'금액 미정', pay1Raw:'', pay2Raw:'', total:0, p1:0, p2:0 };
     }
     var total = parseInt(d, 10);
     var p1 = Math.floor(total / 2), p2 = total - p1;
     $('pay1Box').textContent = fmtNum(p1) + '원';
     $('pay2Box').textContent = fmtNum(p2) + '원';
-    $('qsPay1').textContent = '계약 시 · ' + fmtNum(p1) + '원';
-    $('qsPay2').textContent = '업무 개시 후 즉시 · ' + fmtNum(p2) + '원';
+    $('qsPay1').textContent = '계약 시 · ' + fmtNum(p1) + '원 (VAT 포함)';
+    $('qsPay2').textContent = '업무 개시 후 즉시 · ' + fmtNum(p2) + '원 (VAT 포함)';
     $('mTotal').textContent = '금 ' + fmtNum(total) + ' 원';
     $('mPay1').textContent = '금 ' + fmtNum(p1) + ' 원';
     $('mPay2').textContent = '금 ' + fmtNum(p2) + ' 원';
@@ -1356,17 +1332,11 @@ input,textarea{font-family:inherit}
   amtInput.addEventListener('input', function(){
     var d = digits(amtInput.value).slice(0, 12);
     amtInput.value = d ? fmtNum(parseInt(d, 10)) : '';
-    if (amtNeg.checked && d) { amtNeg.checked = false; }
     $('f-amt').classList.remove('invalid');
     $('err-amt').hidden = true;
     calcFees();
   });
   amtInput.addEventListener('blur', calcFees);
-  amtNeg.addEventListener('change', function(){
-    $('f-amt').classList.remove('invalid');
-    $('err-amt').hidden = true;
-    calcFees();
-  });
 
   /* ---------- live summary sync ---------- */
   var ERR_JOB_DEFAULT = '의뢰 내용을 하나 이상 선택해 주세요.';
@@ -1578,7 +1548,7 @@ input,textarea{font-family:inherit}
       if (!firstEl) firstEl = jobEtcInput;
     }
     var feeNow = calcFees();
-    if (!feeNow.hasAmount && !amtNeg.checked) fail('f-amt', 'err-amt', '총 위임 보수를 입력하거나 ‘협의 금액으로 진행’을 선택해 주세요.', amtInput);
+    if (!feeNow.hasAmount) fail('f-amt', 'err-amt', '총 위임 보수를 입력해 주세요.', amtInput);
     if (!name) fail('f-name', 'err-name', '성명을 입력해 주세요.', $('name'));
     if (digits($('tel').value).length < 9) fail('f-tel', 'err-tel', '연락처를 입력해 주세요.', $('tel'));
     var email = $('email').value.trim();
@@ -1750,7 +1720,7 @@ input,textarea{font-family:inherit}
       '<span><b>계약일자</b>' + escapeHtml(dateToKo(data.agreeDate)) + '</span>' +
       '<span><b>체결 시각</b>' + escapeHtml(data.submittedAtStr) + '</span>' +
       '<span><b>의뢰 내용</b>' + escapeHtml(data.jobTitle) + '</span>' +
-      '<span><b>총 위임 보수</b>' + escapeHtml(data.fee.totalText) + '</span>';
+      '<span><b>총 위임 보수</b>' + escapeHtml(data.fee.totalText) + ' (VAT 포함)</span>';
     doc.appendChild(meta);
 
     doc.appendChild(clone);
@@ -1871,9 +1841,9 @@ input,textarea{font-family:inherit}
         '조사유형': ctypeText,
         '조사기간': periodText,
         '업무내용': scope || '(미기재)',
-        '총_위임_보수': fee.totalText,
-        '착수금_50%': fee.pay1Raw,
-        '잔금_50%': fee.pay2Raw,
+        '총_위임_보수': fee.totalText + ' (VAT 포함)',
+        '착수금_50%': fmtNum(fee.p1) + '원 (VAT 포함)',
+        '잔금_50%': fmtNum(fee.p2) + '원 (VAT 포함)',
         '보고기한_일': reportDays,
         '동의_조항확인_위법목적금지_전자계약효력': '동의함',
         '동의_개인정보수집이용': '동의함',
@@ -1942,7 +1912,7 @@ input,textarea{font-family:inherit}
     $('receiptNo').textContent = data.contractNo;
     $('doneDate').textContent = dateToKo(data.agreeDate);
     $('doneTime').textContent = data.submittedAtStr;
-    $('doneFee').textContent = data.fee.totalText;
+    $('doneFee').textContent = data.fee.totalText + ' (VAT 포함)';
     $('digestText').textContent = data.digest;
     $('kakaoSummary').textContent = kakaoSummaryText(data);
 
@@ -1957,9 +1927,9 @@ input,textarea{font-family:inherit}
         '계약일자: ' + dateToKo(data.agreeDate) + '\n' +
         '체결 시각: ' + data.submittedAtStr + '\n' +
         '의뢰 내용: ' + data.jobTitle + '\n' +
-        '총 위임 보수: ' + data.fee.totalText + '\n' +
-        '착수금(50%): ' + data.fee.pay1Raw + '\n' +
-        '잔금(50%): ' + data.fee.pay2Raw + '\n' +
+        '총 위임 보수: ' + data.fee.totalText + ' (VAT 포함)\n' +
+        '착수금(50%): ' + fmtNum(data.fee.p1) + '원 (VAT 포함)\n' +
+        '잔금(50%): ' + fmtNum(data.fee.p2) + '원 (VAT 포함)\n' +
         '문서지문 (SHA-256): ' + data.digest + '\n\n' +
         '첨부: 체결 화면의 [인쇄 / PDF 저장]으로 저장한 계약서 사본 PDF를 첨부해 주세요.\n' +
         '문의: 무영인텔리전스 · 대표번호 0505-302-0112 · 직통 010-7486-7478 · 이메일 : help@muyoung.co.kr · 홈페이지 : https://muyoung.co.kr/';
@@ -2011,9 +1981,9 @@ input,textarea{font-family:inherit}
       '계약일자: ' + dateToKo(d.agreeDate) + '\n' +
       '체결 시각: ' + d.submittedAtStr + '\n' +
       '의뢰 내용: ' + d.jobTitle + '\n' +
-      '총 위임 보수: ' + d.fee.totalText + '\n' +
-      '착수금(50%): ' + d.fee.pay1Raw + '\n' +
-      '잔금(50%): ' + d.fee.pay2Raw + '\n' +
+      '총 위임 보수: ' + d.fee.totalText + ' (VAT 포함)\n' +
+      '착수금(50%): ' + fmtNum(d.fee.p1) + '원 (VAT 포함)\n' +
+      '잔금(50%): ' + fmtNum(d.fee.p2) + '원 (VAT 포함)\n' +
       '문서지문(SHA-256): ' + d.digest;
     copyText(txt, this);
   });
