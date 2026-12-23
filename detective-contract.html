@@ -15,17 +15,17 @@
 <meta property="og:title" content="무영인텔리전스 전자 위임계약서 | KCI 한국탐정연맹중앙회">
 <meta property="og:description" content="KCI 한국탐정연맹중앙회 정회원 무영인텔리전스의 민간조사(탐정) 업무 위임계약서입니다. 계약 조항 확인 후 온라인 전자서명.">
 <meta property="og:url" content="https://muyoung.co.kr/detective-contract.html">
-<meta property="og:image" content="https://muyoung.co.kr/assets/og-detective-contract.jpg?v=20261223final">
+<meta property="og:image" content="https://muyoung.co.kr/assets/og-detective-contract.jpg?v=20261223final2">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="무영인텔리전스 전자 위임계약서 — 민간조사(탐정) 업무 위임계약서">
-<meta property="og:image:secure_url" content="https://muyoung.co.kr/assets/og-detective-contract.jpg?v=20261223final">
+<meta property="og:image:secure_url" content="https://muyoung.co.kr/assets/og-detective-contract.jpg?v=20261223final2">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="무영인텔리전스 전자 위임계약서 | KCI 한국탐정연맹중앙회">
 <meta name="twitter:description" content="KCI 한국탐정연맹중앙회 정회원 무영인텔리전스의 민간조사(탐정) 업무 위임계약서입니다. 계약 조항 확인 후 온라인 전자서명.">
-<meta name="twitter:image" content="https://muyoung.co.kr/assets/og-detective-contract.jpg?v=20261223final">
+<meta name="twitter:image" content="https://muyoung.co.kr/assets/og-detective-contract.jpg?v=20261223final2">
 <meta name="twitter:image:alt" content="무영인텔리전스 전자 위임계약서 — 민간조사(탐정) 업무 위임계약서">
 
 <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -387,16 +387,26 @@ input,textarea{font-family:inherit}
 
 /* ---------- footer (#0A0C10) ---------- */
 .site-footer{background:#0A0C10;color:#9CA3AF;padding:clamp(28px,4vw,42px) 0 22px;border-top:1px solid rgba(212,175,55,.2)}
-.foot-row{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:16px 28px}
+.foot-row{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
 .foot-brand{display:flex;align-items:center;gap:11px}
 .foot-brand img{width:26px;height:32px;object-fit:contain}
 .foot-brand strong{display:block;font-size:1.12rem;font-weight:800;letter-spacing:-.02em;color:#F7EFD8;line-height:1.2}
 .foot-brand em{display:block;font-style:normal;font-size:.62rem;font-weight:600;letter-spacing:.12em;color:var(--gold);margin-top:2px}
-.foot-info{font-size:.8rem;line-height:1.8;color:#9CA3AF;text-align:right}
-.foot-info a{color:#D1D5DB;font-weight:600}
-.foot-info a:hover{color:#fff}
 .foot-links{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:12px;font-size:.8rem;color:#9CA3AF}
 .foot-links a:hover{color:#fff}
+.foot-info{position:relative;padding-left:14px;max-width:620px;font-size:.8rem;line-height:1.7;color:#9CA3AF;text-align:left}
+.foot-info::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:2px;border-radius:2px;background:linear-gradient(180deg,var(--gold-2),rgba(212,175,55,0))}
+.foot-info p + p{margin-top:3px}
+.fi-doc{font-size:.74rem;letter-spacing:.01em;color:#8F98A8}
+.fi-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+.fi-item,.fi-nowrap{display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap}
+.fi-lbl{color:#8A93A3;font-size:.72rem;font-weight:500}
+.foot-info a{color:#D1D5DB;font-weight:600}
+.foot-info a:hover{color:#fff}
+.foot-info .tel-main{font-size:.94rem;font-weight:800;color:#F3F4F6;letter-spacing:.01em}
+.foot-info .tel-direct{font-size:.86rem;font-weight:700;color:#D1D5DB;letter-spacing:.01em}
+.foot-info a.tel-main:hover,.foot-info a.tel-direct:hover{color:var(--gold-2)}
+.foot-sep{color:#4B5563}
 .foot-bottom{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.07);display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;font-size:.74rem;color:#6B7280;line-height:1.6}
 
 /* ---------- responsive ---------- */
@@ -962,9 +972,14 @@ input,textarea{font-family:inherit}
         </div>
       </div>
       <div class="foot-info">
-        민간조사(탐정) 업무 위임계약서 (온라인 전자서명) · MI-CON-01 · v1.0<br>
-        대표번호 <a href="tel:05053020112">0505-302-0112</a> · 직통 <a href="tel:01074867478">010-7486-7478</a> · 이메일 : <a href="mailto:help@muyoung.co.kr">help@muyoung.co.kr</a><br>
-        홈페이지 <a href="https://muyoung.co.kr/">https://muyoung.co.kr/</a>
+        <p class="fi-doc">민간조사(탐정) 업무 위임계약서 (온라인 전자서명) · MI-CON-01 · v1.0</p>
+        <p class="fi-line">
+          <span class="fi-item"><span class="fi-lbl">대표번호</span> <a class="tel-main" href="tel:05053020112">0505-302-0112</a></span>
+          <span class="foot-sep" aria-hidden="true">·</span>
+          <span class="fi-item"><span class="fi-lbl">직통</span> <a class="tel-direct" href="tel:01074867478">010-7486-7478</a></span>
+        </p>
+        <p class="fi-line"><span class="fi-nowrap"><span class="fi-lbl">이메일 :</span> <a href="mailto:help@muyoung.co.kr">help@muyoung.co.kr</a></span></p>
+        <p class="fi-line"><span class="fi-nowrap"><span class="fi-lbl">홈페이지 :</span> <a href="https://muyoung.co.kr/">https://muyoung.co.kr/</a></span></p>
       </div>
     </div>
     <div class="foot-bottom">
