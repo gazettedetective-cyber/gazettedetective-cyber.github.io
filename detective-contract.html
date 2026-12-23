@@ -1618,7 +1618,7 @@ input,textarea{font-family:inherit}
 
     var foot = document.createElement('div');
     foot.className = 'pd-foot';
-    foot.innerHTML = '<span>본 문서는 온라인 전자서명으로 체결된 「민간조사(탐정) 업무 위임계약서」 사본입니다.</span><span>무영인텔리전스 · 대표번호 0505-302-0112 · 직통 010-7486-7478 · 이메일 : help@muyoung.co.kr · https://muyoung.co.kr/</span>';
+    foot.innerHTML = '<span>본 문서는 온라인 전자서명으로 체결된 「민간조사(탐정) 업무 위임계약서」 사본입니다.</span><span>무영인텔리전스 · 대표번호 0505-302-0112 · 직통 010-7486-7478 · 이메일 : help@muyoung.co.kr · 홈페이지 : https://muyoung.co.kr/</span>';
     doc.appendChild(foot);
 
     return doc;
@@ -1817,7 +1817,7 @@ input,textarea{font-family:inherit}
         '잔금(50%): ' + data.fee.pay2Raw + '\n' +
         '문서지문 (SHA-256): ' + data.digest + '\n\n' +
         '첨부: 체결 화면의 [인쇄 / PDF 저장]으로 저장한 계약서 사본 PDF를 첨부해 주세요.\n' +
-        '문의: 무영인텔리전스 · 대표번호 0505-302-0112 · 직통 010-7486-7478 · 이메일 : help@muyoung.co.kr';
+        '문의: 무영인텔리전스 · 대표번호 0505-302-0112 · 직통 010-7486-7478 · 이메일 : help@muyoung.co.kr · 홈페이지 : https://muyoung.co.kr/';
       var link = $('mailtoLink');
       link.href = 'mailto:' + encodeURIComponent(data.email) + '?subject=' + encodeURIComponent('[무영인텔리전스] 민간조사(탐정) 업무 위임계약서 체결 확인 (' + data.contractNo + ')') + '&body=' + encodeURIComponent(body);
       link.hidden = false;
