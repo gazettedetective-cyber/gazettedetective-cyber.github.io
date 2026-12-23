@@ -126,6 +126,7 @@ input,textarea{font-family:inherit}
 .qs-job{margin-top:9px;padding:9px 12px;border-radius:11px;background:rgba(212,175,55,.11);border:1px solid rgba(212,175,55,.26)}
 .qs-job-lbl{display:inline-block;font-size:.67rem;font-weight:800;color:#EAD48C;letter-spacing:.04em;margin-right:6px}
 .qs-job strong{color:#fff;font-size:.9rem;font-weight:800}
+.qs-job strong.is-empty{color:#C7C2B4;font-weight:600}
 .qs-job p{margin-top:3px;font-size:.77rem;color:#C7C2B4;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
 .qs-job p:empty{display:none}
 .qs-fine{margin-top:8px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-size:.76rem;line-height:1.55;color:#C7C2B4}
@@ -228,6 +229,13 @@ input,textarea{font-family:inherit}
 .chk-etc{grid-column:1/-1;flex-wrap:wrap}
 .chk-etc input[type="text"]{flex:1 1 150px;min-width:0;min-height:44px;padding:8px 10px;border:1px solid #CBD5E1;border-radius:8px;font:inherit;font-size:.88rem;color:var(--ink);-webkit-appearance:none;appearance:none}
 .chk-etc input[type="text"]:focus{outline:none;border-color:#B08A1E;box-shadow:0 0 0 3px rgba(212,175,55,.2)}
+/* 01 의뢰 내용 체크박스 (.f input/label 기본 스타일 덮어쓰기) */
+.f .check-grid{margin-top:0}
+.f .check-grid label.chk{display:flex;margin-bottom:0;font-size:.86rem;font-weight:600;letter-spacing:0;color:var(--slate)}
+.f .check-grid input[type="checkbox"]{width:22px;height:22px;min-height:0;padding:0;flex:0 0 auto;border-radius:6px}
+.f .check-grid .chk-etc input[type="text"]{min-height:44px;padding:8px 10px;font-size:.88rem;font-weight:600}
+.f .neg-row{display:flex;margin-bottom:0;font-size:.88rem;font-weight:700;letter-spacing:0;color:var(--slate)}
+.f .neg-row input[type="checkbox"]{width:22px;height:22px;min-height:0;padding:0;flex:0 0 auto;border-radius:6px}
 
 .period-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 9px;margin-top:4px}
 .period-row input[type="date"]{flex:0 1 auto;min-height:46px;padding:9px 11px;border:1px solid #CBD5E1;border-radius:9px;background:#fff;font:inherit;font-size:.92rem;font-weight:700;color:var(--ink);-webkit-appearance:none;appearance:none}
@@ -541,11 +549,11 @@ input,textarea{font-family:inherit}
         <ul class="qs-list">
           <li>
             <span class="qs-n" aria-hidden="true">1</span>
-            <div><b>착수금 50%</b><span class="qs-txt" id="qsPay1">계약 시 · 총 위임 보수의 50%</span></div>
+            <div><b>착수금 50%</b><span class="qs-txt" id="qsPay1">계약 시 · 금액 입력 후 자동 계산</span></div>
           </li>
           <li>
             <span class="qs-n" aria-hidden="true">2</span>
-            <div><b>잔금 50% · 업무 개시 후 즉시</b><span class="qs-txt" id="qsPay2">업무 개시 후 즉시 · 총 위임 보수의 50%</span></div>
+            <div><b>잔금 50% · 업무 개시 후 즉시</b><span class="qs-txt" id="qsPay2">업무 개시 후 즉시 · 금액 입력 후 자동 계산</span></div>
           </li>
           <li>
             <span class="qs-n" aria-hidden="true">3</span>
@@ -557,7 +565,7 @@ input,textarea{font-family:inherit}
           </li>
         </ul>
         <div class="qs-job">
-          <span class="qs-job-lbl">의뢰 내용</span><strong id="qsJobTitle">사실확인 조사</strong>
+          <span class="qs-job-lbl">의뢰 내용</span><strong id="qsJobTitle" class="is-empty">아래에서 선택</strong>
           <p id="qsJobNote"></p>
         </div>
         <div class="qs-fine"><b>해지·환불</b>업무 개시 전 단순변심 해지 시 총 보수의 20%＋발생 실비 공제 · 수임인 귀책 시 전액 반환</div>
@@ -586,17 +594,24 @@ input,textarea{font-family:inherit}
         <!-- 01 의뢰 내용 · 금액 -->
         <section class="sec sec-summary" aria-labelledby="sec01">
           <div class="sec-head"><span class="sec-num">01</span><h2 id="sec01">의뢰 내용 · 금액</h2></div>
-          <p class="sec-desc no-print">링크로 미리 채워진 내용을 확인해 주세요. 비어 있으면 직접 입력하거나 <b>협의 금액</b>으로 진행할 수 있습니다.</p>
+          <p class="sec-desc no-print">해당하는 의뢰 내용을 모두 선택해 주세요. 링크로 미리 채워진 경우 자동으로 선택됩니다.</p>
           <div class="sec-body">
             <div class="form-grid">
-              <div class="f span-2">
-                <label for="jobTitle">의뢰 내용<span class="opt-tag no-print">(선택 · 비우면 “사실확인 조사”)</span></label>
-                <input id="jobTitle" name="jobTitle" type="text" maxlength="60" placeholder="예) 사실확인 조사 · 외도·실종·사기 사실관계 확인" data-empty="사실확인 조사">
+              <div class="f span-2" id="f-job">
+                <label id="jobLabel">의뢰 내용<span class="req">*</span><span class="opt-tag no-print">(복수 선택 가능)</span></label>
+                <div class="check-grid" id="jobGrid" role="group" aria-labelledby="jobLabel">
+                  <label class="chk"><input type="checkbox" name="jobItem" value="외도·가사 사실확인"><span>외도·가사 사실확인</span></label>
+                  <label class="chk"><input type="checkbox" name="jobItem" value="사람찾기·소재파악"><span>사람찾기·소재파악</span></label>
+                  <label class="chk"><input type="checkbox" name="jobItem" value="기업·거래처·채권 사실확인"><span>기업·거래처·채권 사실확인</span></label>
+                  <label class="chk"><input type="checkbox" name="jobItem" value="사기·분쟁 사실확인"><span>사기·분쟁 사실확인</span></label>
+                  <label class="chk chk-etc"><input type="checkbox" name="jobItem" value="기타"><span>기타</span><input id="jobEtc" name="jobEtc" type="text" placeholder="직접 입력" maxlength="60" aria-label="기타 의뢰 내용"></label>
+                </div>
+                <p class="ferr no-print" id="err-job" hidden>의뢰 내용을 하나 이상 선택해 주세요.</p>
               </div>
               <div class="f span-2" id="f-amt">
-                <label for="amt">총 위임 보수<span class="opt-tag no-print">(선택 · 비우면 협의 금액)</span></label>
+                <label for="amt">총 위임 보수<span class="opt-tag no-print">(금액 입력 또는 협의 금액)</span></label>
                 <div class="money-row">
-                  <input id="amt" name="amt" type="text" inputmode="numeric" autocomplete="off" placeholder="예) 3,000,000" maxlength="15" aria-describedby="amtHint">
+                  <input id="amt" name="amt" type="text" inputmode="numeric" autocomplete="off" placeholder="금액 입력(원)" maxlength="15" aria-describedby="amtHint">
                   <span class="won no-print">원</span>
                 </div>
                 <p class="fhint no-print" id="amtHint">금액을 직접 입력하거나 아래 <b>협의 금액으로 진행</b>을 선택해 주세요.</p>
@@ -605,9 +620,10 @@ input,textarea{font-family:inherit}
                   <span>협의 금액으로 진행 (금액은 추후 합의로 확정)</span>
                 </label>
                 <div class="fee-split">
-                  <div><span>착수금 50% · 계약 시</span><strong id="pay1Box">협의 금액의 50%</strong></div>
-                  <div><span>잔금 50% · 업무 개시 후 즉시</span><strong id="pay2Box">협의 금액의 50%</strong></div>
+                  <div><span>착수금 50% · 계약 시</span><strong id="pay1Box">금액 입력 후 자동 계산</strong></div>
+                  <div><span>잔금 50% · 업무 개시 후 즉시</span><strong id="pay2Box">금액 입력 후 자동 계산</strong></div>
                 </div>
+                <p class="ferr no-print" id="err-amt" hidden>총 위임 보수를 입력하거나 ‘협의 금액으로 진행’을 선택해 주세요.</p>
               </div>
             </div>
           </div>
@@ -704,12 +720,11 @@ input,textarea{font-family:inherit}
                   <li>
                     <span class="cnum" aria-hidden="true">1.</span>
                     <span class="citem-lead">조사 유형 (해당 항목에 표시)</span>
-                    <div class="check-grid" role="group" aria-label="조사 유형">
-                      <label class="chk"><input type="checkbox" name="ctype" value="외도조사·사실관계 확인"><span>외도조사·사실관계 확인</span></label>
-                      <label class="chk"><input type="checkbox" name="ctype" value="실종자·연락두절 소재 파악 지원"><span>실종자·연락두절 소재 파악 지원</span></label>
-                      <label class="chk"><input type="checkbox" name="ctype" value="사기 사실관계 확인"><span>사기 사실관계 확인</span></label>
-                      <label class="chk"><input type="checkbox" name="ctype" value="기업 내부 비리·횡령 사실확인"><span>기업 내부 비리·횡령 사실확인</span></label>
-                      <label class="chk"><input type="checkbox" name="ctype" value="해외도피 관련 사실확인"><span>해외도피 관련 사실확인</span></label>
+                    <div class="check-grid" id="ctypeGrid" role="group" aria-label="조사 유형">
+                      <label class="chk"><input type="checkbox" name="ctype" value="외도·가사 사실확인"><span>외도·가사 사실확인</span></label>
+                      <label class="chk"><input type="checkbox" name="ctype" value="사람찾기·소재파악"><span>사람찾기·소재파악</span></label>
+                      <label class="chk"><input type="checkbox" name="ctype" value="기업·거래처·채권 사실확인"><span>기업·거래처·채권 사실확인</span></label>
+                      <label class="chk"><input type="checkbox" name="ctype" value="사기·분쟁 사실확인"><span>사기·분쟁 사실확인</span></label>
                       <label class="chk chk-etc"><input type="checkbox" name="ctype" value="기타"><span>기타</span><input id="ctypeEtc" name="ctypeEtc" type="text" placeholder="직접 입력" maxlength="60" aria-label="기타 조사 유형"></label>
                     </div>
                   </li>
@@ -757,8 +772,8 @@ input,textarea{font-family:inherit}
               <div class="sec-head"><span class="sec-num">05</span><h2 id="sec05">제3조 (보수 및 비용 지급 조건)</h2></div>
               <div class="sec-body">
                 <ol class="clauses">
-                  <li><span class="cnum" aria-hidden="true">1.</span>총 위임 보수: <strong class="fill-val" id="mTotal">협의 금액 (추후 확정)</strong></li>
-                  <li><span class="cnum" aria-hidden="true">2.</span>착수금(계약 시 50%): <strong class="fill-val" id="mPay1">협의 금액의 50%</strong> / 잔금(업무 개시 후 즉시 50%): <strong class="fill-val" id="mPay2">협의 금액의 50%</strong></li>
+                  <li><span class="cnum" aria-hidden="true">1.</span>총 위임 보수: <strong class="fill-val" id="mTotal">금액 입력 후 자동 계산</strong></li>
+                  <li><span class="cnum" aria-hidden="true">2.</span>착수금(계약 시 50%): <strong class="fill-val" id="mPay1">금액 입력 후 자동 계산</strong> / 잔금(업무 개시 후 즉시 50%): <strong class="fill-val" id="mPay2">금액 입력 후 자동 계산</strong></li>
                   <li><span class="cnum" aria-hidden="true">3.</span>실비: 숙박비·유료시설 이용료 등 사전에 합의된 항목에 한하여 증빙에 따라 별도 정산한다.
                     <ul class="sub-list"><li>사전 합의 항목: 숙박비(1박 3만 원 이내), 유료시설 이용료(사전 승인 시 증빙 정산)</li></ul>
                   </li>
@@ -1180,7 +1195,8 @@ input,textarea{font-family:inherit}
   }
   function validIsoDate(s){ return /^\d{4}-\d{2}-\d{2}$/.test(s || ''); }
 
-  var jobTitleInput = $('jobTitle');
+  var jobEtcInput = $('jobEtc');
+  var ctypeEtcInput = $('ctypeEtc');
   var amtInput = $('amt');
   var amtNeg = $('amtNegotiable');
   var scopeInput = $('scope');
@@ -1188,9 +1204,96 @@ input,textarea{font-family:inherit}
   var endInput = $('endDate');
   var reportInput = $('reportDays');
 
+  /* ---------- 의뢰 내용 체크박스 (01 본문 ↔ 제1조 조사 유형 미러링) ---------- */
+  function jobBoxes(){ return document.querySelectorAll('#jobGrid input[name="jobItem"]'); }
+  function ctypeBoxes(){ return document.querySelectorAll('#ctypeGrid input[name="ctype"]'); }
+  function findBox(boxes, value){
+    for (var i = 0; i < boxes.length; i++) if (boxes[i].value === value) return boxes[i];
+    return null;
+  }
+  function syncJobMirror(from){
+    var src = (from === 'ctype') ? ctypeBoxes() : jobBoxes();
+    var dst = (from === 'ctype') ? jobBoxes() : ctypeBoxes();
+    for (var i = 0; i < dst.length; i++){
+      var b = findBox(src, dst[i].value);
+      if (b) dst[i].checked = b.checked;
+    }
+    if (from === 'ctype') jobEtcInput.value = ctypeEtcInput.value;
+    else ctypeEtcInput.value = jobEtcInput.value;
+  }
+  function getJobTitle(){
+    var boxes = jobBoxes();
+    var items = [];
+    for (var i = 0; i < boxes.length; i++){
+      if (!boxes[i].checked) continue;
+      if (boxes[i].value === '기타'){
+        var etc = jobEtcInput.value.trim();
+        items.push(etc ? ('기타: ' + etc) : '기타');
+      } else {
+        items.push(boxes[i].value);
+      }
+    }
+    return items.join(', ');
+  }
+  function matchJobToken(tok){
+    var norm = String(tok || '').trim().replace(/\s+/g, '');
+    if (!norm) return '';
+    var boxes = jobBoxes();
+    for (var i = 0; i < boxes.length; i++){
+      var v = boxes[i].value;
+      if (v === '기타') continue;
+      var vn = v.replace(/\s+/g, '');
+      var head = vn.split('·')[0];
+      if (vn === norm) return v;
+      if (vn.indexOf(norm) === 0 || norm.indexOf(vn) === 0 || head === norm || head.indexOf(norm) === 0 || vn.indexOf('·' + norm) !== -1) return v;
+    }
+    for (var k = 0; k < boxes.length; k++){
+      var vv = boxes[k].value;
+      if (vv === '기타') continue;
+      if (vv.replace(/\s+/g, '').indexOf(norm) !== -1) return vv;
+    }
+    // 기존 링크·구 표현 호환 (예: 외도조사·사실관계 확인 → 외도·가사 사실확인)
+    var legacy = [
+      ['외도', '외도·가사 사실확인'], ['가사', '외도·가사 사실확인'],
+      ['실종', '사람찾기·소재파악'], ['사람찾기', '사람찾기·소재파악'], ['소재', '사람찾기·소재파악'],
+      ['기업', '기업·거래처·채권 사실확인'], ['거래처', '기업·거래처·채권 사실확인'], ['채권', '기업·거래처·채권 사실확인'], ['횡령', '기업·거래처·채권 사실확인'], ['해외도피', '기업·거래처·채권 사실확인'],
+      ['사기', '사기·분쟁 사실확인'], ['분쟁', '사기·분쟁 사실확인']
+    ];
+    for (var m = 0; m < legacy.length; m++){
+      if (norm.indexOf(legacy[m][0]) !== -1) return legacy[m][1];
+    }
+    return '';
+  }
+  function applyTitleParam(str){
+    if (!str) return;
+    var tokens = String(str).split(/[,，]/).map(function(s){ return s.trim(); }).filter(Boolean);
+    var hits = [], miss = [];
+    for (var i = 0; i < tokens.length; i++){
+      var hit = matchJobToken(tokens[i]);
+      if (hit) { if (hits.indexOf(hit) === -1) hits.push(hit); }
+      else miss.push(tokens[i]);
+    }
+    if (hits.length){
+      for (var j = 0; j < hits.length; j++){
+        var cb = findBox(jobBoxes(), hits[j]);
+        if (cb) cb.checked = true;
+      }
+      if (miss.length){
+        var eb = findBox(jobBoxes(), '기타');
+        if (eb) eb.checked = true;
+        jobEtcInput.value = miss.join(', ').slice(0, 60);
+      }
+    } else {
+      var eb2 = findBox(jobBoxes(), '기타');
+      if (eb2) eb2.checked = true;
+      jobEtcInput.value = String(str).slice(0, 60);
+    }
+    syncJobMirror('jobItem');
+  }
+
   (function prefillFromUrl(){
     var t = paramOf('title', 'job').slice(0, 60);
-    if (t) jobTitleInput.value = t;
+    if (t) applyTitleParam(t);
 
     var a = digits(paramOf('amt', 'amount')).slice(0, 12);
     if (a && parseInt(a, 10) > 0) amtInput.value = fmtNum(parseInt(a, 10));
@@ -1205,20 +1308,9 @@ input,textarea{font-family:inherit}
     var rd = digits(paramOf('report')).slice(0, 2);
     if (rd && parseInt(rd, 10) >= 1 && parseInt(rd, 10) <= 60) reportInput.value = String(parseInt(rd, 10));
 
-    var types = paramOf('type', 'ctype');
-    if (!types && t) types = t;
-    if (types) {
-      var wanted = types.split(',').map(function(s){ return s.trim(); }).filter(Boolean);
-      var boxes = document.querySelectorAll('input[name="ctype"]');
-      for (var i = 0; i < boxes.length; i++){
-        var v = boxes[i].value;
-        if (v === '기타') continue;
-        for (var j = 0; j < wanted.length; j++){
-          var wk = wanted[j];
-          if (v === wk || v.indexOf(wk) === 0 || wk.indexOf(v.split('·')[0]) === 0 || wk.indexOf(v.split(' ')[0]) === 0) { boxes[i].checked = true; break; }
-        }
-      }
-    }
+    var types = paramOf('type', 'ctype').slice(0, 120);
+    if (types) applyTitleParam(types);
+
     if (!amtInput.value && paramOf('amt', 'amount') === '' && paramOf('negotiable') === '1') amtNeg.checked = true;
   })();
 
@@ -1229,16 +1321,25 @@ input,textarea{font-family:inherit}
     if (d !== digits(amtInput.value)) amtInput.value = d ? fmtNum(parseInt(d, 10)) : '';
     if (amtNeg.checked) amtInput.readOnly = true; else amtInput.readOnly = false;
 
-    if (amtNeg.checked || !d || parseInt(d, 10) <= 0) {
-      var noAmt = true;
+    if (amtNeg.checked) {
       $('pay1Box').textContent = '협의 금액의 50%';
       $('pay2Box').textContent = '협의 금액의 50%';
-      $('qsPay1').textContent = '계약 시 · 총 위임 보수의 50%' + (amtNeg.checked ? ' (협의 금액)' : '');
-      $('qsPay2').textContent = '업무 개시 후 즉시 · 총 위임 보수의 50%' + (amtNeg.checked ? ' (협의 금액)' : '');
+      $('qsPay1').textContent = '계약 시 · 총 위임 보수의 50% (협의 금액)';
+      $('qsPay2').textContent = '업무 개시 후 즉시 · 총 위임 보수의 50% (협의 금액)';
       $('mTotal').textContent = '협의 금액 (추후 확정)';
       $('mPay1').textContent = '협의 금액의 50%';
       $('mPay2').textContent = '협의 금액의 50%';
-      return { hasAmount:false, totalRaw:'협의 금액', totalText:'협의 금액 (추후 확정)', pay1Raw:'협의 금액의 50%', pay2Raw:'협의 금액의 50%', total:0, p1:0, p2:0 };
+      return { hasAmount:false, negotiable:true, totalRaw:'협의 금액', totalText:'협의 금액 (추후 확정)', pay1Raw:'협의 금액의 50%', pay2Raw:'협의 금액의 50%', total:0, p1:0, p2:0 };
+    }
+    if (!d || parseInt(d, 10) <= 0) {
+      $('pay1Box').textContent = '금액 입력 후 자동 계산';
+      $('pay2Box').textContent = '금액 입력 후 자동 계산';
+      $('qsPay1').textContent = '계약 시 · 금액 입력 후 자동 계산';
+      $('qsPay2').textContent = '업무 개시 후 즉시 · 금액 입력 후 자동 계산';
+      $('mTotal').textContent = '금액 입력 후 자동 계산';
+      $('mPay1').textContent = '금액 입력 후 자동 계산';
+      $('mPay2').textContent = '금액 입력 후 자동 계산';
+      return { hasAmount:false, negotiable:false, totalRaw:'', totalText:'금액 미정', pay1Raw:'', pay2Raw:'', total:0, p1:0, p2:0 };
     }
     var total = parseInt(d, 10);
     var p1 = Math.floor(total / 2), p2 = total - p1;
@@ -1257,20 +1358,52 @@ input,textarea{font-family:inherit}
     amtInput.value = d ? fmtNum(parseInt(d, 10)) : '';
     if (amtNeg.checked && d) { amtNeg.checked = false; }
     $('f-amt').classList.remove('invalid');
+    $('err-amt').hidden = true;
     calcFees();
   });
   amtInput.addEventListener('blur', calcFees);
-  amtNeg.addEventListener('change', calcFees);
+  amtNeg.addEventListener('change', function(){
+    $('f-amt').classList.remove('invalid');
+    $('err-amt').hidden = true;
+    calcFees();
+  });
 
   /* ---------- live summary sync ---------- */
+  var ERR_JOB_DEFAULT = '의뢰 내용을 하나 이상 선택해 주세요.';
   function syncJobSummary(){
-    var t = jobTitleInput.value.trim() || '사실확인 조사';
-    $('qsJobTitle').textContent = t;
+    var t = getJobTitle();
+    $('qsJobTitle').textContent = t || '아래에서 선택';
+    $('qsJobTitle').classList.toggle('is-empty', !t);
     $('qsJobNote').textContent = scopeInput.value.trim();
-    jobTitleInput.setAttribute('data-empty', '사실확인 조사');
+    if (t) {
+      $('f-job').classList.remove('invalid');
+      $('err-job').hidden = true;
+      $('err-job').textContent = ERR_JOB_DEFAULT;
+    }
   }
-  jobTitleInput.addEventListener('input', syncJobSummary);
   scopeInput.addEventListener('input', syncJobSummary);
+  Array.prototype.forEach.call(jobBoxes(), function(cb){
+    cb.addEventListener('change', function(){ syncJobMirror('jobItem'); syncJobSummary(); });
+  });
+  Array.prototype.forEach.call(ctypeBoxes(), function(cb){
+    cb.addEventListener('change', function(){ syncJobMirror('ctype'); syncJobSummary(); });
+  });
+  jobEtcInput.addEventListener('input', function(){
+    if (jobEtcInput.value.trim()){
+      var eb = findBox(jobBoxes(), '기타');
+      if (eb) eb.checked = true;
+    }
+    syncJobMirror('jobItem');
+    syncJobSummary();
+  });
+  ctypeEtcInput.addEventListener('input', function(){
+    if (ctypeEtcInput.value.trim()){
+      var eb = findBox(ctypeBoxes(), '기타');
+      if (eb) eb.checked = true;
+    }
+    syncJobMirror('ctype');
+    syncJobSummary();
+  });
 
   /* ---------- phone auto-format ---------- */
   $('tel').addEventListener('input', function(){
@@ -1434,6 +1567,18 @@ input,textarea{font-family:inherit}
       if (!firstEl && focusEl) firstEl = focusEl;
     }
     var name = $('name').value.trim();
+    var etcJob = findBox(jobBoxes(), '기타');
+    if (!getJobTitle()) {
+      fail('f-job', 'err-job', ERR_JOB_DEFAULT, jobBoxes()[0]);
+    } else if (etcJob && etcJob.checked && !jobEtcInput.value.trim()) {
+      $('f-job').classList.add('invalid');
+      $('err-job').textContent = '기타 의뢰 내용을 직접 입력해 주세요.';
+      $('err-job').hidden = false;
+      errors.push('기타 의뢰 내용을 입력해 주세요.');
+      if (!firstEl) firstEl = jobEtcInput;
+    }
+    var feeNow = calcFees();
+    if (!feeNow.hasAmount && !amtNeg.checked) fail('f-amt', 'err-amt', '총 위임 보수를 입력하거나 ‘협의 금액으로 진행’을 선택해 주세요.', amtInput);
     if (!name) fail('f-name', 'err-name', '성명을 입력해 주세요.', $('name'));
     if (digits($('tel').value).length < 9) fail('f-tel', 'err-tel', '연락처를 입력해 주세요.', $('tel'));
     var email = $('email').value.trim();
@@ -1657,7 +1802,7 @@ input,textarea{font-family:inherit}
     var birth = $('birth').value;
     var email = $('email').value.trim();
     var addr = $('addr').value.trim();
-    var jobTitle = jobTitleInput.value.trim() || '사실확인 조사';
+    var jobTitle = getJobTitle();
     var ctype = getTypes();
     var ctypeEtc = $('ctypeEtc').value.trim();
     if (ctype.indexOf('기타') !== -1 && !ctypeEtc) { ctype = ctype.filter(function(x){ return x !== '기타'; }); }
@@ -1883,6 +2028,7 @@ input,textarea{font-family:inherit}
   window.addEventListener('beforeprint', openAllDetails);
 
   // init
+  syncJobMirror('jobItem');
   syncJobSummary();
   syncPeriod();
   calcFees();
