@@ -406,6 +406,7 @@ input,textarea{font-family:inherit}
   .print-doc .consent{margin-top:6px;padding:0}
   .print-doc .consent label{font-size:10.2px;line-height:1.5}
   .print-doc .consent .consent-detail{display:none}
+  .print-doc .consent .consent-detail.keep-print{display:block;font-size:8.6px;line-height:1.45;margin-top:1px}
   .print-doc .sig-grid{grid-template-columns:1fr 1fr;gap:6mm;margin-top:7px;break-inside:avoid}
   .print-doc .sig-block{margin-top:0;break-inside:avoid}
   .print-doc .sig-head{display:flex;margin-bottom:2px}
@@ -682,6 +683,7 @@ input,textarea{font-family:inherit}
               <li><span class="cnum" aria-hidden="true">①</span>본 합의서는 갑·을 간 내부 협력 및 정산 기준이며, 개별 고객과의 계약은 갑 명의의 계약서로 체결한다.</li>
               <li><span class="cnum" aria-hidden="true">②</span>본 합의서에 정하지 않은 사항은 양 당사자의 협의로 정한다.</li>
               <li><span class="cnum" aria-hidden="true">③</span>본 합의서는 온라인 전자서명으로 작성하여 양 당사자가 각 1부씩 보관하며, 상대방 서명·제출일로부터 효력을 가진다.</li>
+              <li><span class="cnum" aria-hidden="true">④</span>본 합의서는 「전자서명법」 제3조 제2항에 따라 전자서명으로 서명·날인에 갈음하기로 약정한다. 갑의 대표자가 터치·마우스로 입력한 전자서명 이미지, 서명 시각, 문서지문(SHA-256)은 합의 성립·내용 확인을 위해 저장된다.</li>
             </ol>
 
             <p class="agree-lead">본 합의서의 내용을 확인하고 이에 합의합니다.</p>
@@ -701,6 +703,15 @@ input,textarea{font-family:inherit}
               </label>
             </div>
             <p class="ferr no-print" id="err-agree" hidden style="margin-top:6px;font-size:.75rem;color:#B91C1C;font-weight:600">합의 내용 확인 체크박스를 선택해 주세요.</p>
+
+            <div class="consent" id="privacyBox">
+              <input id="privacy" name="consent_privacy" type="checkbox" required>
+              <label for="privacy">
+                <b>[필수] 개인정보 수집·이용 동의</b><span class="req">*</span>
+                <span class="consent-detail keep-print">무영시스템은 업무 협력·정산을 위해 아래 개인정보를 수집·이용하는 데 동의합니다.<br>· 수집·이용 목적: 협력 시공업체 등록, 업무 협력·정산(세금계산서 발행·원천징수), 계약 이행·연락<br>· 수집 항목: 상호, 대표자 성명, 사업자등록번호, 연락처, 이메일(입력 시), 시공 가능 범위·정보통신공사업 등록번호·배상책임보험 정보, 대표자 전자서명 이미지·서명 시각·접속 기록<br>· 보유·이용 기간: 합의 종료 및 정산 완료 후 5년(관계 법령상 보존 기간)까지 분리 보관 후 파기<br>· 동의를 거부할 수 있으며, 거부 시 협력합의서 제출·협력업체 등록·정산이 제한됩니다.</span>
+              </label>
+            </div>
+            <p class="ferr no-print" id="err-privacy" hidden style="margin-top:6px;font-size:.75rem;color:#B91C1C;font-weight:600">개인정보 수집·이용 동의 체크박스를 선택해 주세요.</p>
 
             <div class="sig-grid">
               <div class="sig-block">
@@ -946,6 +957,10 @@ input,textarea{font-family:inherit}
   agreeBox.addEventListener('change', function(){
     if (agreeBox.checked) { $('consentBox').classList.remove('invalid'); $('err-agree').hidden = true; }
   });
+  var privacyBox = $('privacy');
+  privacyBox.addEventListener('change', function(){
+    if (privacyBox.checked) { $('privacyBox').classList.remove('invalid'); $('err-privacy').hidden = true; }
+  });
 
   /* ---------- signature pad ---------- */
   var canvas = $('sigPad');
@@ -1121,6 +1136,11 @@ input,textarea{font-family:inherit}
       $('consentBox').classList.add('invalid'); $('err-agree').hidden = false;
       errors.push('합의 내용 확인 체크박스를 선택해 주세요.');
       if (!firstEl) firstEl = agreeBox;
+    }
+    if (!privacyBox.checked) {
+      $('privacyBox').classList.add('invalid'); $('err-privacy').hidden = false;
+      errors.push('개인정보 수집·이용 동의 체크박스를 선택해 주세요.');
+      if (!firstEl) firstEl = privacyBox;
     }
     if (!signed || !hasInk()) {
       sigWrap.classList.add('invalid'); $('err-sig').hidden = false;
@@ -1339,6 +1359,7 @@ input,textarea{font-family:inherit}
       '배상책임보험_보험사': insurance === '가입 확인' ? values.insurer : '(해당 없음)',
       '배상책임보험_만료일': insurance === '가입 확인' ? values.expiry : '(해당 없음)',
       '동의': agreeBox.checked ? '동의함 — 위 업무 협력 및 정산 합의서 내용을 모두 확인하였으며 이에 합의합니다.' : '미동의',
+      '동의_개인정보_수집이용': privacyBox.checked ? '동의함' : '미동의',
       '서명_완료시각': signedAtStr,
       '제출_타임스탬프': submittedAtStr,
       '페이지': 'partner-contract.html',
