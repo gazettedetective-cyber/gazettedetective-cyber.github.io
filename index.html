@@ -102,11 +102,11 @@
   --header-h:74px;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{font-size:16px;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+html{font-size:16px;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;max-width:100%;overflow-x:hidden;overflow-x:clip}
 body{
   margin:0;background:var(--ink);color:var(--text);
   font-family:var(--sans);font-weight:400;font-size:1.0625rem;line-height:1.78;
-  letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  letter-spacing:-.01em;-webkit-font-smoothing:antialiased;max-width:100%;overflow-x:hidden;overflow-x:clip;
   word-break:keep-all;overflow-wrap:break-word;
 }
 /* ---------- 본문 복사 방지 (입력칸·전화/메일 링크는 예외) ---------- */
@@ -208,7 +208,7 @@ button{font-family:inherit}
 
 /* ---------- hero ---------- */
 .hero{
-  position:relative;overflow:hidden;isolation:isolate;
+  position:relative;overflow:hidden;overflow-x:clip;isolation:isolate;
   padding:calc(var(--header-h) + clamp(40px,5.5vw,64px)) 0 clamp(28px,4vw,52px);
   border-bottom:1px solid var(--line-soft);
 }
@@ -333,7 +333,7 @@ button{font-family:inherit}
 .btn-call svg{width:16px;height:16px}
 
 /* ---------- hero 배경 모션 (1장면 고정) ---------- */
-.hero-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.hero-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;overflow-x:clip;pointer-events:none}
 .hero-bg-l{
   position:absolute;inset:-14%;opacity:1;
   will-change:transform;backface-visibility:hidden;
@@ -482,7 +482,7 @@ button{font-family:inherit}
 
 /* ---------- shorts ---------- */
 .shorts{
-  position:relative;overflow:hidden;background:#08090C;
+  position:relative;overflow:hidden;overflow-x:clip;background:#08090C;
   border-top:1px solid var(--line-soft);border-bottom:1px solid rgba(212,218,227,.14);
   padding:clamp(58px,6.4vw,88px) 0 clamp(46px,5vw,66px);
   scroll-margin-top:calc(var(--header-h) + 10px);
@@ -885,9 +885,9 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
 .ch-panel-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-bottom:14px}
 .ch-panel-head span{font-size:0.75rem;letter-spacing:.16em;color:var(--gold)}
 .ch-panel-head p{font-size:0.85rem;line-height:1.7;color:var(--muted)}
-.ch-panel-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ch-panel-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .ch-tile{
-  display:flex;align-items:center;gap:10px;padding:13px 12px;border:1px solid rgba(212,218,227,.30);border-radius:2px;
+  display:flex;align-items:center;gap:10px;min-width:0;padding:13px 12px;border:1px solid rgba(212,218,227,.30);border-radius:2px;
   background:rgba(212,218,227,.03);transition:background .2s,border-color .2s;
 }
 .ch-tile:hover{border-color:var(--gold);background:rgba(212,218,227,.10)}
@@ -947,7 +947,7 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
   .c10-foot{margin-top:10px;gap:8px 12px}
   .c10-fee{font-size:0.78125rem;line-height:1.5}
   .c10-go{width:100%;justify-content:center;padding:11px 16px}
-  .ch-panel-grid{grid-template-columns:1fr 1fr;gap:7px}
+  .ch-panel-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
   .ch-tile{padding:12px 10px;gap:8px}
   .ch-tile .chp-ico svg{width:17px;height:17px}
   .ch-tile b{font-size:0.8125rem}
@@ -1061,12 +1061,12 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
   #contact{padding-bottom:calc(clamp(64px,9vw,116px) + 16px + env(safe-area-inset-bottom))}
   .form-card{scroll-margin-bottom:calc(84px + env(safe-area-inset-bottom))}
   .mbar{
-    display:grid;grid-template-columns:repeat(3,1fr);gap:6px;position:fixed;left:0;right:0;bottom:0;z-index:60;
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;position:fixed;left:0;right:0;bottom:0;z-index:60;
     padding:8px 10px calc(8px + env(safe-area-inset-bottom));
     background:rgba(14,16,21,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
     border-top:1px solid rgba(212,218,227,.3);
   }
-  .mbar a{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:50px;border-radius:2px;padding:0 4px;
+  .mbar a{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:0;height:50px;border-radius:2px;padding:0 4px;
     font-size:0.84rem;font-weight:600;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
   .mbar a svg{width:14px;height:14px;flex:0 0 auto}
   .mbar{transition:transform .22s ease}
@@ -1224,6 +1224,21 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
   .split-card h2{font-size:0.98rem}
   .split-desc{font-size:0.78rem;line-height:1.4}
   .split-cta{font-size:0.78rem;padding:6px 10px}
+}
+
+/* ---------- 초소형 모바일(≤360px) 헤더·하단바 최소폭 안전 ---------- */
+@media (max-width:360px){
+  .site-header .wrap{padding-left:16px;padding-right:16px}
+  .header-inner{gap:8px;min-width:0}
+  .brand{gap:8px;min-width:0;flex:0 1 auto}
+  .brand img{width:22px}
+  .brand-text{min-width:0;overflow:hidden}
+  .brand-text strong{font-size:1.125rem}
+  .brand-text em{font-size:0.6875rem;letter-spacing:.04em}
+  .menu-toggle{flex:0 0 auto;width:38px;height:38px}
+  .menu-toggle span,.menu-toggle span::before,.menu-toggle span::after{width:16px}
+  .mbar{padding-left:8px;padding-right:8px;gap:5px}
+  .mbar a{gap:4px;padding:0 3px;font-size:0.78rem}
 }
 
 /* ==== 시안 전용 추가 (차콜 + 플래티넘 실버) ==== */
