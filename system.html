@@ -236,6 +236,7 @@ button{font-family:inherit}
   -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 16%,#000 84%,transparent 100%);
   mask-image:linear-gradient(90deg,transparent 0%,#000 16%,#000 84%,transparent 100%);
 }
+.hero-cut-fade{display:none}
 .hero-cross{position:absolute;width:15px;height:15px;opacity:.14;pointer-events:none}
 .hero-cross::before,.hero-cross::after{content:"";position:absolute;background:#fff}
 .hero-cross::before{left:7px;top:0;width:1px;height:15px}
@@ -650,7 +651,10 @@ button{font-family:inherit}
   .band-item:nth-child(n+3){border-top:1px solid var(--line-dark)}
   .hero{padding-top:calc(var(--header-h) + 26px);min-height:100vh;min-height:100svh;--ai-left:46%}
   .hero-inner{padding-bottom:22px;padding-left:20px;padding-right:20px}
-  .hero-video{object-position:76% 48%}
+  .hero-video{object-position:76% 48%;transform:none;transition:top .9s cubic-bezier(.35,0,.2,1),height .9s cubic-bezier(.35,0,.2,1),object-position .9s ease}
+  .hero-video.is-cut1{top:25%;height:50%;object-position:94% 50%}
+  .hero-cut-fade{display:block;position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .9s ease;background:linear-gradient(180deg,#04070E 0%,#04070E 24%,rgba(4,7,14,0) 37%,rgba(4,7,14,0) 63%,#04070E 76%,#04070E 100%)}
+  .hero.is-cut1 .hero-cut-fade{opacity:1}
   .hero-bg{background-position:76% 48%}
   .hero-veil{
     background:
@@ -799,6 +803,7 @@ button{font-family:inherit}
       <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster-v3.jpg" tabindex="-1">
         <source data-src="assets/hero-bg-v3.mp4" type="video/mp4">
       </video>
+      <span class="hero-cut-fade"></span>
       <span class="hero-veil"></span>
       <span class="hero-ruler"></span>
       <span class="hero-cross hero-cross--a"></span>
@@ -1565,7 +1570,16 @@ button{font-family:inherit}
   }
   function pauseVideo(){ if (video) { try { video.pause(); } catch(e) {} } }
 
+  var heroEl = document.querySelector('.hero');
+  var CUT1_END = 3.85; /* 컷1 돔 카메라 구간(0~약 3.9초) */
+  function syncCut(){
+    if (!video || !heroEl) return;
+    var c1 = video.currentTime < CUT1_END;
+    heroEl.classList.toggle('is-cut1', c1);
+    video.classList.toggle('is-cut1', c1);
+  }
   if (video) {
+    ['timeupdate','seeked','play','loadeddata'].forEach(function(ev){ video.addEventListener(ev, syncCut); });
     var src = video.querySelector('source[data-src]');
     if (allowVideo && src) {
       var url = src.getAttribute('data-src');
