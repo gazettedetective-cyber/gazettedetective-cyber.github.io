@@ -128,57 +128,71 @@ button{font-family:inherit}
 .nw{white-space:nowrap}
 .hl{color:#7DB0FF;font-weight:800}
 
-/* ---------- header ---------- */
+/* ---------- header (v2: 투명 플로팅 → 스크롤 시 다크 네이비 글래스) ---------- */
 .site-header{
   position:fixed;top:0;left:0;right:0;z-index:100;
-  background:rgba(255,255,255,.96);
-  -webkit-backdrop-filter:saturate(140%) blur(12px);backdrop-filter:saturate(140%) blur(12px);
-  border-bottom:1px solid var(--line);
-  transition:box-shadow .25s ease,border-color .25s ease;
+  background:transparent;border-bottom:1px solid transparent;color:#fff;
+  transition:background .35s ease,border-color .35s ease,box-shadow .35s ease;
 }
-.site-header.scrolled{background:rgba(255,255,255,.99);box-shadow:0 6px 24px rgba(15,23,42,.08)}
+.site-header::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(3,7,16,.62) 0%,rgba(3,7,16,.30) 48%,rgba(3,7,16,0) 100%);
+  opacity:1;transition:opacity .35s ease;
+}
+.site-header.scrolled{
+  background:rgba(5,9,18,.82);
+  -webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);
+  border-bottom-color:rgba(255,255,255,.08);
+  box-shadow:0 12px 34px rgba(0,0,0,.32);
+}
+.site-header.scrolled::before{opacity:0}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .site-header.scrolled{background:rgba(5,9,18,.95)}
+}
 .header-inner{height:var(--header-h);display:flex;align-items:center;gap:clamp(12px,2vw,28px)}
 .brand{display:flex;align-items:center;gap:10px;flex:0 0 auto;min-width:0}
 .brand-home{display:flex;align-items:center;flex:0 0 auto}
 .brand-crumb a.bs{color:inherit;text-decoration:none}
-.brand img{width:26px;height:auto;flex:0 0 auto}
+.brand img{width:26px;height:auto;flex:0 0 auto;filter:drop-shadow(0 1px 6px rgba(0,0,0,.35))}
 .brand-text{display:flex;flex-direction:column;line-height:1.15;min-width:0}
 .brand-crumb{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
-.brand-crumb .bp{font-weight:700;font-size:0.78rem;letter-spacing:-.01em;color:var(--blue-2)}
-.brand-crumb a.bp:hover{text-decoration:underline;text-underline-offset:3px}
-.brand-crumb .bsep{font-size:0.75rem;color:#94A3B8}
-.brand-crumb strong{font-weight:800;font-size:1.22rem;letter-spacing:-.02em;color:var(--ink)}
-.brand-text em{font-style:normal;font-size:0.75rem;font-weight:600;letter-spacing:.01em;color:var(--muted);margin-top:2px;white-space:nowrap}
+.brand-crumb .bp{font-weight:700;font-size:0.78rem;letter-spacing:-.01em;color:rgba(255,255,255,.66);transition:color .2s}
+.brand-crumb a.bp:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.brand-crumb .bsep{font-size:0.75rem;color:rgba(255,255,255,.42)}
+.brand-crumb strong{font-weight:800;font-size:1.22rem;letter-spacing:-.02em;color:#fff}
+.brand-text em{font-style:normal;font-size:0.75rem;font-weight:600;letter-spacing:.01em;color:rgba(255,255,255,.62);margin-top:2px;white-space:nowrap}
 .nav{margin-left:auto;display:flex;align-items:center;gap:clamp(14px,2vw,28px)}
-.nav a{position:relative;font-size:0.93rem;font-weight:600;color:var(--slate);padding:6px 1px;letter-spacing:-.01em;transition:color .2s}
-.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--blue-2);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
-.nav a:hover,.nav a.active{color:var(--blue-2)}
+.nav a{position:relative;font-size:0.93rem;font-weight:600;color:rgba(255,255,255,.82);padding:6px 1px;letter-spacing:-.01em;transition:color .2s}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--blue-soft);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.nav a:hover,.nav a.active{color:#fff}
 .nav a:hover::after,.nav a.active::after{transform:scaleX(1)}
 .header-call{
   display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;flex-shrink:0;white-space:nowrap;
-  background:var(--blue);border-radius:8px;
+  background:linear-gradient(135deg,#0047BA 0%,#1D4ED8 100%);
+  border:1px solid rgba(147,197,253,.30);border-radius:8px;
   padding:11px 16px;font-size:0.875rem;font-weight:800;color:#fff;letter-spacing:-.01em;
-  transition:background .2s;
+  box-shadow:0 8px 22px rgba(0,71,186,.38);
+  transition:background .2s,box-shadow .2s;
 }
-.header-call:hover{background:var(--blue-2)}
+.header-call:hover{background:linear-gradient(135deg,#0A56D6 0%,#2563EB 100%);box-shadow:0 10px 26px rgba(37,99,235,.46)}
 .header-call svg{width:14px;height:14px;flex:0 0 auto}
 .header-call .hc-lbl{color:#fff;font-weight:700;margin-right:2px;white-space:nowrap}
 .menu-toggle{
   display:none;width:40px;height:40px;flex:0 0 auto;border:0;background:transparent;
   cursor:pointer;padding:0;align-items:center;justify-content:center;
 }
-.menu-toggle span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;position:relative;transition:background .2s}
-.menu-toggle span::before,.menu-toggle span::after{content:"";position:absolute;left:0;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s}
+.menu-toggle span{display:block;width:20px;height:2px;background:#fff;border-radius:2px;position:relative;transition:background .2s}
+.menu-toggle span::before,.menu-toggle span::after{content:"";position:absolute;left:0;width:20px;height:2px;background:#fff;border-radius:2px;transition:transform .25s}
 .menu-toggle span::before{top:-6px}
 .menu-toggle span::after{top:6px}
 .menu-toggle[aria-expanded="true"] span{background:transparent}
 .menu-toggle[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
 .menu-toggle[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
-.mobile-menu{display:none;border-top:1px solid var(--line);background:#fff}
+.mobile-menu{display:none;border-top:1px solid rgba(255,255,255,.08);background:rgba(5,9,18,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .mobile-menu.open{display:block}
-.mobile-menu a{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line);font-size:0.97rem;font-weight:600;color:var(--ink)}
+.mobile-menu a{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid rgba(255,255,255,.08);font-size:0.97rem;font-weight:600;color:#fff}
 .mobile-menu a:last-child{border-bottom:0}
-.mobile-menu a b{font-weight:800;color:var(--blue-2);font-size:0.75rem;letter-spacing:.12em}
+.mobile-menu a b{font-weight:800;color:var(--blue-soft);font-size:0.75rem;letter-spacing:.12em}
 
 /* ---------- buttons ---------- */
 .btn{
@@ -196,88 +210,185 @@ button{font-family:inherit}
 .btn-num{font-weight:700;letter-spacing:.01em}
 .btn-call svg{width:16px;height:16px}
 
-/* ---------- hero (DEEP BLACK) ---------- */
-.hero{position:relative;overflow:hidden;background:var(--black);color:#fff;padding:calc(var(--header-h) + clamp(52px,7vw,92px)) 0 clamp(48px,6vw,84px)}
-.hero::before{
-  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+/* ---------- hero v2 (cinematic live video) ---------- */
+.hero{
+  position:relative;overflow:hidden;background:#04070E;color:#fff;isolation:isolate;
+  min-height:100vh;min-height:100svh;
+  display:flex;flex-direction:column;
+  padding:calc(var(--header-h) + clamp(40px,5.4vw,80px)) 0 0;
+  --ai-left:67%;
+}
+.hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#04070E url('assets/hero-poster-v3.jpg') center/cover no-repeat}
+.hero-video{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;
+  filter:saturate(1.02) contrast(1.02) brightness(1.0);
+  transform:scale(1.012);
+}
+.hero-veil{
+  position:absolute;inset:0;pointer-events:none;
   background:
-    radial-gradient(ellipse 55% 60% at 80% 28%, rgba(0,71,186,.36), transparent 66%),
-    radial-gradient(ellipse 46% 52% at 8% 86%, rgba(29,78,216,.20), transparent 70%),
-    linear-gradient(180deg,#05070B 0%,#070B12 60%,#05070B 100%);
+    linear-gradient(90deg, rgba(3,7,16,.90) 0%, rgba(3,7,16,.86) 20%, rgba(4,9,19,.82) 40%, rgba(4,9,19,.77) 55%, rgba(5,10,22,.70) 64%, rgba(5,10,22,.56) 70%, rgba(5,10,22,.30) 78%, rgba(5,10,22,.12) 88%, rgba(4,8,18,.08) 100%),
+    linear-gradient(180deg, rgba(3,7,16,.52) 0%, rgba(3,7,16,.12) 14%, rgba(3,7,16,0) 30%, rgba(3,7,16,0) 56%, rgba(3,7,16,.34) 78%, rgba(3,7,16,.70) 100%);
 }
-.hero::after{
-  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.6;
-  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
-  background-size:64px 64px;
-  -webkit-mask-image:radial-gradient(ellipse 78% 68% at 55% 28%,#000 18%,transparent 78%);
-  mask-image:radial-gradient(ellipse 78% 68% at 55% 28%,#000 18%,transparent 78%);
+.hero-ruler{
+  position:absolute;top:0;left:0;right:0;height:12px;opacity:.14;pointer-events:none;
+  background:repeating-linear-gradient(90deg, rgba(255,255,255,.95) 0 1px, transparent 1px 24px);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 16%,#000 84%,transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0%,#000 16%,#000 84%,transparent 100%);
 }
-.hero-photo{
-  position:absolute;z-index:1;right:-6%;top:calc(var(--header-h) + 12px);width:min(58vw,760px);height:min(68vh,540px);
-  background:url('assets/cctv-hero.jpg') center/cover no-repeat;
-  filter:grayscale(1) contrast(1.08) brightness(.62);
-  opacity:.32;pointer-events:none;user-select:none;
-  -webkit-mask-image:radial-gradient(ellipse 68% 66% at 55% 46%,#000 8%,transparent 72%);
-  mask-image:radial-gradient(ellipse 68% 66% at 55% 46%,#000 8%,transparent 72%);
-}
-.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,56px);align-items:center}
-.hero-badges{display:flex;flex-wrap:wrap;gap:9px}
-.hero-eyebrow{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:7px 13px;border:1px solid rgba(255,255,255,.18);border-radius:999px;
-  font-size:0.8rem;font-weight:600;color:#DBEAFE;letter-spacing:-.005em;
-  background:rgba(255,255,255,.05);
-}
-.hero-eyebrow svg{width:14px;height:14px;flex:0 0 auto;color:var(--blue-soft)}
-.hero-title{
-  margin-top:clamp(22px,3vw,32px);
-  font-weight:800;color:#fff;
-  font-size:clamp(2.2rem,4.5vw,3.55rem);line-height:1.24;letter-spacing:-.035em;
-}
-.hero-title .line{display:block}
-.hero-title .hl{color:#7DB0FF}
-.hero-lede{margin-top:22px;max-width:56ch;font-size:clamp(1rem,1.2vw,1.1rem);line-height:1.85;color:#CBD5E1;font-weight:400}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(26px,3.2vw,36px)}
-.hero-note{margin-top:20px;font-size:0.875rem;color:#94A3B8;line-height:1.8}
-.hero-note > span{display:block}
-.hero-note .hl{color:#BFDBFE;font-weight:700}
-.hero-note .hn-sub{margin-top:4px;font-size:0.825rem;color:#7C8BA1}
-.hero-direct{flex-basis:100%;margin-top:2px;display:flex;align-items:center;gap:7px;font-size:0.84375rem;color:#94A3B8;letter-spacing:-.005em;line-height:1.5}
-.hero-direct .hd-lbl{color:#7DB0FF;font-weight:700}
-.hero-direct a{color:#BFDBFE;font-weight:700;letter-spacing:.01em}
+.hero-cross{position:absolute;width:15px;height:15px;opacity:.14;pointer-events:none}
+.hero-cross::before,.hero-cross::after{content:"";position:absolute;background:#fff}
+.hero-cross::before{left:7px;top:0;width:1px;height:15px}
+.hero-cross::after{top:7px;left:0;width:15px;height:1px}
+.hero-cross--a{right:4.6%;top:calc(var(--header-h) + 30px)}
+.hero-cross--b{right:4.6%;bottom:120px}
 
-/* hero right: system console panel */
-.sys-panel{
-  position:relative;background:linear-gradient(180deg,#0C1424 0%,#080C15 100%);
-  border:1px solid rgba(125,176,255,.22);border-radius:16px;padding:clamp(16px,2vw,22px);
-  box-shadow:0 30px 70px rgba(0,0,0,.5);
+/* v3: 감지·추적 코너 브래킷·라벨·모자이크는 배경 영상에 직접 구워 넣음(오프라인 B안) — CSS 오버레이 레이어 없음 */
+
+.hero-inner{position:relative;z-index:2;flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;padding-bottom:clamp(34px,4.4vw,56px)}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:12px;
+  font-size:0.73rem;font-weight:700;letter-spacing:.18em;color:#93C5FD;
+  text-transform:uppercase;line-height:1.5;
 }
-.sys-panel::before{content:"";position:absolute;left:18px;right:18px;top:0;height:1px;background:linear-gradient(90deg,rgba(96,165,250,0),rgba(96,165,250,.85),rgba(96,165,250,0))}
-.sys-panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:0.75rem;font-weight:600;letter-spacing:.04em;color:#93C5FD}
-.sys-panel-head .dots{display:flex;gap:5px}
-.sys-panel-head .dots i{width:6px;height:6px;border-radius:50%;background:rgba(96,165,250,.55);display:block}
-.sys-stage{
-  position:relative;margin-top:14px;padding:0;border-radius:10px;
-  border:1px solid rgba(255,255,255,.10);background:#05070B;
-  height:clamp(180px,18vw,222px);
-  display:grid;place-items:center;overflow:hidden;
+.hero-eyebrow::before{content:"";display:block;flex:0 0 auto;width:28px;height:1px;background:linear-gradient(90deg,#60A5FA,rgba(96,165,250,.15))}
+.hero-title{
+  margin-top:clamp(14px,1.9vw,24px);
+  font-weight:800;color:#fff;
+  font-size:clamp(2.25rem,4.6vw,4.5rem);line-height:1.14;letter-spacing:-.03em;
+  text-shadow:0 2px 26px rgba(2,6,14,.35);
 }
-.sys-stage .stage-photo{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 46%;
-  opacity:.72;display:block;filter:grayscale(1) contrast(1.06) brightness(.8);
+.hero-title .line{display:block;width:-webkit-fit-content;width:fit-content;max-width:100%}
+.hero-title .grad{
+  background:linear-gradient(120deg,#FFFFFF 0%,#93C5FD 60%,#60A5FA 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  text-shadow:none;padding-bottom:.05em;
 }
-.sys-stage .stage-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,7,11,.04) 0%,rgba(5,7,11,.14) 45%,rgba(5,7,11,.84) 100%)}
-.sys-stage::before,.sys-stage::after{content:"";position:absolute;width:20px;height:20px;border:1.5px solid rgba(96,165,250,.75);z-index:1}
-.sys-stage::before{left:10px;top:10px;border-right:0;border-bottom:0;border-top-left-radius:4px}
-.sys-stage::after{right:10px;bottom:10px;border-left:0;border-top:0;border-bottom-right-radius:4px}
-.sys-stage .scan{position:absolute;left:8%;right:8%;top:46%;height:1px;z-index:1;background:linear-gradient(90deg,transparent,rgba(125,176,255,.85),transparent);opacity:.8}
-.sys-stage .stage-tag{position:absolute;left:14px;bottom:12px;z-index:2;font-size:0.75rem;font-weight:700;letter-spacing:.03em;color:#BFDBFE;padding:4px 9px;border:1px solid rgba(96,165,250,.4);border-radius:6px;background:rgba(5,7,11,.72)}
-.sys-panel-rows{margin-top:14px;display:grid;gap:1px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);border-radius:10px;overflow:hidden}
-.sys-row{display:flex;align-items:center;gap:11px;background:#0B1322;padding:12px 14px;font-size:0.88rem;color:#CBD5E1;line-height:1.5}
-.sys-row svg{width:15px;height:15px;flex:0 0 auto;color:var(--blue-soft)}
-.sys-row b{margin-left:auto;font-weight:600;font-size:0.8rem;color:#93C5FD;white-space:nowrap}
-.sys-panel-foot{margin-top:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:0.78rem;color:#7C8BA1}
-.sys-panel-foot .pf-lbl{color:var(--blue-soft);font-weight:700;margin-right:4px;font-size:0.75rem;letter-spacing:.02em}
+.hero-lede{margin-top:clamp(16px,1.9vw,22px);max-width:64ch;font-size:clamp(0.96rem,1.05vw,1.05rem);line-height:1.74;color:rgba(226,232,240,.88);font-weight:400}
+.hero-lede .ld-line{display:block}
+
+/* live value slider — 네모 박스 없음, 좌측 블루 세로선 + 라벨 + 1줄 타이틀 + 1줄 설명 */
+.hero-slider{margin-top:clamp(22px,2.8vw,32px);max-width:600px}
+.hero-slides{display:grid;grid-template-columns:1fr;min-height:106px}
+.hero-slide{
+  grid-area:1/1;display:block;border-left:2px solid #60A5FA;padding-left:clamp(16px,1.6vw,22px);
+  opacity:0;visibility:hidden;transform:translateY(8px);pointer-events:none;
+  transition:opacity .5s ease,transform .5s ease,visibility 0s linear .5s;
+}
+.hero-slide.is-active{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .5s ease,transform .5s ease,visibility 0s}
+.hero-slide .hs-kicker{display:block;font-size:0.68rem;font-weight:800;letter-spacing:.16em;color:#60A5FA;line-height:1.5}
+.hero-slide .hs-title{display:block;margin-top:6px;font-size:clamp(1.22rem,1.7vw,1.48rem);font-weight:800;letter-spacing:-.025em;color:#fff;line-height:1.36}
+.hero-slide .hs-desc{display:block;margin-top:6px;font-size:0.94rem;line-height:1.6;color:rgba(203,213,225,.92);font-weight:400}
+
+/* minimal indicator — 활성=긴 파란 pill(진행 채움), 비활성=작은 점 */
+.hero-ind{display:flex;align-items:center;gap:10px;margin-top:18px}
+.hero-tab{display:inline-flex;align-items:center;padding:7px 0;border:0;background:transparent;cursor:pointer}
+.hero-tab .ht-dot{position:relative;display:block;width:7px;height:7px;border-radius:999px;background:rgba(255,255,255,.34);overflow:hidden;transition:width .35s ease,background .35s ease}
+.hero-tab:hover .ht-dot{background:rgba(255,255,255,.6)}
+.hero-tab.is-active .ht-dot{width:36px;background:rgba(96,165,250,.28)}
+.hero-tab .ht-dot i{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:999px;background:linear-gradient(90deg,#60A5FA,#93C5FD);transform:scaleX(0);transform-origin:left}
+.hero-tab.is-active .ht-dot i{animation:heroPill 4.8s linear forwards}
+@keyframes heroPill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hero-slider.is-paused .hero-tab.is-active .ht-dot i{animation-play-state:paused}
+.hero-tab:focus-visible{outline:2px solid #93C5FD;outline-offset:5px;border-radius:4px}
+
+.hero-actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:clamp(24px,3vw,34px)}
+.hero-actions .btn{padding:16px 28px;font-size:.97rem;border-radius:10px;transition:background .2s,border-color .2s,color .2s,box-shadow .2s,transform .2s}
+.btn-primary{background:linear-gradient(135deg,#0047BA 0%,#1D4ED8 100%);color:#fff;border:1px solid rgba(147,197,253,.35);box-shadow:0 14px 34px rgba(0,71,186,.44),inset 0 1px 0 rgba(255,255,255,.20)}
+.btn-primary:hover{background:linear-gradient(135deg,#0A56D6 0%,#2563EB 100%);box-shadow:0 18px 40px rgba(37,99,235,.5),inset 0 1px 0 rgba(255,255,255,.26);transform:translateY(-1px)}
+.btn-outline-light{border-color:rgba(255,255,255,.42);color:#fff;background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.btn-outline-light:hover{border-color:rgba(255,255,255,.88);color:#fff;background:rgba(255,255,255,.13);transform:translateY(-1px)}
+
+.hero-trust{
+  position:relative;z-index:3;border-top:1px solid rgba(255,255,255,.12);
+  background:rgba(4,8,16,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+}
+.hero-trust-in{display:flex;align-items:center;justify-content:space-between;gap:8px 22px;padding:13px clamp(20px,5vw,40px);font-size:.85rem;color:#CBD5E1;line-height:1.45}
+.hero-trust .ht-left{display:flex;align-items:center;flex-wrap:wrap;gap:5px 16px}
+.hero-trust .ht-item{display:inline-flex;align-items:baseline;gap:7px;white-space:nowrap}
+.hero-trust .ht-lbl{font-size:.68rem;font-weight:800;letter-spacing:.09em;color:#93C5FD}
+.hero-trust a{color:#fff;font-weight:800;letter-spacing:.01em}
+.hero-trust a:hover{color:var(--blue-pale)}
+.hero-trust .ht-sep{width:1px;height:12px;background:rgba(255,255,255,.2)}
+.hero-trust .ht-right{display:flex;align-items:center;gap:14px;margin-left:auto;min-width:0}
+.hero-trust .ht-note{max-width:640px;padding:6px 11px;border-radius:6px;background:rgba(13,36,72,.65);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border:1px solid rgba(143,211,255,.16);font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.85);letter-spacing:-.005em;white-space:normal;text-align:left}
+.hero-trust .ht-count{font-size:.78rem;font-weight:700;color:rgba(255,255,255,.52);font-variant-numeric:tabular-nums;letter-spacing:.06em;white-space:nowrap}
+.hero-trust .ht-count b{color:#fff;font-weight:800}
+.hero-pause{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:7px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;padding:0;transition:background .2s,border-color .2s}
+.hero-pause:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.42)}
+.hero-pause svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero-pause .ic-play{display:none}
+.hero-pause[aria-pressed="true"] .ic-pause{display:none}
+.hero-pause[aria-pressed="true"] .ic-play{display:block}
+
+@media (prefers-reduced-motion: reduce){
+  .hero-bg{background:#04070E url('assets/hero-poster-v3.jpg') center/cover no-repeat}
+  .hero-video{display:none}
+  .hero-slide{transition:none}
+  .hero-tab.is-active .ht-dot i{animation:none;transform:scaleX(1)}
+  .hero-tab:not(.is-active) .ht-dot i{animation:none;transform:scaleX(0)}
+}
+
+.media-note{margin:14px 0 0;padding:12px 14px;border-left:2px solid #60A5FA;border-radius:0 8px 8px 0;background:rgba(13,36,72,.55);font-size:.88rem;line-height:1.65;color:rgba(226,232,240,.86)}
+
+/* ---------- story v3.1 (현장별 5가지 안내, dark navy) ---------- */
+.story{position:relative;overflow:hidden;background:#07101F;color:#fff;padding:clamp(56px,7.4vw,96px) 0 clamp(50px,6.4vw,84px);scroll-margin-top:calc(var(--header-h) + 8px);border-top:1px solid rgba(143,211,255,.10)}
+.story::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 58% 68% at 88% 4%, rgba(29,78,216,.34), transparent 62%),
+    radial-gradient(ellipse 52% 62% at 2% 96%, rgba(0,71,186,.26), transparent 68%),
+    linear-gradient(180deg, rgba(4,9,19,.60) 0%, rgba(7,16,31,0) 22%);
+}
+.story::after{
+  content:"";position:absolute;left:0;right:0;top:0;height:1px;pointer-events:none;
+  background:linear-gradient(90deg, transparent 0%, rgba(143,211,255,.40) 24%, rgba(143,211,255,.40) 76%, transparent 100%);
+}
+.story .wrap{position:relative;z-index:1}
+.story-head{max-width:860px}
+.story .eyebrow{color:var(--blue-pale)}
+.story .eyebrow::before{background:var(--blue-soft)}
+.story-head h2{margin-top:16px;font-weight:800;color:#fff;font-size:clamp(1.66rem,3vw,2.36rem);line-height:1.36;letter-spacing:-.03em}
+.story-lead{margin-top:14px;color:#C7D7F2;font-size:clamp(0.95rem,1.08vw,1.03rem);line-height:1.8;max-width:62ch}
+.story-grid{margin-top:clamp(28px,3.6vw,42px);display:grid;grid-template-columns:repeat(6,1fr);gap:16px;counter-reset:none}
+.story-card{
+  grid-column:span 2;position:relative;display:flex;flex-direction:column;
+  background:linear-gradient(180deg, rgba(13,28,54,.86) 0%, rgba(8,18,36,.90) 100%);
+  border:1px solid rgba(143,211,255,.16);border-radius:16px;
+  padding:clamp(20px,2.2vw,26px) clamp(18px,2vw,24px) clamp(18px,2vw,22px);
+  box-shadow:0 18px 40px rgba(2,6,14,.34), inset 0 1px 0 rgba(255,255,255,.05);
+  transition:border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+.story-card.wide{grid-column:span 2}
+.story-card:hover{border-color:rgba(143,211,255,.42);transform:translateY(-2px);box-shadow:0 22px 46px rgba(2,6,14,.44), inset 0 1px 0 rgba(255,255,255,.07)}
+.sc-top{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px}
+.sc-no{font-size:0.8rem;font-weight:800;letter-spacing:.10em;color:#8FD3FF;font-variant-numeric:tabular-nums}
+.sc-sep{color:rgba(143,211,255,.55);font-weight:700}
+.sc-tag{font-size:1.06rem;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.45}
+.sc-tag-note{display:block;flex-basis:100%;margin-top:2px;font-size:0.72rem;font-weight:600;letter-spacing:-.005em;color:rgba(148,197,253,.86)}
+.sc-scene{margin:12px 0 16px;font-size:0.92rem;line-height:1.78;color:#CBD9F0;letter-spacing:-.012em}
+.sc-guide{
+  margin-top:auto;padding-top:14px;border-top:1px dashed rgba(143,211,255,.22);
+  display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start;
+  font-size:0.9rem;line-height:1.72;font-weight:700;color:#E6F3FF;letter-spacing:-.015em;
+}
+.sc-arrow{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-top:1px;border-radius:6px;background:rgba(143,211,255,.14);color:#8FD3FF;font-size:0.78rem;font-weight:800;line-height:1}
+.story-note{
+  margin-top:clamp(20px,2.4vw,28px);padding:14px 16px;border-left:2px solid #60A5FA;border-radius:0 10px 10px 0;
+  background:rgba(13,36,72,.52);font-size:.85rem;line-height:1.72;color:rgba(226,232,240,.84);letter-spacing:-.01em;
+}
+@media (max-width:900px){
+  .story-grid{grid-template-columns:1fr;gap:12px}
+  .story-card,.story-card.wide{grid-column:auto}
+}
+@media (max-width:640px){
+  .story{padding:46px 0 40px}
+  .sc-tag{font-size:1rem}
+  .sc-scene{font-size:0.9rem}
+  .sc-guide{font-size:0.88rem}
+  .story-note{font-size:0.82rem;padding:12px 13px}
+}
+/* ---------- story-end ---------- */
 
 /* ---------- band (black strip) ---------- */
 .band{border-top:1px solid var(--line-dark);background:var(--black);color:#CBD5E1}
@@ -505,6 +616,8 @@ button{font-family:inherit}
 
 /* ---------- mobile sticky bar ---------- */
 .mbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:90;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:9px 12px calc(9px + env(safe-area-inset-bottom));gap:8px;box-shadow:0 -6px 20px rgba(15,23,42,.08)}
+.mbar{transition:transform .28s ease}
+.mbar.is-hidden-hero{transform:translateY(112%)}
 .mbar a{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:13px 10px;border-radius:10px;font-size:0.9rem;font-weight:800}
 .mbar svg{width:15px;height:15px;flex:0 0 auto}
 .mbar .m-call{background:var(--blue);color:#fff}
@@ -512,8 +625,6 @@ button{font-family:inherit}
 
 /* ---------- responsive ---------- */
 @media (max-width:960px){
-  .hero-grid{grid-template-columns:1fr;gap:34px}
-  .sys-panel{max-width:600px}
   .services{grid-template-columns:repeat(2,1fr)}
   .span-2{grid-column:span 1}
   .services .card:last-child{grid-column:1/-1}
@@ -534,8 +645,35 @@ button{font-family:inherit}
   .band-item{padding:18px 0 18px 14px}
   .band-item:nth-child(odd){border-left:0;padding-left:0}
   .band-item:nth-child(n+3){border-top:1px solid var(--line-dark)}
-  .hero{padding-top:calc(var(--header-h) + 36px)}
-  .hero-actions .btn{flex:1 1 100%}
+  .hero{padding-top:calc(var(--header-h) + 26px);min-height:100vh;min-height:100svh;--ai-left:46%}
+  .hero-inner{padding-bottom:22px}
+  .hero-video{object-position:50% 46%}
+  .hero-veil{
+    background:
+      radial-gradient(ellipse 120% 55% at 45% 52%, rgba(3,7,16,.26) 0%, rgba(3,7,16,.12) 55%, rgba(3,7,16,0) 80%),
+      linear-gradient(180deg, rgba(3,7,16,.66) 0%, rgba(3,7,16,.58) 12%, rgba(3,7,16,.62) 30%, rgba(3,7,16,.60) 50%, rgba(3,7,16,.72) 70%, rgba(3,7,16,.86) 86%, rgba(3,7,16,.92) 100%),
+      linear-gradient(90deg, rgba(3,7,16,.34) 0%, rgba(3,7,16,.26) 55%, rgba(3,7,16,.24) 100%);
+  }
+  .hero-eyebrow{font-size:0.62rem;letter-spacing:.11em;gap:8px}
+  .hero-eyebrow::before{width:16px}
+  .hero-title{margin-top:12px;font-size:clamp(2.25rem,9.4vw,2.4rem);line-height:1.16}
+  .hero-lede{margin-top:14px;font-size:0.93rem;line-height:1.66}
+  .hero-slider{margin-top:18px;max-width:none}
+  .hero-slides{min-height:122px}
+  .hero-slide{padding-left:14px}
+  .hero-slide .hs-title{font-size:1.2rem}
+  .hero-slide .hs-desc{font-size:0.875rem;line-height:1.55}
+  .hero-ind{gap:6px;margin-top:12px}
+  .hero-actions{gap:12px;margin-top:20px}
+  .hero-actions .btn{flex:1 1 auto;padding:14px 14px;font-size:0.9rem;gap:6px;white-space:nowrap}
+  .hero-trust-in{flex-direction:column;align-items:stretch;padding:10px clamp(20px,5vw,40px) calc(10px + env(safe-area-inset-bottom));gap:6px;font-size:0.8rem}
+  .hero-trust .ht-left{gap:4px 12px}
+  .hero-trust .ht-sep{display:none}
+  .hero-trust .ht-right{gap:10px;justify-content:space-between;width:100%}
+  .hero-trust .ht-note{white-space:normal;line-height:1.5;font-size:11.5px;flex:1 1 auto;max-width:none;padding:6px 9px}
+  .hero-trust .ht-count{font-size:0.72rem}
+  .hero-pause{width:28px;height:28px;flex:0 0 auto}
+  .hero-cross--a,.hero-cross--b{display:none}
   .services{grid-template-columns:1fr}
   .services .card:last-child{grid-column:auto}
   .point-item{grid-template-columns:1fr;gap:10px}
@@ -652,85 +790,100 @@ button{font-family:inherit}
 
 <main id="top">
 
-  <!-- HERO -->
+  <!-- HERO v3 (시네마틱 라이브 영상 · 실제 CCTV 클로즈업 + 감지·추적·모자이크 연출을 영상에 직접 합성) -->
   <section class="hero" aria-labelledby="heroTitle">
-    <span class="hero-photo" aria-hidden="true"></span>
-    <div class="wrap hero-grid">
-      <div>
-        <div class="hero-badges">
-          <span class="hero-eyebrow">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 2 4 5.5v6c0 5 3.4 9.3 8 10.5 4.6-1.2 8-5.5 8-10.5v-6L12 2Z"/><path d="m8.6 12 2.4 2.4 4.4-4.6"/></svg>
-            사전 상담 후 견적 안내
-          </span>
-          <span class="hero-eyebrow">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M12 12v3"/></svg>
-            제휴 시공 파트너 연결
-          </span>
+    <div class="hero-bg" aria-hidden="true">
+      <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster-v3.jpg" tabindex="-1">
+        <source data-src="assets/hero-bg-v3.mp4" type="video/mp4">
+      </video>
+      <span class="hero-veil"></span>
+      <span class="hero-ruler"></span>
+      <span class="hero-cross hero-cross--a"></span>
+      <span class="hero-cross hero-cross--b"></span>
+    </div>
+
+    <!-- v3: 감지·추적·모자이크 연출은 배경 영상(hero-bg-v3.mp4)에 직접 합성 — 별도 CSS 감지 레이어 없음 -->
+
+    <div class="wrap hero-inner">
+      <p class="hero-eyebrow">MUYOUNG SYSTEM · CCTV &amp; ACCESS CONTROL</p>
+
+      <!-- 메인 타이틀: 2026-12-24 사용자 확정 문구 (기존 대안 '동선과 각도부터 정합니다'는 사용자 확정으로 대체됨) -->
+      <h1 class="hero-title" id="heroTitle">
+        <span class="line">AI로 보는 CCTV</span>
+        <span class="line grad">필요한 자리에 맞게 설계합니다</span>
+      </h1>
+
+      <p class="hero-lede">
+        <span class="ld-line">동선과 사각지대·역광을 먼저 확인하고, 필요한 자리와 각도를 정합니다.</span>
+        <span class="ld-line">시공 계약·설치·A/S는 제휴 시공업체 명의로 진행합니다.</span>
+      </p>
+
+      <div class="hero-slider" id="heroSlider" role="region" aria-label="무영시스템 핵심 가치">
+        <div class="hero-slides">
+          <div class="hero-slide is-active" id="heroSlide0" role="tabpanel" aria-labelledby="heroTab0">
+            <span class="hs-kicker" aria-hidden="true">CORE VALUE · 01</span>
+            <b class="hs-title">동선·각도 사전 검토</b>
+            <span class="hs-desc">사람이 드나드는 길에 맞춰 위치를 잡습니다</span>
+          </div>
+          <div class="hero-slide" id="heroSlide1" role="tabpanel" aria-labelledby="heroTab1">
+            <span class="hs-kicker" aria-hidden="true">CORE VALUE · 02</span>
+            <b class="hs-title">사각지대·역광 확인</b>
+            <span class="hs-desc">가려지는 곳과 빛이 드는 방향을 봅니다</span>
+          </div>
+          <div class="hero-slide" id="heroSlide2" role="tabpanel" aria-labelledby="heroTab2">
+            <span class="hs-kicker" aria-hidden="true">CORE VALUE · 03</span>
+            <b class="hs-title">출입통제 방식 검토</b>
+            <span class="hs-desc">지문·카드·번호키를 출입 흐름에 맞춥니다</span>
+          </div>
+          <div class="hero-slide" id="heroSlide3" role="tabpanel" aria-labelledby="heroTab3">
+            <span class="hs-kicker" aria-hidden="true">CORE VALUE · 04</span>
+            <b class="hs-title">제휴 시공업체 연결</b>
+            <span class="hs-desc">시공 계약·설치·A/S는 제휴 시공업체 명의입니다</span>
+          </div>
         </div>
-
-        <h1 class="hero-title" id="heroTitle">
-          <span class="line">놓치지 않는 자리를</span>
-          <span class="line"><span class="hl">설계합니다</span></span>
-        </h1>
-
-        <p class="hero-lede">
-          CCTV는 설치보다 촬영 위치와 시야 판단이 먼저입니다. 무영시스템은 동선과 사각지대를 먼저 보고, 필요한 자리와 각도를 설계해 제휴 시공업체와 연결합니다.
-        </p>
-
-        <div class="hero-actions">
-          <a class="btn btn-blue btn-call" href="tel:05053020112">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
-            전화 상담 <span class="btn-num">0505-302-0112</span>
-          </a>
-          <a class="btn btn-ghost-dark" href="#consult">
-            상담·견적 문의
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <span class="hero-direct"><span class="hd-lbl">직통</span> <a href="tel:01074867478">010-7486-7478</a></span>
+        <div class="hero-ind" role="tablist" aria-label="핵심 가치 선택">
+          <button class="hero-tab is-active" type="button" role="tab" id="heroTab0" aria-controls="heroSlide0" aria-selected="true" aria-label="01 동선·각도 사전 검토">
+            <span class="ht-dot" aria-hidden="true"><i></i></span>
+          </button>
+          <button class="hero-tab" type="button" role="tab" id="heroTab1" aria-controls="heroSlide1" aria-selected="false" tabindex="-1" aria-label="02 사각지대·역광 확인">
+            <span class="ht-dot" aria-hidden="true"><i></i></span>
+          </button>
+          <button class="hero-tab" type="button" role="tab" id="heroTab2" aria-controls="heroSlide2" aria-selected="false" tabindex="-1" aria-label="03 출입통제 방식 검토">
+            <span class="ht-dot" aria-hidden="true"><i></i></span>
+          </button>
+          <button class="hero-tab" type="button" role="tab" id="heroTab3" aria-controls="heroSlide3" aria-selected="false" tabindex="-1" aria-label="04 제휴 시공업체 연결">
+            <span class="ht-dot" aria-hidden="true"><i></i></span>
+          </button>
         </div>
-        <p class="hero-note">
-          <span>전화·문자 상담 모두 가능 · <span class="hl">사전 상담 후 견적서를 제출합니다</span></span>
-          <span class="hn-sub">사진 한 장만 보내주셔도 대략적인 안내는 가능합니다.</span>
-        </p>
       </div>
 
-      <!-- SYSTEM PANEL -->
-      <aside class="sys-panel" aria-label="무영시스템 서비스 요약">
-        <div class="sys-panel-head">
-          <span>무영시스템 · 사전 상담 항목</span>
-          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#consult">
+          상담·견적 문의
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-outline-light" href="#services">진행 방식 보기</a>
+      </div>
+    </div>
+
+    <div class="hero-trust">
+      <div class="wrap hero-trust-in">
+        <div class="ht-left">
+          <span class="ht-item">광주·전남 사전 상담</span>
+          <span class="ht-sep" aria-hidden="true"></span>
+          <span class="ht-item"><span class="ht-lbl">대표</span><a href="tel:05053020112">0505-302-0112</a></span>
+          <span class="ht-sep" aria-hidden="true"></span>
+          <span class="ht-item"><span class="ht-lbl">직통</span><a href="tel:01074867478">010-7486-7478</a></span>
         </div>
-        <div class="sys-stage">
-          <picture>
-            <source srcset="assets/cctv-dome-office.webp" type="image/webp">
-            <img class="stage-photo" src="assets/cctv-dome-office.png" alt="사무실 천장에 설치된 돔 CCTV 카메라" width="1344" height="756" loading="lazy">
-          </picture>
-          <span class="stage-shade" aria-hidden="true"></span>
-          <span class="scan" aria-hidden="true"></span>
-          <span class="stage-tag">사전 설계 · CCTV</span>
+        <div class="ht-right">
+          <span class="ht-note">배경 영상: 스톡 실사 영상 · 감지·추적·모자이크는 연출(시뮬레이션)이며 실제 무영시스템 제품 화면·시공 현장이 아닙니다</span>
+          <span class="ht-count" id="heroCount" aria-hidden="true"><b>01</b> // 04</span>
+          <button class="hero-pause" id="heroPause" type="button" aria-label="슬라이드와 배경 영상 일시정지" aria-pressed="false">
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5v13M15 5.5v13"/></svg>
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12 8 5.2Z"/></svg>
+          </button>
         </div>
-        <div class="sys-panel-rows">
-          <div class="sys-row">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>
-            <span class="txt">CCTV 위치·각도 설계</span>
-            <b>위치·화각 설계</b>
-          </div>
-          <div class="sys-row">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/></svg>
-            <span class="txt">출입통제</span>
-            <b>지문·카드·번호키</b>
-          </div>
-          <div class="sys-row">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 2 4 5.5v6c0 5 3.4 9.3 8 10.5 4.6-1.2 8-5.5 8-10.5v-6L12 2Z"/><path d="m8.6 12 2.4 2.4 4.4-4.6"/></svg>
-            <span class="txt">사후 관리 안내</span>
-            <b>원격 확인·관리 안내</b>
-          </div>
-        </div>
-        <div class="sys-panel-foot">
-          <span><span class="pf-lbl">대표</span>0505-302-0112 · <span class="pf-lbl">직통</span>010-7486-7478</span>
-          <span>사진 한 장으로 사전 안내</span>
-        </div>
-      </aside>
+      </div>
     </div>
   </section>
 
@@ -746,6 +899,63 @@ button{font-family:inherit}
     </div>
   </section>
 
+  <!-- STORY v3.1 (현장별 6가지 안내) -->
+  <section class="story" id="story" aria-labelledby="storyTitle">
+    <div class="wrap">
+      <div class="story-head">
+        <span class="eyebrow">현장별 안내 — 여섯 가지 현장</span>
+        <h2 id="storyTitle">현장마다, 살펴야 할 장면이 다릅니다</h2>
+        <p class="story-lead">아파트부터 요양원·산후조리원, 공장·물류창고까지, 공간의 쓰임과 동선에 맞춰 확인하고 안내합니다.</p>
+      </div>
+      <ol class="story-grid">
+        <li class="story-card">
+          <div class="sc-top">
+            <span class="sc-no">01</span><span class="sc-sep" aria-hidden="true">·</span><span class="sc-tag">아파트·공동주택</span>
+          </div>
+          <p class="sc-scene">지하주차장·승강기·공용부, 영상 요청이 잦은 곳. 주차 접촉이나 공용부 민원으로 영상을 열면, 다른 입주민 얼굴과 차량 번호판까지 함께 보입니다.</p>
+          <p class="sc-guide"><span class="sc-arrow" aria-hidden="true">→</span><span>출입·주차 동선을 먼저 살피고, 얼굴·번호판 가림과 감지 알림(보조 기능) 선택지를 안내합니다.</span></p>
+        </li>
+        <li class="story-card">
+          <div class="sc-top">
+            <span class="sc-no">02</span><span class="sc-sep" aria-hidden="true">·</span><span class="sc-tag">요양원</span>
+          </div>
+          <p class="sc-scene">어르신이 오가는 복도·출입구. 이동 중 주의가 필요한 상황이 걱정되고, 다른 어르신·보호자 개인정보도 함께 챙겨야 합니다.</p>
+          <p class="sc-guide"><span class="sc-arrow" aria-hidden="true">→</span><span>이동 동선과 출입 구역을 확인하고, 얼굴 가림과 넘어짐 감지 알림(보조 기능) 선택지를 안내합니다.</span></p>
+        </li>
+        <li class="story-card">
+          <div class="sc-top">
+            <span class="sc-no">03</span><span class="sc-sep" aria-hidden="true">·</span><span class="sc-tag">공사 현장</span>
+          </div>
+          <p class="sc-scene">야간 자재 구역과 외곽 출입로. 일과 후 비어 있는 자재 구역, 공사 단계마다 바뀌는 가설 동선.</p>
+          <p class="sc-guide"><span class="sc-arrow" aria-hidden="true">→</span><span>가설 출입구·경계선 구역을 기준으로 배치를 확인하고, 일과 후 출입 기록과 감지 알림(보조 기능)을 검토합니다.</span></p>
+        </li>
+        <li class="story-card">
+          <div class="sc-top">
+            <span class="sc-no">04</span><span class="sc-sep" aria-hidden="true">·</span><span class="sc-tag">정원·담장·출입구</span>
+          </div>
+          <p class="sc-scene">넓은 부지, 밤에 더 까다로운 경계. 조경·담장·출입문이 넓은 공간은 카메라 수만 늘려서는 남는 구역이 생깁니다.</p>
+          <p class="sc-guide"><span class="sc-arrow" aria-hidden="true">→</span><span>역광·나무·담장 가림을 확인하고, 꼭 필요한 지점 중심으로 경계선·동선 각도를 검토합니다.</span></p>
+        </li>
+        <li class="story-card">
+          <div class="sc-top">
+            <span class="sc-no">05</span><span class="sc-sep" aria-hidden="true">·</span><span class="sc-tag">산후조리원</span>
+            <span class="sc-tag-note">(2027-01-18 이후 공개 예정 시안 표시)</span>
+          </div>
+          <p class="sc-scene">산모·아기·보호자가 머무는 공간. 면회·출입 동선과 영상 확인 요청이 민감하고, 다른 아기와 가족 화면이 함께 보이지 않게 해야 합니다.</p>
+          <p class="sc-guide"><span class="sc-arrow" aria-hidden="true">→</span><span>공간별 열람·반출 기준과 가림 처리 방안을 상담 때 먼저 정리합니다.</span></p>
+        </li>
+        <li class="story-card">
+          <div class="sc-top">
+            <span class="sc-no">06</span><span class="sc-sep" aria-hidden="true">·</span><span class="sc-tag">공장·물류창고</span>
+          </div>
+          <p class="sc-scene">넓은 작업장과 야간 출입 동선. 지게차·화물차가 오가는 하역 구역과 야간 외곽, 넓어서 관리하기 까다로운 공간입니다.</p>
+          <p class="sc-guide"><span class="sc-arrow" aria-hidden="true">→</span><span>출입·하역 동선과 작업 구역을 확인하고, 외곽 경계선·불꽃·연기·침입 감지 알림(보조 기능) 선택지를 검토합니다.</span></p>
+        </li>
+      </ol>
+      <p class="story-note">영상 가림과 감지 알림은 담당자의 확인을 돕는 보조 수단입니다. 화면 각도·조명·가림 상태에 따라 가림이나 감지가 빠질 수 있으니, 내보내기 전에 담당자가 영상을 확인해 주세요. 영상 설치 목적·보관 기간·열람 권한은 이용기관이 정합니다. 무영시스템은 사전 설계와 솔루션 연결을 맡고, 계약·공급·설치·A/S는 제휴 시공업체가 진행합니다.</p>
+    </div>
+  </section>
+
   <!-- 01 SERVICES -->
   <section class="section" id="services" aria-labelledby="servicesTitle">
     <div class="wrap">
@@ -753,6 +963,7 @@ button{font-family:inherit}
         <span class="eyebrow">01 — 동선 · 각도 설계</span>
         <h2 id="servicesTitle">사람의 동선과 시선 각도,<br>시공 전에 먼저 설계합니다</h2>
         <p class="lead">출입구 역광, 계산대 사각지대, 주차장·복도 진입 동선까지 먼저 읽습니다. 설계 후 시공은 제휴 시공업체가 진행하며, 사후 관리 방법은 상담 시 안내합니다.</p>
+        <p class="media-note">홈페이지 배경 영상은 이해를 돕기 위한 스톡 실사 연출이며, 실제 무영시스템 제품 화면·시공 현장이 아닙니다.</p>
       </div>
 
       <div class="services">
@@ -809,7 +1020,7 @@ button{font-family:inherit}
       </div>
 
       <!-- 핵심 POINT (reference: ice-blue container + blue pill + white cards) -->
-      <div class="point-box" aria-labelledby="pointTitle">
+      <div class="point-box" aria-labelledby="pointTitle" id="process">
         <h3 id="pointTitle">핵심 POINT</h3>
         <div class="point-list">
           <div class="point-item">
@@ -835,6 +1046,8 @@ button{font-family:inherit}
           </div>
         </div>
       </div>
+
+      <p class="media-note" id="processNote">진행 방식 안내 — 상담·설계·시공 연결 전 과정의 배경 영상은 스톡 실사 연출이며, 감지·추적·모자이크 장면은 실제 무영시스템 제품 화면·시공 현장이 아닙니다.</p>
 
       <!-- SIX CRITERIA (white table) -->
       <div class="criteria" aria-labelledby="criteriaTitle">
@@ -1194,7 +1407,7 @@ button{font-family:inherit}
 <script>
 (function(){
   var header = document.getElementById('siteHeader');
-  var onScroll = function(){ if (header) header.classList.toggle('scrolled', window.scrollY > 8); };
+  var onScroll = function(){ if (header) header.classList.toggle('scrolled', window.scrollY > 60); };
   onScroll();
   window.addEventListener('scroll', onScroll, {passive:true});
 
@@ -1335,5 +1548,132 @@ button{font-family:inherit}
   wireWeb3Form('partnerForm', 'partnerStatus', 'partnerAgain', 'partnerError', 'p-company', '제안서 접수 보내기');
 })();
 </script>
+<script>
+(function(){
+  var video = document.getElementById('heroVideo');
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  var saveData = !!(conn && conn.saveData);
+  var allowVideo = !reduce && !saveData;
+  var userPaused = false;
+
+  function playVideo(){
+    if (!video || !allowVideo || userPaused) return;
+    try { var p = video.play(); if (p && p.catch) p.catch(function(){}); } catch(e) {}
+  }
+  function pauseVideo(){ if (video) { try { video.pause(); } catch(e) {} } }
+
+  if (video) {
+    var src = video.querySelector('source[data-src]');
+    if (allowVideo && src) {
+      var url = src.getAttribute('data-src');
+      if (url && !src.getAttribute('src')) { src.setAttribute('src', url); video.load(); }
+      playVideo();
+      video.addEventListener('canplay', playVideo, {once:true});
+      document.addEventListener('visibilitychange', function(){
+        if (document.hidden) pauseVideo(); else playVideo();
+      });
+    } else {
+      /* 모션 줄이기·데이터 절약: 영상 주소를 넣지 않고 포스터만 표시 */
+      video.removeAttribute('autoplay');
+      pauseVideo();
+    }
+  }
+
+  /* 헤더: 히어로 위 투명 → 스크롤(scrollY > 60) 시 다크 네이비 글래스 */
+  var header = document.getElementById('siteHeader');
+  var mbar = document.querySelector('.mbar');
+  var hero = document.querySelector('.hero');
+  var onScroll = function(){
+    if (header) header.classList.toggle('scrolled', window.scrollY > 60);
+    if (mbar && hero) {
+      /* 모바일 하단 고정 바: 히어로에서는 숨겨 100svh 히어로와 겹치지 않게 */
+      var showBar = window.scrollY > Math.min(hero.offsetHeight * 0.55, window.innerHeight * 0.6);
+      mbar.classList.toggle('is-hidden-hero', !showBar);
+    }
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  var slider = document.getElementById('heroSlider');
+  if (!slider) return;
+  var slides = Array.prototype.slice.call(slider.querySelectorAll('.hero-slide'));
+  var tabs = Array.prototype.slice.call(slider.querySelectorAll('.hero-tab'));
+  var countEl = document.getElementById('heroCount');
+  var pauseBtn = document.getElementById('heroPause');
+  if (!slides.length || slides.length !== tabs.length) return;
+  var current = -1;
+  var paused = reduce;
+
+  function pad(n){ return (n < 9 ? '0' : '') + (n + 1); }
+
+  function show(i){
+    var next = (i + slides.length) % slides.length;
+    if (next === current) {
+      var curDot = tabs[current].querySelector('.ht-dot i');
+      if (curDot && !reduce) { curDot.style.animation = 'none'; void curDot.offsetWidth; curDot.style.animation = ''; }
+      return;
+    }
+    tabs.forEach(function(t){ t.classList.remove('is-active'); t.setAttribute('aria-selected','false'); t.tabIndex = -1; });
+    slides.forEach(function(s){ s.classList.remove('is-active'); });
+    void slider.offsetWidth; /* 진행 pill 애니메이션 재시작 */
+    current = next;
+    tabs[current].classList.add('is-active');
+    tabs[current].setAttribute('aria-selected','true');
+    tabs[current].tabIndex = 0;
+    slides[current].classList.add('is-active');
+    if (countEl) countEl.innerHTML = '<b>' + pad(current) + '</b> // ' + pad(slides.length - 1);
+  }
+
+  tabs.forEach(function(tab, k){
+    var dot = tab.querySelector('.ht-dot i');
+    if (dot) {
+      dot.addEventListener('animationend', function(e){
+        if (e.animationName !== 'heroPill') return;
+        if (paused) return;
+        if (!tab.classList.contains('is-active')) return;
+        show(current + 1);
+      });
+    }
+    tab.addEventListener('click', function(){ show(k); });
+    tab.addEventListener('keydown', function(e){
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      var n = (k + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+      tabs[n].focus();
+      show(n);
+    });
+  });
+
+  function syncPause(){
+    slider.classList.toggle('is-paused', paused);
+    if (pauseBtn) {
+      pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      pauseBtn.setAttribute('aria-label', paused ? '슬라이드와 배경 영상 다시 재생' : '슬라이드와 배경 영상 일시정지');
+    }
+    if (paused) { userPaused = true; pauseVideo(); }
+    else { userPaused = false; playVideo(); }
+  }
+
+  if (pauseBtn) {
+    pauseBtn.addEventListener('click', function(){
+      paused = !paused;
+      syncPause();
+    });
+  }
+
+  if (reduce) {
+    if (pauseBtn) {
+      pauseBtn.setAttribute('aria-pressed', 'true');
+      pauseBtn.setAttribute('aria-label', '슬라이드 자동 전환 꺼짐 · 다시 재생');
+    }
+  }
+
+  show(0);
+  if (paused) slider.classList.add('is-paused');
+})();
+</script>
+
+
 </body>
 </html>
