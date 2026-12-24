@@ -323,8 +323,6 @@ button{font-family:inherit}
 .hero-pause[aria-pressed="true"] .ic-play{display:block}
 
 @media (prefers-reduced-motion: reduce){
-  .hero-bg{background:#04070E url('assets/hero-poster-v3.jpg') center/cover no-repeat}
-  .hero-video{display:none}
   .hero-slide{transition:none}
   .hero-tab.is-active .ht-dot i{animation:none;transform:scaleX(1)}
   .hero-tab:not(.is-active) .ht-dot i{animation:none;transform:scaleX(0)}
@@ -800,8 +798,8 @@ button{font-family:inherit}
   <!-- HERO v3 (시네마틱 라이브 영상 · 실제 CCTV 클로즈업 + 감지·추적·모자이크 연출을 영상에 직접 합성) -->
   <section class="hero" aria-labelledby="heroTitle">
     <div class="hero-bg" aria-hidden="true">
-      <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster-v3.jpg" tabindex="-1">
-        <source data-src="assets/hero-bg-v3.mp4" type="video/mp4">
+      <video class="hero-video" id="heroVideo" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/hero-poster-v3.jpg" tabindex="-1">
+        <source src="assets/hero-bg-v3.mp4" type="video/mp4">
       </video>
       <span class="hero-cut-fade"></span>
       <span class="hero-veil"></span>
@@ -1559,14 +1557,16 @@ button{font-family:inherit}
 (function(){
   var video = document.getElementById('heroVideo');
   var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-  var saveData = !!(conn && conn.saveData);
-  var allowVideo = !reduce && !saveData;
+  /* 2026-12-24 사용자 확정: 모션 줄이기·데이터 절약 설정과 무관하게 배경 영상은 항상 자동 재생(사용자가 || 로 멈춘 경우만 예외) */
+  var allowVideo = true;
   var userPaused = false;
 
   function playVideo(){
     if (!video || !allowVideo || userPaused) return;
-    try { var p = video.play(); if (p && p.catch) p.catch(function(){}); } catch(e) {}
+    try {
+      video.muted = true; video.defaultMuted = true; video.setAttribute('muted','');
+      var p = video.play(); if (p && p.catch) p.catch(function(){});
+    } catch(e) {}
   }
   function pauseVideo(){ if (video) { try { video.pause(); } catch(e) {} } }
 
@@ -1580,20 +1580,16 @@ button{font-family:inherit}
   }
   if (video) {
     ['timeupdate','seeked','play','loadeddata'].forEach(function(ev){ video.addEventListener(ev, syncCut); });
-    var src = video.querySelector('source[data-src]');
-    if (allowVideo && src) {
-      var url = src.getAttribute('data-src');
-      if (url && !src.getAttribute('src')) { src.setAttribute('src', url); video.load(); }
-      playVideo();
-      video.addEventListener('canplay', playVideo, {once:true});
-      document.addEventListener('visibilitychange', function(){
-        if (document.hidden) pauseVideo(); else playVideo();
-      });
-    } else {
-      /* 모션 줄이기·데이터 절약: 영상 주소를 넣지 않고 포스터만 표시 */
-      video.removeAttribute('autoplay');
-      pauseVideo();
-    }
+    video.muted = true; video.defaultMuted = true; video.setAttribute('muted','');
+    playVideo();
+    video.addEventListener('canplay', playVideo, {once:true});
+    document.addEventListener('visibilitychange', function(){
+      if (document.hidden) pauseVideo(); else playVideo();
+    });
+    /* 안드로이드 WebView·커스텀탭 등 엄격한 자동재생 차단 환경 대비: 첫 터치·클릭 때 한 번 더 재생 시도 */
+    var unlock = function(){ if (video.paused && !userPaused) playVideo(); };
+    document.addEventListener('touchstart', unlock, {once:true, passive:true});
+    document.addEventListener('click', unlock, {once:true, passive:true});
   }
 
   /* 헤더: 히어로 위 투명 → 스크롤(scrollY > 60) 시 다크 네이비 글래스 */
