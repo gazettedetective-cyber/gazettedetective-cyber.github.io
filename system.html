@@ -288,9 +288,7 @@ button{font-family:inherit}
 .hero-tab:hover .ht-dot{background:rgba(255,255,255,.6)}
 .hero-tab.is-active .ht-dot{width:36px;background:rgba(96,165,250,.28)}
 .hero-tab .ht-dot i{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:999px;background:linear-gradient(90deg,#60A5FA,#93C5FD);transform:scaleX(0);transform-origin:left}
-.hero-tab.is-active .ht-dot i{animation:heroPill 4.8s linear forwards}
-@keyframes heroPill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.hero-slider.is-paused .hero-tab.is-active .ht-dot i{animation-play-state:paused}
+.hero-tab.is-active .ht-dot i{transform:scaleX(1)} /* 2026-12-25: 진행 채움은 CSS 애니메이션 대신 JS가 영상 시간에 맞춰 transform:scaleX()로 직접 제어 */
 .hero-tab:focus-visible{outline:2px solid #93C5FD;outline-offset:5px;border-radius:4px}
 
 .hero-actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:clamp(24px,3vw,34px)}
@@ -324,8 +322,6 @@ button{font-family:inherit}
 
 @media (prefers-reduced-motion: reduce){
   .hero-slide{transition:none}
-  .hero-tab.is-active .ht-dot i{animation:none;transform:scaleX(1)}
-  .hero-tab:not(.is-active) .ht-dot i{animation:none;transform:scaleX(0)}
 }
 
 .media-note{margin:14px 0 0;padding:12px 14px;border-left:2px solid #60A5FA;border-radius:0 8px 8px 0;background:rgba(13,36,72,.55);font-size:.88rem;line-height:1.65;color:rgba(226,232,240,.86)}
@@ -925,10 +921,10 @@ button{font-family:inherit}
         </li>
         <li class="story-card">
           <div class="sc-top">
-            <span class="sc-no">02</span><span class="sc-sep" aria-hidden="true">·</span><span class="sc-tag">요양원</span>
+            <span class="sc-no">02</span><span class="sc-sep" aria-hidden="true">·</span><span class="sc-tag">병원 · 요양병원 · 요양원</span>
           </div>
           <p class="sc-scene">어르신이 오가는 복도·출입구. 이동 중 주의가 필요한 상황이 걱정되고, 다른 어르신·보호자 개인정보도 함께 챙겨야 합니다.</p>
-          <p class="sc-guide"><span class="sc-arrow" aria-hidden="true">→</span><span>이동 동선과 출입 구역을 확인하고, 얼굴 가림과 넘어짐 감지 알림(보조 기능) 선택지를 안내합니다.</span></p>
+          <p class="sc-guide"><span class="sc-arrow" aria-hidden="true">→</span><span>이동 동선과 출입 구역을 확인하고, 얼굴 가림과 넘어짐 감지 알림(보조 기능) 선택지를 안내합니다. 시설 유형별 기준에 맞춰 구분해 안내합니다.</span></p>
         </li>
         <li class="story-card">
           <div class="sc-top">
@@ -939,14 +935,14 @@ button{font-family:inherit}
         </li>
         <li class="story-card">
           <div class="sc-top">
-            <span class="sc-no">04</span><span class="sc-sep" aria-hidden="true">·</span><span class="sc-tag">정원·담장·출입구</span>
+            <span class="sc-no">04</span><span class="sc-sep" aria-hidden="true">·</span><span class="sc-tag">보안·출입관리 시설</span>
           </div>
           <p class="sc-scene">넓은 부지, 밤에 더 까다로운 경계. 조경·담장·출입문이 넓은 공간은 카메라 수만 늘려서는 남는 구역이 생깁니다.</p>
           <p class="sc-guide"><span class="sc-arrow" aria-hidden="true">→</span><span>역광·나무·담장 가림을 확인하고, 꼭 필요한 지점 중심으로 경계선·동선 각도를 검토합니다.</span></p>
         </li>
         <li class="story-card">
           <div class="sc-top">
-            <span class="sc-no">05</span><span class="sc-sep" aria-hidden="true">·</span><span class="sc-tag">산후조리원</span>
+            <span class="sc-no">05</span><span class="sc-sep" aria-hidden="true">·</span><span class="sc-tag">산후조리원 · 병원</span>
           </div>
           <p class="sc-scene">산모·아기·보호자가 머무는 공간. 면회·출입 동선과 영상 확인 요청이 민감하고, 다른 아기와 가족 화면이 함께 보이지 않게 해야 합니다.</p>
           <p class="sc-guide"><span class="sc-arrow" aria-hidden="true">→</span><span>공간별 열람·반출 기준과 가림 처리 방안을 상담 때 먼저 정리합니다.</span></p>
@@ -1622,45 +1618,83 @@ button{font-family:inherit}
   var pauseBtn = document.getElementById('heroPause');
   if (!slides.length || slides.length !== tabs.length) return;
   var current = -1;
-  var paused = reduce;
+  var paused = false; /* 2026-12-25: prefers-reduced-motion이어도 슬라이드 정지 없음 — 배경 영상 컷에 맞춰 항상 동기화 */
+
+  /* 2026-12-25: 슬라이드·점 표시(pill)·카운터를 배경 영상(hero-bg-v3-2.mp4) 컷과 1:1 동기화
+     실측 전환(xfade): 컷1 0~4.00 → 전환 4.00~4.45 → 컷2 ~8.30 → 전환 8.30~8.75 → 컷3 ~12.05 → 전환 12.05~12.50 → 컷4 12.50~끝(15.67)
+     슬라이드는 전환 중간점(4.2 / 8.5 / 12.3)에서 넘어가고, 진행 pill 채움도 영상 시간에 비례시킨다 */
+  var CUT_BOUNDS = [4.2, 8.5, 12.3];
+  var CUT_STARTS = [0, 4.25, 8.55, 12.35];
 
   function pad(n){ return (n < 9 ? '0' : '') + (n + 1); }
 
+  function slideAt(t){
+    var i = 0;
+    for (var k = 0; k < CUT_BOUNDS.length; k++) { if (t >= CUT_BOUNDS[k]) i = k + 1; }
+    return Math.min(i, slides.length - 1);
+  }
+  function cutStartOf(idx){ return idx === 0 ? 0 : (CUT_BOUNDS[idx - 1] || 0); }
+  function cutEndOf(idx){
+    if (idx < CUT_BOUNDS.length) return CUT_BOUNDS[idx];
+    var d = video && isFinite(video.duration) && video.duration > 0 ? video.duration : 15.67;
+    return d;
+  }
+  function pillProgress(idx, t){
+    var s = cutStartOf(idx), e = cutEndOf(idx);
+    if (e <= s) return 1;
+    return Math.max(0, Math.min(1, (t - s) / (e - s)));
+  }
+
+  var lastPillIdx = -1, lastPillVal = -1;
+  function setPill(idx, p){
+    var v = Math.round(p * 1000) / 1000;
+    if (idx === lastPillIdx && v === lastPillVal) return;
+    lastPillIdx = idx; lastPillVal = v;
+    tabs.forEach(function(tab, k){
+      var i = tab.querySelector('.ht-dot i');
+      if (i) i.style.transform = 'scaleX(' + (k === idx ? v : 0) + ')';
+    });
+  }
+
   function show(i){
     var next = (i + slides.length) % slides.length;
-    if (next === current) {
-      var curDot = tabs[current].querySelector('.ht-dot i');
-      if (curDot && !reduce) { curDot.style.animation = 'none'; void curDot.offsetWidth; curDot.style.animation = ''; }
-      return;
-    }
+    if (next === current) return current;
     tabs.forEach(function(t){ t.classList.remove('is-active'); t.setAttribute('aria-selected','false'); t.tabIndex = -1; });
     slides.forEach(function(s){ s.classList.remove('is-active'); });
-    void slider.offsetWidth; /* 진행 pill 애니메이션 재시작 */
     current = next;
     tabs[current].classList.add('is-active');
     tabs[current].setAttribute('aria-selected','true');
     tabs[current].tabIndex = 0;
     slides[current].classList.add('is-active');
     if (countEl) countEl.innerHTML = '<b>' + pad(current) + '</b> // ' + pad(slides.length - 1);
+    return current;
+  }
+
+  function syncFromTime(t){
+    var tt = t || 0;
+    var idx = show(slideAt(tt));
+    setPill(idx, pillProgress(idx, tt));
+  }
+
+  var fallbackActive = false;
+  var fallbackAt = 0;
+  function seekToSlide(k){
+    var kk = Math.max(0, Math.min(k, CUT_STARTS.length - 1));
+    if (video) { try { video.currentTime = CUT_STARTS[kk]; } catch(e) {} }
+    fallbackActive = false;
+    show(kk);
+    setPill(kk, 0);
+    playVideo(); /* 사용자 일시정지(userPaused) 상태면 playVideo가 그대로 멈춤 유지 */
   }
 
   tabs.forEach(function(tab, k){
-    var dot = tab.querySelector('.ht-dot i');
-    if (dot) {
-      dot.addEventListener('animationend', function(e){
-        if (e.animationName !== 'heroPill') return;
-        if (paused) return;
-        if (!tab.classList.contains('is-active')) return;
-        show(current + 1);
-      });
-    }
-    tab.addEventListener('click', function(){ show(k); });
+    tab.addEventListener('click', function(){ seekToSlide(k); });
     tab.addEventListener('keydown', function(e){
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
       e.preventDefault();
       var n = (k + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
       tabs[n].focus();
-      show(n);
+      seekToSlide(n);
     });
   });
 
@@ -1681,15 +1715,43 @@ button{font-family:inherit}
     });
   }
 
-  if (reduce) {
-    if (pauseBtn) {
-      pauseBtn.setAttribute('aria-pressed', 'true');
-      pauseBtn.setAttribute('aria-label', '슬라이드 자동 전환 꺼짐 · 다시 재생');
-    }
+  /* 영상 시간 → 슬라이드 (requestAnimationFrame 매 프레임 + seeked/timeupdate 보조) */
+  if (video) {
+    ['timeupdate','seeked','play','playing','loadeddata','canplay','durationchange'].forEach(function(ev){
+      video.addEventListener(ev, function(){ if (!fallbackActive) syncFromTime(video.currentTime); });
+    });
+    var frame = function(){
+      if (!fallbackActive && video && !video.seeking) syncFromTime(video.currentTime);
+      if (window.requestAnimationFrame) window.requestAnimationFrame(frame);
+    };
+    if (window.requestAnimationFrame) window.requestAnimationFrame(frame);
+    else setInterval(function(){ if (!fallbackActive) syncFromTime(video.currentTime); }, 200);
+
+    /* 자동재생이 끝내 막힌 환경 대비: 영상이 2.5초 이상 멈춰 있으면 4.8초 간격으로 슬라이드만이라도 넘김 */
+    var lastT = video.currentTime, stillMs = 0;
+    setInterval(function(){
+      if (paused || userPaused) { stillMs = 0; return; }
+      var moving = !video.paused && !video.ended && video.currentTime !== lastT;
+      lastT = video.currentTime;
+      if (moving || video.seeking) { stillMs = 0; if (fallbackActive) { fallbackActive = false; syncFromTime(video.currentTime); } return; }
+      stillMs += 500;
+      if (stillMs < 2500) return;
+      if (!fallbackActive) { fallbackActive = true; fallbackAt = Date.now(); }
+      if (Date.now() - fallbackAt >= 4800) { fallbackAt = Date.now(); var n = show(current + 1); setPill(n, 0); }
+    }, 500);
+  } else {
+    /* 영상 요소가 없을 때: 4.8초 간격 자동 전환 */
+    var autoIdx = 0, autoAt = Date.now();
+    setInterval(function(){
+      if (paused) return;
+      var p = (Date.now() - autoAt) / 4800;
+      if (p >= 1) { autoAt = Date.now(); autoIdx = show(autoIdx + 1); p = 0; }
+      setPill(autoIdx, p);
+    }, 100);
   }
 
-  show(0);
-  if (paused) slider.classList.add('is-paused');
+  syncPause();
+  syncFromTime(video ? video.currentTime : 0);
 })();
 </script>
 
