@@ -78,7 +78,9 @@
 }
 </script>
 
-<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="icon" type="image/svg+xml" href="assets/my-favicon.svg">
+<link rel="icon" type="image/png" sizes="180x180" href="assets/my-favicon.png">
+<link rel="apple-touch-icon" href="assets/my-favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -153,7 +155,7 @@ button{font-family:inherit}
 .brand{display:flex;align-items:center;gap:10px;flex:0 1 auto;min-width:0}
 .brand-home{display:flex;align-items:center;flex:0 0 auto}
 .brand-crumb a.bs{color:inherit;text-decoration:none;flex:0 0 auto}
-.brand img{width:26px;height:auto;flex:0 0 auto;filter:drop-shadow(0 1px 6px rgba(0,0,0,.35))}
+.brand .brand-my{width:40px;height:auto;flex:0 0 auto;filter:drop-shadow(0 1px 6px rgba(0,0,0,.35))}
 .brand-text{display:flex;flex-direction:column;line-height:1.15;min-width:0;overflow:hidden}
 .brand-crumb{display:flex;align-items:baseline;gap:6px;white-space:nowrap;min-width:0;overflow:hidden}
 .brand-crumb .bp{font-weight:700;font-size:0.78rem;letter-spacing:-.01em;color:rgba(255,255,255,.66);transition:color .2s;min-width:0;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
@@ -587,6 +589,43 @@ button{font-family:inherit}
 .form-status .fs-again{margin-top:16px;background:#fff;border:1px solid #CBD5E1;color:var(--slate);font-size:0.84rem;padding:11px 18px;border-radius:8px;cursor:pointer}
 .form-status .fs-again:hover{border-color:var(--blue-2);color:var(--blue-2)}
 
+/* ---------- CI (#ci · deep navy) ---------- */
+.bi-section{position:relative;background:linear-gradient(180deg,#0D2448 0%,#081A33 100%);color:#fff;padding:clamp(54px,7vw,92px) 0 clamp(46px,6vw,76px);border-top:1px solid rgba(147,197,253,.12);scroll-margin-top:calc(var(--header-h) + 8px)}
+.bi-eyebrow{font-size:0.72rem;font-weight:700;letter-spacing:.16em;color:#93C5FD;text-transform:uppercase}
+.bi-title{margin-top:12px;font-size:clamp(1.5rem,2.8vw,2.05rem);font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.3}
+.bi-slogan{margin-top:14px;padding-left:14px;border-left:2px solid #60A5FA;font-size:clamp(1.02rem,1.6vw,1.2rem);font-weight:700;color:#EAF2FF;letter-spacing:-.01em;line-height:1.5}
+.bi-lede{margin-top:12px;max-width:740px;font-size:0.95rem;line-height:1.85;color:#C7D2E4;font-weight:400}
+.bi-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:clamp(24px,3vw,34px)}
+.bi-card{margin:0;border-radius:12px;padding:clamp(20px,2.6vw,30px);display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.bi-card .bi-label{font-size:0.72rem;font-weight:700;letter-spacing:.16em}
+.bi-card img{width:min(72%,280px);height:auto;margin:clamp(18px,3vw,30px) auto clamp(6px,1.4vw,12px);display:block}
+.bi-card--light{background:#F8FAFC;border:1px solid #E2E8F0}
+.bi-card--light .bi-label{color:#64748B}
+.bi-card--navy{background:#0D2448;border:1px solid rgba(147,197,253,.30)}
+.bi-card--navy .bi-label{color:#93C5FD}
+.bi-chips{list-style:none;margin:clamp(18px,2.4vw,26px) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 12px}
+.bi-chips li{display:inline-flex;align-items:center;gap:9px;padding:9px 14px;border:1px solid rgba(147,197,253,.22);border-radius:999px;background:rgba(255,255,255,.04);font-size:0.8rem;font-weight:600;color:#C7D2E4;letter-spacing:.01em;max-width:100%}
+.bi-chip-txt{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:2px 7px;min-width:0}
+.bi-chip-txt b{font-weight:700;color:#EAF2FF;white-space:nowrap}
+.bi-chip-txt em{font-style:normal;font-weight:500;color:#93A9C9;font-size:0.76rem}
+.bi-chip-dot{width:12px;height:12px;border-radius:50%;flex:0 0 auto;border:1px solid rgba(255,255,255,.4)}
+
+/* ---------- policy modal (개인정보처리방침 · 이용약관) ---------- */
+dialog.policy-modal{border:1px solid rgba(147,197,253,.28);background:#0B1E3A;color:#DCE5F2;max-width:760px;width:calc(100% - 32px);max-height:86vh;padding:0;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+dialog.policy-modal::backdrop{background:rgba(3,7,16,.78);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.pm-head{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;background:#0B1E3A;border-bottom:1px solid rgba(147,197,253,.18)}
+.pm-head h2{font-size:1.12rem;font-weight:800;color:#fff;letter-spacing:-.01em}
+.pm-close{background:none;border:1px solid rgba(147,197,253,.35);color:#93C5FD;width:34px;height:34px;border-radius:8px;cursor:pointer;font-size:0.9375rem;line-height:1;display:grid;place-items:center}
+.pm-close:hover{background:rgba(147,197,253,.12);color:#fff}
+.pm-body{padding:24px;overflow-y:auto;max-height:calc(86vh - 76px)}
+.pm-body p,.pm-body li{font-size:0.88rem;line-height:1.9;color:#C7D2E4;font-weight:400}
+.pm-body h3{font-size:0.92rem;font-weight:700;color:#93C5FD;margin:22px 0 8px}
+.pm-body h3:first-child{margin-top:0}
+.pm-body ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:5px}
+.pm-body li{position:relative;padding-left:12px}
+.pm-body li::before{content:"·";position:absolute;left:2px;color:#60A5FA}
+.pm-body .updated{margin-top:24px;font-size:0.78rem;color:#7E93B5}
+
 /* ---------- footer (#0A0C10 dark) ---------- */
 .site-footer{background:#0A0C10;color:#9CA3AF;padding:clamp(48px,6vw,76px) 0 30px;border-top:1px solid rgba(255,255,255,.06)}
 .foot-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(26px,4vw,54px);align-items:start}
@@ -634,6 +673,10 @@ button{font-family:inherit}
 .to-top:hover{background:#343842;transform:translateY(-2px)}
 .to-top svg{width:19px;height:19px}
 .foot-bottom{margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.07);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;font-size:0.8rem;color:#6B7280}
+.foot-policy{display:inline-flex;align-items:center;gap:8px}
+.foot-policy button{background:none;border:0;padding:0;font:inherit;font-size:0.8rem;color:#9CA3AF;cursor:pointer;transition:color .2s}
+.foot-policy button:hover{color:#fff}
+.foot-sep{color:#4B5563}
 
 /* ---------- mobile sticky bar ---------- */
 .mbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:90;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:9px 12px calc(9px + env(safe-area-inset-bottom));gap:8px;box-shadow:0 -6px 20px rgba(15,23,42,.08)}
@@ -710,11 +753,15 @@ button{font-family:inherit}
   .foot-info div{grid-template-columns:68px minmax(0,1fr);gap:10px}
   .mbar{display:flex}
 }
+@media (max-width:720px){
+  .bi-cards{grid-template-columns:1fr;gap:14px}
+  .bi-card img{width:min(72%,250px)}
+}
 @media (max-width:420px){
   .site-header .wrap{padding-left:14px;padding-right:14px}
   .header-inner{gap:8px}
   .brand{gap:7px}
-  .brand img{width:22px}
+  .brand .brand-my{width:30px}
   .brand-text{line-height:1.12}
   .brand-crumb{gap:3px}
   .brand-crumb .bp{font-size:0.75rem;letter-spacing:-.03em}
@@ -787,7 +834,7 @@ button{font-family:inherit}
 <header class="site-header" id="siteHeader">
   <div class="wrap header-inner">
     <div class="brand">
-      <a class="brand-home" href="#top" aria-label="무영시스템 상단으로"><img src="assets/logo-system-mark.png" alt="" width="26" height="32"></a>
+      <a class="brand-home" href="#top" aria-label="무영시스템 상단으로"><img class="brand-my" src="assets/my-symbol-white.png" alt="" width="40" height="15"></a>
       <span class="brand-text">
         <span class="brand-crumb"><a class="bp" href="https://muyoung.co.kr/">무영인텔리전스</a><span class="bsep" aria-hidden="true">&gt;</span><a class="bs" href="#top"><strong>무영시스템</strong></a></span>
         <em>CCTV·출입통제 설계·연결</em>
@@ -1260,7 +1307,7 @@ button{font-family:inherit}
               <input id="s-agree" name="개인정보 수집·이용 동의" type="checkbox" value="동의함" required>
               <label for="s-agree">
                 <b>개인정보 수집·이용에 동의합니다.</b><span class="req">*</span>
-                <span class="consent-detail">연락처와 문의 내용은 상담 회신 목적으로만 쓰고, 상담 종료 후 3개월 안에 파기합니다. <a href="https://muyoung.co.kr/#privacy" target="_blank" rel="noopener">개인정보처리방침</a></span>
+                <span class="consent-detail">연락처와 문의 내용은 상담 회신 목적으로만 쓰고, 상담 종료 후 3개월 안에 파기합니다. <a href="#privacy" data-open-policy="privacy">개인정보처리방침</a></span>
               </label>
             </div>
 
@@ -1362,6 +1409,31 @@ button{font-family:inherit}
     </div>
   </section>
   -->
+
+  <!-- CI · BRAND IDENTITY (푸터 바로 위) -->
+  <section class="bi-section" id="ci" aria-labelledby="ciTitle">
+    <div class="wrap">
+      <p class="bi-eyebrow">— BRAND IDENTITY · CI 소개</p>
+      <h2 class="bi-title" id="ciTitle">무영(MUYOUNG) 심볼마크</h2>
+      <p class="bi-slogan">보이지 않는 틈까지, 정직한 시야 기준.</p>
+      <p class="bi-lede">무영(無影)의 심볼마크는 보이지 않는 곳의 사실을 드러낸다는 사명 MUYOUNG의 이니셜 M과 Y를 가로형 흐름으로 연결한 워드마크입니다. M과 Y 사이의 사선 컷과 Y 우상단의 포인트 컬러는 현장의 빛줄기와 AI 영상 신호의 정확한 초점을 상징합니다.</p>
+      <div class="bi-cards">
+        <figure class="bi-card bi-card--light">
+          <figcaption class="bi-label">SYMBOL</figcaption>
+          <img src="assets/my-symbol-blue.png" alt="무영 MUYOUNG 심볼마크 — 로열 블루" width="1460" height="560" loading="lazy">
+        </figure>
+        <figure class="bi-card bi-card--navy">
+          <figcaption class="bi-label">REVERSED</figcaption>
+          <img src="assets/my-symbol-white.png" alt="무영 MUYOUNG 심볼마크 — 화이트 반전" width="1460" height="560" loading="lazy">
+        </figure>
+      </div>
+      <ul class="bi-chips">
+        <li><span class="bi-chip-dot" style="background:#0047BA"></span><span class="bi-chip-txt"><b>Royal Blue #0047BA</b><em>(신뢰 · 기술력)</em></span></li>
+        <li><span class="bi-chip-dot" style="background:#0D2448"></span><span class="bi-chip-txt"><b>Deep Navy #0D2448</b><em>(보안성 · 절제)</em></span></li>
+        <li><span class="bi-chip-dot" style="background:#60A5FA"></span><span class="bi-chip-txt"><b>Sky Blue #60A5FA</b><em>(AI 초점 · 신호)</em></span></li>
+      </ul>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
@@ -1398,6 +1470,7 @@ button{font-family:inherit}
       <a href="#services">동선·각도 설계</a>
       <a href="#concerns">현장 고민</a>
       <a href="#consult">상담 신청</a>
+      <a href="#ci">CI 소개</a>
       <a href="https://muyoung.co.kr/" target="_blank" rel="noopener">무영인텔리전스</a>
     </nav>
 
@@ -1421,10 +1494,125 @@ button{font-family:inherit}
 
     <div class="foot-bottom">
       <span>© 2026 무영시스템. All rights reserved.</span>
+      <span class="foot-policy">
+        <button type="button" data-open-policy="privacy">개인정보처리방침</button>
+        <span class="foot-sep" aria-hidden="true">·</span>
+        <button type="button" data-open-policy="terms">이용약관</button>
+      </span>
       <span>무영인텔리전스 · 무영시스템</span>
     </div>
   </div>
 </footer>
+
+<!-- POLICY MODALS (개인정보처리방침 · 이용약관) -->
+<dialog class="policy-modal" id="privacy" aria-labelledby="privacyTitle">
+  <div class="pm-head">
+    <h2 id="privacyTitle">개인정보처리방침</h2>
+    <button class="pm-close" type="button" data-close-policy aria-label="닫기">✕</button>
+  </div>
+  <div class="pm-body">
+    <p>무영인텔리전스(이하 "사무소")는 무영인텔리전스 상담과 무영시스템 설치 상담, 의뢰 진행에 필요한 최소한의 개인정보만 수집하며, 아래와 같이 처리합니다.</p>
+
+    <h3>1. 수집하는 개인정보 항목과 방법</h3>
+    <ul>
+      <li>무영인텔리전스 상담 신청 시: 성함 또는 닉네임(선택), 연락처, 상담 내용</li>
+      <li>무영시스템 설치 상담 신청 시: 요청 구분, 연락처, 공간 유형, CCTV 대수, 문의 내용</li>
+      <li>수집 방법: 홈페이지 상담 신청 폼(무영인텔리전스·무영시스템), 전화, 문자</li>
+      <li>위임계약 체결 시: 계약서에 기재된 위임인 정보(성명, 생년월일, 연락처, 주소)</li>
+    </ul>
+
+    <h3>2. 수집·이용 목적</h3>
+    <ul>
+      <li>상담 회신 및 확인 가능 범위 안내</li>
+      <li>위임계약의 체결·이행, 비용 정산, 보고서 인도</li>
+      <li>의뢰인과의 연락 및 진행 상황 보고</li>
+    </ul>
+
+    <h3>3. 보유 기간과 파기</h3>
+    <ul>
+      <li>상담만 진행된 경우: 상담 종료 후 3개월 이내 파기(무영시스템 설치 상담 문의 포함)</li>
+      <li>위임계약이 체결된 경우: 업무 종료 및 정산 완료 후 자료 인도·파기. 계약서와 정산 기록은 관계 법령이 정한 기간 동안 보관합니다.</li>
+      <li>파기 방법: 전자 파일은 복구할 수 없는 방식으로 삭제하고, 종이 문서는 분쇄합니다.</li>
+    </ul>
+
+    <h3>4. 제3자 제공</h3>
+    <p>원칙적으로 의뢰인의 개인정보를 제3자에게 제공하지 않습니다. 다만 법령에 따라 수사기관이나 법원이 적법한 절차로 요구하는 경우에는 그 범위에서 제공할 수 있습니다.</p>
+
+    <h3>5. 처리 위탁</h3>
+    <p>상담 폼 전송을 위해 Web3Forms(웹 폼 전달 서비스)를 이용하며, 입력하신 내용은 사무소의 메일함으로 전달됩니다. 그 밖의 처리는 위탁하지 않습니다.</p>
+
+    <h3>6. 정보주체의 권리</h3>
+    <p>언제든지 자신의 개인정보 열람·정정·삭제·처리 정지를 요구하실 수 있으며, 요청을 받으면 지체 없이 조치합니다.</p>
+
+    <h3>7. 동의를 거부할 권리</h3>
+    <p>개인정보 수집·이용 동의를 거부하실 수 있습니다. 다만 상담 회신에 필요한 최소 정보이므로, 동의하지 않으시면 폼을 통한 상담은 어렵고 전화 상담으로 안내드립니다.</p>
+
+    <h3>8. 민감정보</h3>
+    <p>사무소는 건강, 성생활 등 민감정보를 수집하지 않습니다. 상담 과정에서 해당 내용을 요구하지 않으며, 불필요한 사생활 정보는 기록하지 않습니다.</p>
+
+    <h3>9. 문의처</h3>
+    <p>개인정보 관련 문의: 무영인텔리전스 · 대표번호 0505-302-0112 · 직통 010-7486-7478 · 이메일 help@muyoung.co.kr</p>
+
+    <p class="updated">시행일 2026년 12월 21일</p>
+  </div>
+</dialog>
+
+<dialog class="policy-modal" id="terms" aria-labelledby="termsTitle">
+  <div class="pm-head">
+    <h2 id="termsTitle">이용약관</h2>
+    <button class="pm-close" type="button" data-close-policy aria-label="닫기">✕</button>
+  </div>
+  <div class="pm-body">
+    <h3>제1조 (목적)</h3>
+    <p>이 약관은 무영인텔리전스(이하 "운영자")가 운영하는 웹사이트(https://muyoung.co.kr, 이하 "사이트")에서 제공하는 정보와 상담 접수 서비스의 이용 조건 및 절차를 정하는 것을 목적으로 합니다.</p>
+
+    <h3>제2조 (서비스의 내용)</h3>
+    <ul>
+      <li>사이트는 무영인텔리전스의 탐정 업무 안내, 무영시스템의 CCTV·출입통제 사전 설계·상담 안내, 상담 접수 기능을 제공합니다.</li>
+      <li>사이트에 게시된 정보는 일반적인 안내를 위한 것으로, 개별 사건이나 현장 상황을 확인한 답변이나 법률 자문이 아닙니다.</li>
+      <li>운영자는 변호사가 아니며 법률상담이나 소송 대리를 하지 않습니다.</li>
+    </ul>
+
+    <h3>제3조 (상담 접수와 계약의 성립)</h3>
+    <ul>
+      <li>사이트의 상담 신청 폼, 전화, 문자 등으로 접수한 상담은 확인 가능 범위와 진행 절차를 안내하기 위한 것이며, 접수만으로 업무 위임이나 시공 계약이 성립하지 않습니다.</li>
+      <li>탐정 업무의 위임은 위임인과 수임인(무영인텔리전스)이 별도의 서면 또는 전자 위임계약서를 체결함으로써 성립합니다.</li>
+      <li>무영시스템은 CCTV·출입통제의 사전 설계·안내와 제휴 시공업체 연결을 담당합니다. 실제 계약·공급·설치·A/S는 고객과 제휴 시공업체가 별도의 서면 계약으로 진행하며, 무영시스템은 그 계약의 당사자가 아닙니다.</li>
+    </ul>
+
+    <h3>제4조 (이용자의 의무)</h3>
+    <ul>
+      <li>이용자는 상담 접수 시 본인의 정확한 연락처와 사실에 맞는 내용을 입력해야 합니다.</li>
+      <li>타인의 정보를 도용하거나 허위 정보를 입력해서는 안 됩니다.</li>
+      <li>사이트의 정보를 위법한 목적이나 타인의 권리를 침해하는 목적으로 이용해서는 안 됩니다.</li>
+    </ul>
+
+    <h3>제5조 (저작권)</h3>
+    <p>사이트에 게시된 글, 이미지, 디자인, 로고, 영상 등의 저작물은 운영자 또는 정당한 권리자에게 귀속됩니다. 권리자의 사전 동의 없이 복제·배포·수정하거나 상업적으로 이용할 수 없습니다.</p>
+
+    <h3>제6조 (면책)</h3>
+    <ul>
+      <li>사이트의 정보는 작성 시점의 기준으로 제공하며, 관계 법령이나 제휴 시공업체의 조건은 달라질 수 있습니다.</li>
+      <li>운영자는 천재지변, 통신 장애 등 합리적인 통제를 벗어난 사유로 상담 접수나 사이트 이용에 지연이 생긴 경우 책임을 지지 않습니다. 다만 운영자의 고의 또는 중대한 과실이 있는 경우에는 그러하지 아니합니다.</li>
+      <li>개별 탐정 사건과 시공에 관한 권리·의무는 별도로 체결한 서면·전자 위임계약서 또는 시공 계약서가 이 약관에 우선합니다.</li>
+      <li>사이트에 게시된 정보는 법률 자문을 대신하지 않습니다.</li>
+    </ul>
+
+    <h3>제7조 (개인정보)</h3>
+    <p>개인정보의 수집·이용과 파기에 관한 사항은 사이트에 게시한 개인정보처리방침에 따릅니다.</p>
+
+    <h3>제8조 (약관의 변경)</h3>
+    <p>운영자는 필요에 따라 이 약관을 변경할 수 있으며, 변경한 경우 시행일과 변경 내용을 사이트에 게시합니다.</p>
+
+    <h3>제9조 (준거법 및 관할법원)</h3>
+    <p>이 약관의 해석과 분쟁 처리에는 대한민국 법률을 적용하며, 분쟁이 소송으로 이어지는 경우에는 민사소송법에서 정한 관할법원에 제기합니다.</p>
+
+    <h3>제10조 (문의처)</h3>
+    <p>이 약관에 관한 문의는 아래로 연락하실 수 있습니다.<br>무영인텔리전스 · 대표번호 0505-302-0112 · 직통 010-7486-7478 · 이메일 : help@muyoung.co.kr</p>
+
+    <p class="updated">시행일 2026년 12월 25일</p>
+  </div>
+</dialog>
 
 <div class="mbar" aria-label="빠른 상담">
   <a class="m-call" href="tel:05053020112" aria-label="대표번호 0505-302-0112 전화 상담 · 직통 010-7486-7478" title="대표 0505-302-0112 · 직통 010-7486-7478">
@@ -1782,6 +1970,56 @@ button{font-family:inherit}
 
   syncPause();
   syncFromTime(video ? video.currentTime : 0);
+})();
+</script>
+
+<script>
+/* 개인정보처리방침 · 이용약관 모달 (system.html 자체 모달) */
+(function(){
+  var dlg = document.getElementById('privacy');
+  var tdlg = document.getElementById('terms');
+  var lastFocus = null;
+  var show = function (d) {
+    if (!d) return;
+    lastFocus = document.activeElement;
+    if (typeof d.showModal === 'function') { if (!d.open) d.showModal(); }
+    else { d.setAttribute('open', ''); }
+  };
+  var hide = function (d) {
+    if (!d) return;
+    if (d.close) d.close(); else d.removeAttribute('open');
+  };
+  document.querySelectorAll('[data-open-policy]').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      var which = btn.getAttribute('data-open-policy');
+      if (which === 'privacy') show(dlg);
+      else if (which === 'terms') show(tdlg);
+    });
+  });
+  [dlg, tdlg].forEach(function (d) {
+    if (!d) return;
+    d.querySelectorAll('[data-close-policy]').forEach(function (b) {
+      b.addEventListener('click', function () { hide(d); });
+    });
+    d.addEventListener('click', function (e) {
+      var r = d.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) hide(d);
+    });
+    d.addEventListener('close', function () {
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+      if (location.hash === '#privacy' || location.hash === '#terms') {
+        try { history.replaceState(null, '', location.pathname + location.search); }
+        catch (err) { location.hash = ''; }
+      }
+    });
+  });
+  var fromHash = function () {
+    if (location.hash === '#privacy') show(dlg);
+    else if (location.hash === '#terms') show(tdlg);
+  };
+  fromHash();
+  window.addEventListener('hashchange', fromHash);
 })();
 </script>
 
