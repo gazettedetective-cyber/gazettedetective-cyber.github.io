@@ -15,17 +15,17 @@
 <meta property="og:title" content="무영시스템 | CCTV·출입통제 동선·각도 설계 및 연결 — 무영인텔리전스">
 <meta property="og:description" content="광주·전남 상가·매장·건물의 CCTV·출입통제 동선·각도 사전 설계와 제휴 시공 파트너 연결. 사진 한 장으로 사전 상담 후 견적 안내. 대표 0505-302-0112 · 직통 010-7486-7478.">
 <meta property="og:url" content="https://muyoung.co.kr/system.html">
-<meta property="og:image" content="https://muyoung.co.kr/assets/og-system-brand.jpg">
+<meta property="og:image" content="https://muyoung.co.kr/assets/og-system-brand.jpg?v=20261225my">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="동선과 사각지대를 먼저 보는 CCTV·출입통제 설계 전문 무영시스템">
-<meta property="og:image:secure_url" content="https://muyoung.co.kr/assets/og-system-brand.jpg">
+<meta property="og:image:secure_url" content="https://muyoung.co.kr/assets/og-system-brand.jpg?v=20261225my">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="무영시스템 | CCTV·출입통제 동선·각도 설계 및 연결">
 <meta name="twitter:description" content="광주·전남 CCTV·출입통제 동선·각도 사전 설계 및 제휴 시공 파트너 연결. 사진 한 장으로 사전 상담.">
-<meta name="twitter:image" content="https://muyoung.co.kr/assets/og-system-brand.jpg">
+<meta name="twitter:image" content="https://muyoung.co.kr/assets/og-system-brand.jpg?v=20261225my">
 <meta name="twitter:image:alt" content="동선과 사각지대를 먼저 보는 CCTV·출입통제 설계 전문 무영시스템">
 
 <script type="application/ld+json">
@@ -635,7 +635,7 @@ dialog.policy-modal::backdrop{background:rgba(3,7,16,.78);-webkit-backdrop-filte
 .foot-crumb a:hover{color:#fff}
 .foot-brand{display:flex;align-items:center;gap:12px;margin-bottom:14px;min-width:0}
 .foot-brand > span{min-width:0}
-.foot-brand img{width:34px;height:auto}
+.foot-brand img{width:52px;height:auto}
 .foot-brand strong{display:block;font-size:clamp(1.3rem,2.1vw,1.55rem);font-weight:800;letter-spacing:-.02em;color:#F3F4F6;line-height:1.25}
 .foot-brand em{display:block;font-style:normal;font-size:0.75rem;font-weight:600;letter-spacing:.03em;color:#60A5FA;margin-top:3px;overflow-wrap:anywhere}
 .foot-slogan{font-size:0.95rem;font-weight:600;color:#D1D5DB;letter-spacing:-.01em;margin-top:14px}
@@ -775,6 +775,10 @@ dialog.policy-modal::backdrop{background:rgba(3,7,16,.78);-webkit-backdrop-filte
 @media (max-width:470px){
   .foot-info dd .fc-tel + .fc-tel{margin-left:0}
 }
+/* ---------- 본문 복사 방지 (입력칸·전화/메일 링크는 예외) ---------- */
+body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,option,[contenteditable],[contenteditable="true"],[data-allow-copy],a[href^="tel:"],a[href^="mailto:"]{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text;-webkit-touch-callout:default}
+img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
 </style>
 </head>
 <body>
@@ -1442,7 +1446,7 @@ dialog.policy-modal::backdrop{background:rgba(3,7,16,.78);-webkit-backdrop-filte
       <div>
         <div class="foot-crumb"><a href="https://muyoung.co.kr/" target="_blank" rel="noopener">무영인텔리전스</a><span aria-hidden="true">&gt;</span><span>무영시스템</span></div>
         <div class="foot-brand">
-          <img src="assets/logo-system-mark.png" alt="" width="34" height="42">
+          <img src="assets/my-symbol-white.png" alt="" width="52" height="20">
           <span>
             <strong>무영시스템</strong>
             <em>CCTV·출입통제 설계·연결</em>
@@ -2023,6 +2027,35 @@ dialog.policy-modal::backdrop{background:rgba(3,7,16,.78);-webkit-backdrop-filte
 })();
 </script>
 
+<script>
+/* ---------- 본문 복사 방지 (입력칸·전화/메일 링크·data-allow-copy 예외) ---------- */
+(function () {
+  var ALLOW = 'input, textarea, select, option, [contenteditable], [contenteditable="true"], [data-allow-copy], a[href^="tel:"], a[href^="mailto:"]';
+  var allow = function (el) {
+    try { return !!(el && el.closest && el.closest(ALLOW)); } catch (err) { return false; }
+  };
+  var selAllow = function () {
+    var s = window.getSelection && window.getSelection();
+    if (!s || !s.rangeCount) return false;
+    var n = s.getRangeAt(0).startContainer;
+    return allow(n && n.nodeType === 1 ? n : n && n.parentElement);
+  };
+  var stop = function (e) {
+    if (allow(e.target) || (e.type === 'copy' && selAllow())) return;
+    e.preventDefault();
+    return false;
+  };
+  ['contextmenu', 'copy', 'cut', 'dragstart', 'selectstart'].forEach(function (type) {
+    document.addEventListener(type, stop, true);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+    var k = (e.key || '').toLowerCase();
+    if (k === 'u' || k === 's') { e.preventDefault(); return; }
+    if (k === 'c' && !allow(e.target) && !selAllow()) { e.preventDefault(); }
+  }, true);
+})();
+</script>
 
 </body>
 </html>

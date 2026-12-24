@@ -114,10 +114,11 @@ body{
   -webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
   -webkit-touch-callout:none;
 }
-input,textarea,select,option,[contenteditable],[contenteditable="true"],a[href^="tel:"],a[href^="mailto:"]{
+input,textarea,select,option,[contenteditable],[contenteditable="true"],[data-allow-copy],a[href^="tel:"],a[href^="mailto:"]{
   -webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text;
   -webkit-touch-callout:default;
 }
+img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 h1,h2,h3,h4{margin:0;font-weight:400;line-height:1.35;letter-spacing:-.02em}
@@ -1207,6 +1208,7 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
 .split-card.is-sys::before{content:"";position:absolute;top:-10px;right:-10px;width:210px;height:150px;background:url('assets/cctv-dome-round.jpg') center/cover no-repeat;opacity:.14;filter:sepia(.55) saturate(.8) brightness(.9);mask-image:radial-gradient(ellipse at 75% 25%,#000 10%,transparent 72%);-webkit-mask-image:radial-gradient(ellipse at 75% 25%,#000 10%,transparent 72%);pointer-events:none}
 .split-head{display:flex;align-items:center;gap:12px}
 .split-head img{width:38px;height:46px;object-fit:contain;flex:0 0 auto}
+.split-head img.split-my{width:auto;height:22px}
 .split-kicker{font-size:0.75rem;color:var(--gold);letter-spacing:.02em;margin-bottom:2px}
 .split-card h2{font-size:1.32rem;font-weight:700;color:#F6F3EC;line-height:1.25;margin:0}
 .split-desc{font-size:0.94rem;color:#B8BDC8;line-height:1.5;margin:0}
@@ -1217,6 +1219,7 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
   .split-card{padding:16px 12px;gap:10px}
   .split-head{gap:8px}
   .split-head img{width:26px;height:32px}
+  .split-head img.split-my{width:auto;height:13px}
   .split-kicker{font-size:0.75rem}
   .split-card h2{font-size:0.98rem}
   .split-desc{font-size:0.78rem;line-height:1.4}
@@ -1392,7 +1395,7 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
         <div class="split-card is-sys">
           <div>
             <div class="split-head">
-              <img src="assets/logo-system-mark.png" alt="무영시스템 마크" width="38" height="46">
+              <img class="split-my" src="assets/my-symbol-white.png" alt="무영시스템 마크" width="57" height="22">
               <div>
                 <h2>무영시스템</h2>
               </div>
@@ -2549,23 +2552,29 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
 
   /* ---------- 본문 복사 방지 (입력칸·전화/메일 링크는 예외) ---------- */
   (function () {
-    var FIELD = 'input, textarea, select, option, [contenteditable], [contenteditable="true"], a[href^="tel:"], a[href^="mailto:"]';
+    var FIELD = 'input, textarea, select, option, [contenteditable], [contenteditable="true"], [data-allow-copy], a[href^="tel:"], a[href^="mailto:"]';
     var inField = function (el) {
       try { return !!(el && el.closest && el.closest(FIELD)); } catch (err) { return false; }
     };
+    var selInField = function () {
+      var s = window.getSelection && window.getSelection();
+      if (!s || !s.rangeCount) return false;
+      var n = s.getRangeAt(0).startContainer;
+      return inField(n && n.nodeType === 1 ? n : n && n.parentElement);
+    };
     var stop = function (e) {
-      if (inField(e.target)) return;
+      if (inField(e.target) || (e.type === 'copy' && selInField())) return;
       e.preventDefault();
       return false;
     };
-    ['contextmenu', 'copy', 'cut', 'selectstart'].forEach(function (type) {
+    ['contextmenu', 'copy', 'cut', 'dragstart', 'selectstart'].forEach(function (type) {
       document.addEventListener(type, stop, true);
     });
     document.addEventListener('keydown', function (e) {
       if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
       var k = (e.key || '').toLowerCase();
       if (k === 'u' || k === 's') { e.preventDefault(); return; }
-      if (k === 'c' && !inField(e.target)) { e.preventDefault(); }
+      if (k === 'c' && !inField(e.target) && !selInField()) { e.preventDefault(); }
     }, true);
   })();
 
