@@ -1210,24 +1210,33 @@ dialog.modal::backdrop{background:rgba(4,5,8,.92)}
 .split-divider{background:linear-gradient(180deg,transparent,rgba(212,218,227,.45),transparent);width:1px}
 .split-card{position:relative;padding:26px 28px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;overflow:hidden}
 .split-card.is-sys::before{content:"";position:absolute;top:-10px;right:-10px;width:210px;height:150px;background:url('assets/cctv-dome-round.webp') center/cover no-repeat;opacity:.14;filter:grayscale(1) brightness(.85);mask-image:radial-gradient(ellipse at 75% 25%,#000 10%,transparent 72%);-webkit-mask-image:radial-gradient(ellipse at 75% 25%,#000 10%,transparent 72%);pointer-events:none}
-.split-head{display:flex;align-items:center;gap:12px}
+.split-head{display:flex;align-items:center;gap:12px;min-height:46px}
+.split-head picture{display:flex;flex:0 0 auto}
+.split-head>div{min-width:0}
 .split-head img{width:38px;height:46px;object-fit:contain;flex:0 0 auto}
 .split-head img.split-my{width:auto;height:22px}
-.split-kicker{font-size:0.75rem;color:var(--gold);letter-spacing:.02em;margin-bottom:2px}
-.split-card h2{font-size:1.32rem;font-weight:700;color:#F4F6F9;line-height:1.25;margin:0}
-.split-desc{font-size:0.94rem;color:#B8BDC8;line-height:1.5;margin:0}
+.split-card h2{font-size:1.32rem;font-weight:700;color:#F4F6F9;line-height:1.25;margin:0;white-space:nowrap}
+.split-desc{font-size:0.94rem;color:#B8BDC8;line-height:1.5;margin:10px 0 0;white-space:nowrap}
 .split-cta{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-size:0.9rem;font-weight:600;color:var(--gold-2);padding:8px 14px;border-radius:8px;border:1px solid rgba(212,218,227,.32);background:rgba(212,218,227,.06);transition:background .2s,border-color .2s}
 .split-cta:hover{background:rgba(212,218,227,.14);border-color:rgba(212,218,227,.55)}
 @media (max-width:720px){
   .split-cards{padding:10px 0 16px}
   .split-card{padding:16px 12px;gap:10px}
-  .split-head{gap:8px}
+  .split-head{gap:8px;min-height:32px}
   .split-head img{width:26px;height:32px}
   .split-head img.split-my{width:auto;height:13px}
-  .split-kicker{font-size:0.75rem}
   .split-card h2{font-size:0.98rem}
-  .split-desc{font-size:0.78rem;line-height:1.4}
+  .split-desc{font-size:0.78rem;line-height:1.4;margin-top:8px}
   .split-cta{font-size:0.78rem;padding:6px 10px}
+}
+@media (max-width:420px){
+  .split-card{padding:14px 10px}
+  .split-head{gap:6px;min-height:28px}
+  .split-head img{width:22px;height:28px}
+  .split-head img.split-my{width:auto;height:11px}
+  .split-card h2{font-size:0.84rem}
+  .split-desc{font-size:0.74rem}
+  .split-cta{font-size:0.74rem;padding:6px 8px}
 }
 
 /* ---------- brand slogan · 신의와 선의 ---------- */
@@ -1438,11 +1447,10 @@ dialog.modal::backdrop{background:rgba(4,5,8,.92)}
             <div class="split-head">
               <picture><source srcset="assets/logo-shield-full.webp" type="image/webp"><img src="assets/logo-shield.png" alt="무영인텔리전스 마크" width="38" height="46"></picture>
               <div>
-                <div class="split-kicker">KCI한국탐정연맹중앙회</div>
-                <h2>무영인텔리전스 탐정</h2>
+                <h2>무영인텔리전스</h2>
               </div>
             </div>
-            <p class="split-desc" style="margin-top:10px">사실확인조사 · 소송증거수집</p>
+            <p class="split-desc">탐정 · 사실확인조사</p>
           </div>
           <a class="split-cta" href="#consult">비공개 상담 신청 →</a>
         </div>
@@ -1455,7 +1463,7 @@ dialog.modal::backdrop{background:rgba(4,5,8,.92)}
                 <h2>무영시스템</h2>
               </div>
             </div>
-            <p class="split-desc" style="margin-top:10px">AI CCTV·출입통제</p>
+            <p class="split-desc">AI CCTV·출입통제</p>
           </div>
           <a class="split-cta" href="system.html">도입 문의 →</a>
         </div>
