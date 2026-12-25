@@ -328,7 +328,7 @@ button{font-family:inherit}
 
 .media-note{margin:14px 0 0;padding:12px 14px;border-left:2px solid #60A5FA;border-radius:0 8px 8px 0;background:rgba(13,36,72,.55);font-size:.88rem;line-height:1.65;color:rgba(226,232,240,.86)}
 
-/* ---------- story v3.1 (현장별 5가지 안내, dark navy) ---------- */
+/* ---------- story v3.2 (현장별 8가지 안내, dark navy) ---------- */
 .story{position:relative;overflow:hidden;background:#07101F;color:#fff;padding:clamp(56px,7.4vw,96px) 0 clamp(50px,6.4vw,84px);scroll-margin-top:calc(var(--header-h) + 8px);border-top:1px solid rgba(143,211,255,.10)}
 .story::before{
   content:"";position:absolute;inset:0;pointer-events:none;
@@ -347,9 +347,9 @@ button{font-family:inherit}
 .story .eyebrow::before{background:var(--blue-soft)}
 .story-head h2{margin-top:16px;font-weight:800;color:#fff;font-size:clamp(1.66rem,3vw,2.36rem);line-height:1.36;letter-spacing:-.03em}
 .story-lead{margin-top:14px;color:#C7D7F2;font-size:clamp(0.95rem,1.08vw,1.03rem);line-height:1.8;max-width:62ch}
-.story-grid{margin-top:clamp(28px,3.6vw,42px);display:grid;grid-template-columns:repeat(6,1fr);gap:16px;counter-reset:none}
+.story-grid{margin-top:clamp(28px,3.6vw,42px);display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:none}
 .story-card{
-  grid-column:span 2;position:relative;display:flex;flex-direction:column;
+  grid-column:auto;position:relative;display:flex;flex-direction:column;
   background:linear-gradient(180deg, rgba(13,28,54,.86) 0%, rgba(8,18,36,.90) 100%);
   border:1px solid rgba(143,211,255,.16);border-radius:16px;
   padding:clamp(20px,2.2vw,26px) clamp(18px,2vw,24px) clamp(18px,2vw,22px);
@@ -372,6 +372,18 @@ button{font-family:inherit}
 .story-card:nth-child(3) .sc-wm{object-position:52% 42%}
 .story-card:nth-child(4) .sc-wm{object-position:58% 55%}
 .story-card:nth-child(5) .sc-wm{object-position:52% 55%}
+/* 07·08 현장: 배경 사진 없이 딥네이비 그라데이션 + 은은한 도트 패턴 (01~06과 같은 페이드 마스크) */
+.story-card.sc-pattern::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 72% 82% at 82% 76%, rgba(29,78,216,.36), transparent 66%),
+    radial-gradient(rgba(143,211,255,.40) 1px, transparent 1.3px);
+  background-size:auto, 15px 15px;
+  -webkit-mask-image:linear-gradient(312deg, rgba(0,0,0,1) 0%, rgba(0,0,0,.96) 34%, rgba(0,0,0,.70) 58%, rgba(0,0,0,.30) 78%, rgba(0,0,0,0) 94%);
+  mask-image:linear-gradient(312deg, rgba(0,0,0,1) 0%, rgba(0,0,0,.96) 34%, rgba(0,0,0,.70) 58%, rgba(0,0,0,.30) 78%, rgba(0,0,0,0) 94%);
+  opacity:.55;transition:opacity .35s ease;
+}
+@media (hover:hover){.story-card.sc-pattern:hover::before{opacity:.78}}
 .story-card::after{
   content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;
   background:
@@ -396,6 +408,9 @@ button{font-family:inherit}
 .story-note{
   margin-top:clamp(20px,2.4vw,28px);padding:14px 16px;border-left:2px solid #60A5FA;border-radius:0 10px 10px 0;
   background:rgba(13,36,72,.52);font-size:.85rem;line-height:1.72;color:rgba(226,232,240,.84);letter-spacing:-.01em;
+}
+@media (max-width:1080px){
+  .story-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:900px){
   .story-grid{grid-template-columns:1fr;gap:12px}
@@ -1081,13 +1096,13 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
     </div>
   </section>
 
-  <!-- STORY v3.1 (현장별 6가지 안내) -->
+  <!-- STORY v3.2 (현장별 8가지 안내) -->
     <section class="story" id="story" aria-labelledby="storyTitle">
     <div class="wrap">
       <div class="story-head">
-        <span class="eyebrow">현장별 안내 — AI가 먼저 보는 여섯 현장</span>
+        <span class="eyebrow">현장별 안내 — AI가 먼저 보는 여덟 현장</span>
         <h2 id="storyTitle">현장마다, AI가 먼저 알아야 할 장면이 다릅니다</h2>
-        <p class="story-lead">아파트부터 요양원·산후조리원, 공장·물류창고까지. 기존 CCTV에 연결(사전 확인)해 AI 감지와 가림을 더할 때 각 현장에서 먼저 보는 장면입니다.</p>
+        <p class="story-lead">아파트부터 요양원·산후조리원, 공장·물류창고, 학교·어린이집·유치원, 상가·매장·사무실까지. 기존 CCTV에 연결(사전 확인)해 AI 감지와 가림을 더할 때 각 현장에서 먼저 보는 장면입니다.</p>
       </div>
       <ol class="story-grid">
         <li class="story-card">
@@ -1137,6 +1152,20 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
           </div>
           <p class="sc-scene">넓은 작업장과 야간 출입 동선. 지게차·화물차가 오가는 하역 구역과 적재물에 가려 화면에 잘 담기지 않는 구석이 있습니다.</p>
           <p class="sc-guide"><span class="sc-arrow" aria-hidden="true">→</span><span>불꽃·연기·침입·차량식별·추적 감지 알림(보조 기능)과 기존 CCTV 연결(사전 확인) 가능 여부를 함께 검토합니다.</span></p>
+        </li>
+        <li class="story-card sc-pattern">
+          <div class="sc-top">
+            <span class="sc-no">07</span><span class="sc-sep" aria-hidden="true">·</span><span class="sc-tag">학교·어린이집·유치원</span>
+          </div>
+          <p class="sc-scene">교문·복도·운동장, 학생과 아동 안전이 우선인 곳. 사람이 모든 화면을 계속 지켜보기 어렵고, 열람 요청 시 다른 학생·교직원 얼굴까지 함께 보입니다.</p>
+          <p class="sc-guide"><span class="sc-arrow" aria-hidden="true">→</span><span>기존 CCTV에 연결(사전 확인) 가능 여부부터 확인합니다. 침입·배회·싸움·넘어짐 알림(보조 기능)과 얼굴 모자이크(실시간·보관 영상 가리기)를 안내합니다.</span></p>
+        </li>
+        <li class="story-card sc-pattern">
+          <div class="sc-top">
+            <span class="sc-no">08</span><span class="sc-sep" aria-hidden="true">·</span><span class="sc-tag">상가·매장·사무실</span>
+          </div>
+          <p class="sc-scene">출입구·계산대·창고, 무인·야간 운영이 잦은 곳. 기존 카메라가 있어도 교체 비용이 부담되고, 사각지대와 분쟁 상황 확인이 늦어집니다.</p>
+          <p class="sc-guide"><span class="sc-arrow" aria-hidden="true">→</span><span>기존 CCTV·NVR에 HDMI 출력 연결(사전 확인)을 먼저 검토합니다. 야간 침입·불꽃·배회 알림(보조 기능)과 출입 동선·역광 각도 조정을 함께 안내합니다.</span></p>
         </li>
       </ol>
       <p class="story-note">영상 가림과 감지 알림은 담당자의 확인을 돕는 보조 수단입니다. 화면 각도·조명·가림 상태에 따라 가림이나 감지가 빠질 수 있고, 카메라에 잡히지 않는 곳은 AI도 볼 수 없으므로 위치·각도 설계로 함께 보완합니다. 내보내기 전에 담당자가 영상을 확인해 주세요. 영상 설치 목적·보관 기간·열람 권한은 이용기관이 정합니다. AI CCTV·비식별화는 협력사 ㈜지에스피솔루션 · 삐삐AI와 함께하며, 모자이크(실시간·보관 영상 가리기)는 기본입니다. 수치는 개발사 측정 기준(최대값)이며 설치 환경에 따라 달라질 수 있습니다. 무영시스템은 사전 설계와 솔루션 연결을 맡고, 계약·공급·설치·A/S는 제휴 시공업체가 진행합니다.</p>
@@ -1512,15 +1541,16 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
               <label for="s-type">공간 유형<span class="req">*</span></label>
               <select id="s-type" name="공간 유형" required>
                 <option value="" selected disabled>선택해 주세요</option>
-                <option>상가 · 매장</option>
-                <option>오피스텔 · 근린생활시설</option>
+                <option>상가·매장·사무실</option>
+                <option>오피스텔·근린생활시설</option>
                 <option>무인매장</option>
-                <option>사무실 · 공유오피스</option>
-                <option>공장 · 창고 · 주차장</option>
-                <option>빌라 · 주거 건물 공용부</option>
+                <option>공유오피스</option>
+                <option>공장·창고·주차장</option>
+                <option>빌라·주거 건물 공용부</option>
                 <option>아파트·공동주택</option>
                 <option>요양원·요양병원</option>
                 <option>산후조리원·병원</option>
+                <option>학교·어린이집·유치원</option>
                 <option>공사 현장</option>
                 <option>보안·출입관리 시설</option>
                 <option>기타</option>
