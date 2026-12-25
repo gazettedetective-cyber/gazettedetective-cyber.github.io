@@ -470,10 +470,12 @@ button{font-family:inherit}
   touch-action:none;cursor:ew-resize;user-select:none;-webkit-user-select:none;
 }
 .cmp-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
-.cmp-after-wrap{position:absolute;inset:0;clip-path:inset(0 0 0 var(--pos,50%));transform:translateZ(0);will-change:clip-path}
-.cmp-frame.is-anim .cmp-after-wrap{transition:clip-path .24s ease}
-.cmp-frame.is-anim .cmp-handle{transition:left .24s cubic-bezier(.22,.61,.36,1)}
-.cmp-frame:not(.is-anim) .cmp-after-wrap,.cmp-frame:not(.is-anim) .cmp-handle{transition:none}
+/* 전/후 비교 슬라이더: 잘라내기·left 이동 없이 순수 GPU 합성(translate3d)만 사용 (2026-12-25) */
+.cmp-after-wrap{position:absolute;inset:0;overflow:hidden;transform:translate3d(var(--shift-x,50%),0,0);will-change:transform}
+.cmp-after-wrap>.cmp-after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translate3d(calc(-1 * var(--shift-x,50%)),0,0);will-change:transform}
+.cmp-frame.is-anim .cmp-after-wrap,.cmp-frame.is-anim .cmp-after-wrap>.cmp-after{transition:transform .24s cubic-bezier(.22,1,.36,1)}
+.cmp-frame.is-anim .cmp-handle{transition:transform .24s cubic-bezier(.22,1,.36,1)}
+.cmp-frame:not(.is-anim) .cmp-after-wrap,.cmp-frame:not(.is-anim) .cmp-after-wrap>.cmp-after,.cmp-frame:not(.is-anim) .cmp-handle{transition:none}
 .cmp-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;font-size:.76rem;font-weight:700;letter-spacing:-.005em;line-height:1.2;max-width:100%;word-break:keep-all;transition:opacity .15s ease,color .15s ease,border-color .15s ease}
 .cmp-badge::before{content:"";width:8px;height:8px;border-radius:50%;flex:0 0 auto;transition:background-color .15s ease,opacity .15s ease}
 button.cmp-badge{appearance:none;-webkit-appearance:none;font-family:inherit;cursor:pointer}
@@ -496,7 +498,7 @@ button.cmp-badge:focus-visible{outline:2px solid #8FD3FF;outline-offset:3px}
 .cmp-badge.is-dim{opacity:.40;filter:saturate(.45)}
 .cmp-badge.is-dim::before{background:#475569;box-shadow:none}
 button.cmp-badge.is-dim:hover{opacity:.68}
-.cmp-handle{position:absolute;top:0;bottom:0;left:clamp(24px,var(--pos,50%),calc(100% - 24px));transform:translateX(-50%) translateZ(0);will-change:transform;z-index:3;width:44px;display:grid;place-items:center;cursor:ew-resize;touch-action:none;background:none;border:none;padding:0}
+.cmp-handle{position:absolute;top:0;bottom:0;left:0;transform:translate3d(var(--handle-px,0px),0,0) translateX(-50%);will-change:transform;z-index:3;width:44px;display:grid;place-items:center;cursor:ew-resize;touch-action:none;background:none;border:none;padding:0}
 .cmp-handle-line{position:absolute;top:0;bottom:0;left:50%;width:2px;transform:translateX(-50%);background:#fff;box-shadow:0 0 0 1px rgba(7,16,31,.35),0 0 14px rgba(143,211,255,.85)}
 .cmp-handle-knob{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#2563EB;border:2px solid #fff;color:#fff;font-size:1rem;font-weight:800;line-height:1;box-shadow:0 6px 18px rgba(0,0,0,.5);user-select:none}
 .cmp-handle:focus-visible{outline:none}
@@ -528,7 +530,7 @@ html.cmp-open,html.cmp-open body{overflow:hidden}
   .cmp-frame{border-radius:10px}
   .cmp-quick{margin-top:10px;gap:2px;padding:3px}
   .cmp-quick button{padding:7px 10px;font-size:.74rem}
-  .cmp-handle{width:40px;left:clamp(17px,var(--pos,50%),calc(100% - 17px))}
+  .cmp-handle{width:40px}
   .cmp-handle-knob{width:30px;height:30px;font-size:.82rem}
   .cmp-notice{font-size:.72rem;margin-top:10px}
   .cmp-chips{margin-top:10px;gap:6px}
@@ -1262,7 +1264,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
           <p class="sc-guide"><span class="sc-arrow" aria-hidden="true">→</span><span>영상 가림을 기본으로 두고, 열람·반출 기준은 상담 때 먼저 정리합니다.</span></p>
           <button type="button" class="sc-open" aria-haspopup="dialog" aria-label="05 산후조리원 · 병원 화면 미리보기 — 일반 CCTV 화면과 AI 적용 화면 비교">화면 미리보기 <span class="sc-open-arrow" aria-hidden="true">→</span></button>
         </li>
-        <li class="story-card" data-compare="06" data-split="48" data-type="공장·창고·주차장" data-after-label="AI 감지 · 얼굴 가리기" data-notice="※ 이해를 돕기 위한 연출 예시 이미지 (실제 설치·제품 화면 아님) · AI 영상분석은 선택 모듈이며 최종 판단은 담당자가 합니다." data-chips="화재·연기|침입·위험구역|얼굴·번호판 가리기(비식별화)" tabindex="0">
+        <li class="story-card" data-compare="06" data-split="48" data-type="공장·창고·주차장" data-after-label="위험구역 · 얼굴 가리기" data-notice="※ 이해를 돕기 위한 연출 예시 이미지 (실제 설치·제품 화면 아님) · AI 영상분석은 선택 모듈이며 최종 판단은 담당자가 합니다." data-chips="침입·위험구역|쓰러짐|얼굴·번호판 가리기(비식별화)" tabindex="0">
           <img class="sc-wm" src="assets/story-wm-06.webp" alt="" aria-hidden="true" width="800" height="500" loading="lazy" decoding="async">
           <div class="sc-top">
             <span class="sc-no">06</span><span class="sc-sep" aria-hidden="true">·</span><span class="sc-tag">공장·물류창고</span>
@@ -2571,6 +2573,9 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
   var rafId = 0;
   var pendingX = null;
   var frameRect = null;
+  var frameWidth = 0;
+  var frameMargin = 24;
+  var lastShift = '';
 
   /* 팝업이 열리면 뒤쪽 배경 영상(들)을 멈추고, 닫히면 원래 재생 중이던 영상만 재개 (2026-12-25) */
   function pauseBgVideos(){
@@ -2622,10 +2627,25 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
       elBadgeR.setAttribute('aria-pressed', rightOn || both ? 'true' : 'false');
     }
   }
+  /* 프레임 폭·핸들 클램프 여백 캐시 (모바일 ≤640px는 CSS와 동일하게 17px) */
+  function measureFrame(){
+    frameWidth = frame.clientWidth || 0;
+    frameMargin = (window.matchMedia && window.matchMedia('(max-width:640px)').matches) ? 17 : 24;
+  }
   function setPos(p){
     p = Math.max(0, Math.min(100, p));
     pos = p;
-    frame.style.setProperty('--pos', p.toFixed(2) + '%');
+    var shift = p.toFixed(2) + '%';
+    if (shift !== lastShift) {
+      lastShift = shift;
+      frame.style.setProperty('--shift-x', shift);
+    }
+    if (!frameWidth) measureFrame();
+    if (frameWidth > 0) {
+      var m = Math.min(frameMargin, frameWidth / 2);
+      var hx = Math.max(m, Math.min(frameWidth - m, p / 100 * frameWidth));
+      frame.style.setProperty('--handle-px', hx.toFixed(1) + 'px');
+    }
     var rounded = Math.round(p);
     if (rounded !== lastAriaVal) {
       lastAriaVal = rounded;
@@ -2694,6 +2714,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
     dragging = true;
     activePointer = e.pointerId;
     frameRect = frame.getBoundingClientRect();
+    measureFrame();
     try { frame.setPointerCapture(e.pointerId); } catch (err) {}
     setPos(posFromEvent(e, frameRect));
     e.preventDefault();
@@ -2775,11 +2796,12 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
     lastLegendZone = '';
     lastQuickView = '';
     lastAriaVal = -1;
-    setPos(baseSplit);
     pauseBgVideos();
     if (typeof dlg.showModal === 'function') { if (!dlg.open) dlg.showModal(); }
     else { dlg.setAttribute('open', ''); }
     document.documentElement.classList.add('cmp-open');
+    measureFrame();
+    setPos(baseSplit);
     try { handle.focus({preventScroll: true}); } catch (err) { handle.focus(); }
   }
   function closeModal(){
@@ -2805,6 +2827,11 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
   });
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape' && dlg.open) { e.preventDefault(); closeModal(); }
+  });
+  window.addEventListener('resize', function(){
+    if (!dlg.open) return;
+    measureFrame();
+    setPos(pos);
   });
 
   grid.addEventListener('click', function(e){
