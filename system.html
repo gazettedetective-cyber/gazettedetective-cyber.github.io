@@ -471,12 +471,30 @@ button{font-family:inherit}
 }
 .cmp-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .cmp-after-wrap{position:absolute;inset:0;clip-path:inset(0 0 0 var(--pos,50%))}
-.cmp-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;font-size:.76rem;font-weight:700;letter-spacing:-.005em;line-height:1.2;max-width:100%;word-break:keep-all}
-.cmp-badge::before{content:"";width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+.cmp-frame.is-anim .cmp-after-wrap{transition:clip-path .24s ease}
+.cmp-frame.is-anim .cmp-handle{transition:left .24s cubic-bezier(.22,.61,.36,1)}
+.cmp-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;font-size:.76rem;font-weight:700;letter-spacing:-.005em;line-height:1.2;max-width:100%;word-break:keep-all;transition:all .2s ease}
+.cmp-badge::before{content:"";width:8px;height:8px;border-radius:50%;flex:0 0 auto;transition:all .2s ease}
+button.cmp-badge{appearance:none;-webkit-appearance:none;font-family:inherit;cursor:pointer}
+button.cmp-badge:hover{filter:brightness(1.12)}
+button.cmp-badge:focus-visible{outline:2px solid #8FD3FF;outline-offset:3px}
 .cmp-badge-l{background:rgba(7,16,32,.78);border:1px solid rgba(255,255,255,.26);color:#ECF1FA}
 .cmp-badge-l::before{background:#94A3B8}
 .cmp-badge-r{background:rgba(29,78,216,.90);border:1px solid rgba(147,197,253,.55);color:#fff}
 .cmp-badge-r::before{background:#34D399}
+/* 슬라이더 방향 연동 점등 (2026-12-25) : 왼쪽(일반) >55 점등 · 오른쪽(AI) <45 점등 · 가운데 45~55 양쪽 점등 */
+.cmp-badge.is-active.cmp-badge-l{background:rgba(7,16,32,.94);border-color:#60A5FA;color:#fff;box-shadow:0 0 0 1px rgba(96,165,250,.28),0 0 20px rgba(96,165,250,.60),inset 0 0 14px rgba(96,165,250,.20)}
+.cmp-badge.is-active.cmp-badge-l::before{background:#60A5FA;box-shadow:0 0 0 2px rgba(96,165,250,.30),0 0 14px 4px rgba(96,165,250,.95)}
+.cmp-badge.is-active.cmp-badge-r{background:rgba(29,78,216,.96);border-color:#34D399;color:#fff;box-shadow:0 0 0 1px rgba(52,211,153,.28),0 0 20px rgba(52,211,153,.60),inset 0 0 14px rgba(52,211,153,.20)}
+.cmp-badge.is-active.cmp-badge-r::before{background:#34D399;box-shadow:0 0 0 2px rgba(52,211,153,.30),0 0 14px 4px rgba(52,211,153,.95)}
+.cmp-badge.is-both{border-color:rgba(147,197,253,.72);opacity:1}
+.cmp-badge.is-both.cmp-badge-l{color:#fff;box-shadow:0 0 14px rgba(96,165,250,.30)}
+.cmp-badge.is-both.cmp-badge-l::before{background:#60A5FA;box-shadow:0 0 10px 2px rgba(96,165,250,.85)}
+.cmp-badge.is-both.cmp-badge-r{color:#fff;box-shadow:0 0 14px rgba(52,211,153,.30)}
+.cmp-badge.is-both.cmp-badge-r::before{background:#34D399;box-shadow:0 0 10px 2px rgba(52,211,153,.85)}
+.cmp-badge.is-dim{opacity:.40;filter:saturate(.45)}
+.cmp-badge.is-dim::before{background:#475569;box-shadow:none}
+button.cmp-badge.is-dim:hover{opacity:.68}
 .cmp-handle{position:absolute;top:0;bottom:0;left:clamp(24px,var(--pos,50%),calc(100% - 24px));transform:translateX(-50%);z-index:3;width:44px;display:grid;place-items:center;cursor:ew-resize;touch-action:none;background:none;border:none;padding:0}
 .cmp-handle-line{position:absolute;top:0;bottom:0;left:50%;width:2px;transform:translateX(-50%);background:#fff;box-shadow:0 0 0 1px rgba(7,16,31,.35),0 0 14px rgba(143,211,255,.85)}
 .cmp-handle-knob{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#2563EB;border:2px solid #fff;color:#fff;font-size:1rem;font-weight:800;line-height:1;box-shadow:0 6px 18px rgba(0,0,0,.5);user-select:none}
@@ -1954,8 +1972,8 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
     </div>
     <div class="cmp-body">
       <div class="cmp-legend">
-        <span class="cmp-badge cmp-badge-l">일반 CCTV 화면</span>
-        <span class="cmp-badge cmp-badge-r" id="cmpAfterBadge">얼굴 가리기 · AI 적용</span>
+        <button type="button" class="cmp-badge cmp-badge-l" id="cmpBeforeBadge">일반 CCTV 화면</button>
+        <button type="button" class="cmp-badge cmp-badge-r" id="cmpAfterBadge">얼굴 가리기 · AI 적용</button>
       </div>
       <div class="cmp-frame is-loading" id="cmpFrame">
         <img class="cmp-img cmp-before" id="cmpBefore" alt="" width="1200" height="675" decoding="async" draggable="false">
@@ -2525,6 +2543,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
   var elNo = document.getElementById('cmpNo');
   var elTag = document.getElementById('cmpTag');
   var elBadgeR = document.getElementById('cmpAfterBadge');
+  var elBadgeL = document.getElementById('cmpBeforeBadge');
   var elNotice = document.getElementById('cmpNotice');
   var elChips = document.getElementById('cmpChips');
   var btnClose = document.getElementById('cmpClose');
@@ -2540,12 +2559,31 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
   var dragging = false;
   var activePointer = null;
   var loadToken = 0;
+  var animTimer = null;
 
   function syncQuick(){
     var view = pos >= 99.5 ? 'before' : (pos <= 0.5 ? 'after' : 'compare');
     quickBtns.forEach(function(b){
       b.setAttribute('aria-pressed', b.getAttribute('data-view') === view ? 'true' : 'false');
     });
+  }
+  /* 슬라이더 위치(pos)에 따라 범례 점등/소등 (2026-12-25) */
+  function syncLegend(p){
+    var leftOn = p > 55;
+    var rightOn = p < 45;
+    var both = !leftOn && !rightOn;
+    if (elBadgeL) {
+      elBadgeL.classList.toggle('is-active', leftOn);
+      elBadgeL.classList.toggle('is-dim', rightOn);
+      elBadgeL.classList.toggle('is-both', both);
+      elBadgeL.setAttribute('aria-pressed', leftOn || both ? 'true' : 'false');
+    }
+    if (elBadgeR) {
+      elBadgeR.classList.toggle('is-active', rightOn);
+      elBadgeR.classList.toggle('is-dim', leftOn);
+      elBadgeR.classList.toggle('is-both', both);
+      elBadgeR.setAttribute('aria-pressed', rightOn || both ? 'true' : 'false');
+    }
   }
   function setPos(p){
     p = Math.max(0, Math.min(100, p));
@@ -2554,6 +2592,20 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
     handle.setAttribute('aria-valuenow', String(Math.round(p)));
     handle.setAttribute('aria-valuetext', Math.round(p) + '% — 왼쪽은 일반 CCTV 화면, 오른쪽은 AI 적용 화면');
     syncQuick();
+    syncLegend(p);
+  }
+  /* 상단 라벨 클릭 → 해당 화면으로 부드럽게 이동 */
+  function animateTo(target){
+    frame.classList.add('is-anim');
+    setPos(target);
+    if (animTimer) window.clearTimeout(animTimer);
+    animTimer = window.setTimeout(function(){ frame.classList.remove('is-anim'); }, 260);
+  }
+  if (elBadgeL) {
+    elBadgeL.addEventListener('click', function(){ animateTo(100); });
+  }
+  if (elBadgeR) {
+    elBadgeR.addEventListener('click', function(){ animateTo(0); });
   }
   if (quick) {
     quick.addEventListener('click', function(e){
@@ -2573,6 +2625,8 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
   }
   frame.addEventListener('pointerdown', function(e){
     if (e.pointerType === 'mouse' && e.button !== 0) return;
+    frame.classList.remove('is-anim');
+    if (animTimer) { window.clearTimeout(animTimer); animTimer = null; }
     dragging = true;
     activePointer = e.pointerId;
     try { frame.setPointerCapture(e.pointerId); } catch (err) {}
