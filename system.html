@@ -687,9 +687,38 @@ dialog.policy-modal::backdrop{background:rgba(3,7,16,.78);-webkit-backdrop-filte
 .mbar .m-call{background:var(--blue);color:#fff}
 .mbar .m-sms{border:1px solid #CBD5E1;color:var(--ink);background:#fff}
 
+/* ---------- AI CCTV · 비식별화 (협력사) ---------- */
+.ai-grid{margin-top:clamp(28px,3.4vw,44px);display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ai-grid .card{padding:clamp(20px,2.2vw,26px)}
+.ai-grid .card h3{margin-top:14px;font-size:clamp(1.02rem,1.3vw,1.16rem);line-height:1.45}
+.ai-grid .card p{margin-top:10px;font-size:0.9rem;line-height:1.78}
+.ai-note{margin-top:clamp(18px,2.2vw,26px);padding:14px 16px;border-left:2px solid #60A5FA;border-radius:0 10px 10px 0;background:var(--ice);font-size:.85rem;line-height:1.72;color:var(--slate);letter-spacing:-.01em}
+.ai-credit{margin:10px 2px 0;font-size:.74rem;line-height:1.5;color:var(--muted)}
+
+/* ---------- FAQ ---------- */
+.faq-list{margin-top:clamp(26px,3.4vw,40px);display:grid;gap:10px;max-width:920px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px}
+.faq-item summary{position:relative;display:block;list-style:none;cursor:pointer;padding:18px 56px 18px 20px;font-size:1rem;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.55}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"";position:absolute;right:24px;top:50%;width:9px;height:9px;border-right:2px solid var(--blue-2);border-bottom:2px solid var(--blue-2);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.faq-item[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.faq-item summary:focus-visible{outline:2px solid var(--blue-2);outline-offset:3px;border-radius:14px}
+.faq-item .faq-q{display:inline-block;margin-right:10px;font-size:0.86rem;font-weight:800;color:var(--blue-2);letter-spacing:.02em}
+.faq-item p{padding:0 20px 20px;font-size:0.93rem;line-height:1.82;color:var(--slate)}
+
+/* ---------- 상담 폼 선택 항목 (라디오·체크) ---------- */
+.field .f-label{display:block;font-size:0.8rem;font-weight:700;letter-spacing:.02em;color:var(--slate);margin-bottom:7px}
+.field .f-label .opt{margin-left:4px;font-size:0.72rem;font-weight:600;color:var(--muted)}
+.opt-row{display:flex;flex-wrap:wrap;gap:8px}
+.opt-row label{display:inline-flex;align-items:center;gap:8px;margin:0;padding:9px 13px;border:1px solid #CBD5E1;border-radius:10px;background:#fff;font-size:0.88rem;font-weight:600;color:var(--slate);letter-spacing:0;line-height:1.4;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.field .opt-row input[type=radio],.field .opt-row input[type=checkbox]{width:17px;height:17px;padding:0;margin:0;border:0;background:transparent;-webkit-appearance:auto;appearance:auto;accent-color:var(--blue-2);flex:0 0 auto;cursor:pointer}
+.opt-row input:focus-visible{outline:2px solid var(--blue-2);outline-offset:2px}
+.opt-row label:has(input:checked){border-color:var(--blue-2);background:var(--ice);color:var(--blue-2);font-weight:700}
+
 /* ---------- responsive ---------- */
 @media (max-width:960px){
   .services{grid-template-columns:repeat(2,1fr)}
+  .ai-grid{grid-template-columns:repeat(2,1fr)}
   .span-2{grid-column:span 1}
   .services .card:last-child{grid-column:1/-1}
   .contact-grid{grid-template-columns:1fr}
@@ -745,6 +774,10 @@ dialog.policy-modal::backdrop{background:rgba(3,7,16,.78);-webkit-backdrop-filte
   .hero-cross--a,.hero-cross--b{display:none}
   .services{grid-template-columns:1fr}
   .services .card:last-child{grid-column:auto}
+  .ai-grid{grid-template-columns:1fr;gap:12px}
+  .faq-item summary{font-size:0.95rem;padding:16px 48px 16px 16px}
+  .faq-item summary::after{right:20px}
+  .faq-item p{padding:0 16px 18px;font-size:0.9rem}
   .point-item{grid-template-columns:1fr;gap:10px}
   .point-pill{width:auto;justify-self:start}
   .criteria-grid{grid-template-columns:repeat(2,1fr)}
@@ -893,6 +926,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
 
       <p class="hero-lede">
         <span class="ld-line">동선과 사각지대·역광을 먼저 확인하고, 필요한 자리와 각도를 정합니다.</span>
+        <span class="ld-line">기존 CCTV가 있으면 AI CCTV·비식별화 연결 가능 여부도 함께 확인합니다.</span>
         <span class="ld-line">시공 계약·설치·A/S는 제휴 시공업체 명의로 진행합니다.</span>
       </p>
 
@@ -969,7 +1003,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
   <section class="band" aria-label="무영시스템 한눈에 보기">
     <div class="wrap">
       <dl class="band-list">
-        <div class="band-item"><dt>맞춤 설계</dt><dd><b>사전 상담 후 설계</b><br>공간·사진에 맞춰 카메라·출입 위치 정리</dd></div>
+        <div class="band-item"><dt>맞춤 설계</dt><dd><b>사전 상담 후 설계</b><br>공간·사진에 맞춰 위치 정리, 기존 CCTV 연결 가능 여부 확인</dd></div>
         <div class="band-item"><dt>출입통제</dt><dd><b>지문·카드·번호키</b><br>출입 방식 안내</dd></div>
         <div class="band-item"><dt>시공 파트너</dt><dd><b>제휴 시공 파트너 연결</b><br>사전 상담·설계 안내·일정 조율</dd></div>
         <div class="band-item"><dt>상담</dt><dd><b class="hl">대표 0505-302-0112</b><br>직통 010-7486-7478 · 전화·문자 상담</dd></div>
@@ -992,7 +1026,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
             <span class="sc-no">01</span><span class="sc-sep" aria-hidden="true">·</span><span class="sc-tag">아파트·공동주택</span>
           </div>
           <p class="sc-scene">지하주차장·승강기·공용부, 영상 요청이 잦은 곳. 주차 접촉이나 공용부 민원으로 영상을 열면, 다른 입주민 얼굴과 차량 번호판까지 함께 보입니다.</p>
-          <p class="sc-guide"><span class="sc-arrow" aria-hidden="true">→</span><span>출입·주차 동선을 먼저 살피고, 얼굴·번호판 가림과 감지 알림(보조 기능) 선택지를 안내합니다.</span></p>
+          <p class="sc-guide"><span class="sc-arrow" aria-hidden="true">→</span><span>출입·주차 동선을 먼저 살피고, 기존 CCTV에 연결(사전 확인) 가능 여부와 얼굴·번호판 가림·감지 알림(보조 기능) 선택지를 안내합니다.</span></p>
         </li>
         <li class="story-card">
           <img class="sc-wm" src="assets/story-wm-02.webp" alt="" aria-hidden="true" width="800" height="500" loading="lazy" decoding="async">
@@ -1035,7 +1069,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
           <p class="sc-guide"><span class="sc-arrow" aria-hidden="true">→</span><span>출입·하역 동선과 작업 구역을 확인하고, 외곽 경계선·불꽃·연기·침입 감지 알림(보조 기능) 선택지를 검토합니다.</span></p>
         </li>
       </ol>
-      <p class="story-note">영상 가림과 감지 알림은 담당자의 확인을 돕는 보조 수단입니다. 화면 각도·조명·가림 상태에 따라 가림이나 감지가 빠질 수 있으니, 내보내기 전에 담당자가 영상을 확인해 주세요. 영상 설치 목적·보관 기간·열람 권한은 이용기관이 정합니다. 무영시스템은 사전 설계와 솔루션 연결을 맡고, 계약·공급·설치·A/S는 제휴 시공업체가 진행합니다.</p>
+      <p class="story-note">영상 가림과 감지 알림은 담당자의 확인을 돕는 보조 수단입니다. 화면 각도·조명·가림 상태에 따라 가림이나 감지가 빠질 수 있으니, 내보내기 전에 담당자가 영상을 확인해 주세요. 영상 설치 목적·보관 기간·열람 권한은 이용기관이 정합니다. AI CCTV·비식별화는 협력사 ㈜지에스피솔루션 · 삐삐AI와 함께하며, 모자이크(실시간·보관 영상 가리기)는 기본입니다. 기존 CCTV에 연결(사전 확인) 가능 여부부터 확인합니다. 무영시스템은 사전 설계와 솔루션 연결을 맡고, 계약·공급·설치·A/S는 제휴 시공업체가 진행합니다.</p>
       <p class="story-credit">배경 이미지: 스톡 사진 (실제 시공 현장이 아닙니다)</p>
     </div>
   </section>
@@ -1058,7 +1092,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
               <svg viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="m15 10 6-3.5v11L15 14"/><path d="M6.5 17v3M17 4.5 19.5 6"/></svg>
             </span>
           </div>
-          <h3>위치가 먼저입니다</h3>
+          <h3>카메라 위치부터 정합니다</h3>
           <p>증설보다 위치 조정이 먼저인지부터 구분합니다. 출입구·계산대 동선과 역광 시간대까지 계산해 꼭 필요한 자리만 잡습니다.</p>
           <ul class="checks">
             <li>출입구·계산대 동선과 역광 시간대, 조도 편차 보정</li>
@@ -1099,6 +1133,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
             <li>녹화 누락·저장 용량·보존 기간 확인</li>
             <li>각도 조정으로 해결되는 범위 먼저 정리</li>
             <li>필요한 범위만 제휴 시공업체와 연결</li>
+            <li>기존 CCTV에 AI CCTV·비식별화 연결(사전 확인) 가능 여부 검토</li>
           </ul>
         </article>
       </div>
@@ -1125,7 +1160,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
             <span class="point-pill">POINT 3</span>
             <div class="point-body">
               <b>기존 장비 먼저 확인, 제휴 시공 연결</b>
-              <span>무조건 교체를 권하지 않습니다. 기존 카메라의 사각지대와 화각을 먼저 확인하고, 필요한 시공만 제휴 시공업체와 연결합니다.</span>
+              <span>무조건 교체를 권하지 않습니다. 기존 카메라의 사각지대와 화각을 먼저 확인하고, 필요한 시공만 제휴 시공업체와 연결합니다. AI CCTV·비식별화는 기존 CCTV에 연결(사전 확인) 가능 여부를 먼저 확인합니다.</span>
             </div>
           </div>
         </div>
@@ -1151,19 +1186,65 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
     </div>
   </section>
 
+  <!-- AI CCTV · 비식별화 — 협력사 ㈜지에스피솔루션 · 삐삐AI -->
+  <section class="section light-alt" id="ai-cctv" aria-labelledby="aiCctvTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">AI CCTV · 비식별화</span>
+        <h2 id="aiCctvTitle">기존 CCTV에 연결하는<br>AI CCTV · 비식별화</h2>
+        <p class="lead">무영시스템은 협력사 ㈜지에스피솔루션 · 삐삐AI와 함께합니다.<br>기존 CCTV가 있으면 전부 바꾸기 전에, 연결(사전 확인) 가능 여부부터 확인합니다.</p>
+      </div>
+
+      <ul class="ai-grid">
+        <li class="card">
+          <div class="card-top"><span class="idx">01</span></div>
+          <h3>기존 CCTV에 연결(사전 확인)</h3>
+          <p>기존 카메라와 녹화장비의 상태를 먼저 확인하고, 연결 가능 여부를 안내합니다.</p>
+        </li>
+        <li class="card">
+          <div class="card-top"><span class="idx">02</span></div>
+          <h3>모자이크 기본</h3>
+          <p>실시간 화면과 보관 영상 가리기가 기본입니다.</p>
+        </li>
+        <li class="card">
+          <div class="card-top"><span class="idx">03</span></div>
+          <h3>확인된 감지 범위</h3>
+          <p>불꽃·연기, 침입, 이상행동, 싸움, 넘어짐, 차량식별·추적, 배회.</p>
+        </li>
+        <li class="card">
+          <div class="card-top"><span class="idx">04</span></div>
+          <h3>영상 보관: 사무실 안 / 외부 전달</h3>
+          <p>외부 전달은 (정당한 요청에 한해) (영상 확인) 후 진행합니다.</p>
+        </li>
+      </ul>
+      <p class="ai-note">실제 적용 기능과 연결 가능 여부는 장비·현장 환경에 따라 달라질 수 있습니다.</p>
+      <p class="ai-credit">실제 제품 화면 아님(연출) · 자료 제공: ㈜지에스피솔루션</p>
+    </div>
+  </section>
+
   <!-- CONCERNS SLIDER (NAVY) -->
   <section class="concerns" id="concerns" aria-labelledby="concernsTitle">
     <div class="wrap">
       <span class="eyebrow">현장 고민</span>
       <h2 id="concernsTitle">이런 고민, 무영시스템으로 해결하세요</h2>
-      <p class="c-lead">현장에서 자주 듣는 질문 네 가지입니다. 카드를 좌우로 넘겨 확인해 보세요.</p>
+      <p class="c-lead">현장에서 자주 듣는 질문 다섯 가지입니다. 카드를 좌우로 넘겨 확인해 보세요.</p>
 
       <div class="c-slider">
         <div class="c-track" id="concernTrack" aria-label="현장 고민 카드">
           <article class="c-card">
             <div class="c-card-top">
-              <span class="c-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 3 18 18"/><path d="M10.6 5.2A10 10 0 0 1 12 5c5 0 9 4.5 10 7a13.6 13.6 0 0 1-2.6 3.7"/><path d="M6.7 6.7A13.7 13.7 0 0 0 2 12c1 2.5 5 7 10 7a10.3 10.3 0 0 0 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></span>
+              <span class="c-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg></span>
               <span class="c-no">01</span>
+            </div>
+            <h3>기존 CCTV가 있는데 AI CCTV로 교체해야 하나요?</h3>
+            <p>전부 바꿔야 하는 것은 아닙니다. 기존 카메라와 녹화장비의 상태를 먼저 확인해, 기존 CCTV에 연결(사전 확인)할 수 있는지와 필요한 교체 범위를 나눠 짚습니다.</p>
+            <div class="c-fix"><b>해결</b> 기존 CCTV 연결(사전 확인) 후 필요한 범위만 검토</div>
+          </article>
+
+          <article class="c-card">
+            <div class="c-card-top">
+              <span class="c-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 3 18 18"/><path d="M10.6 5.2A10 10 0 0 1 12 5c5 0 9 4.5 10 7a13.6 13.6 0 0 1-2.6 3.7"/><path d="M6.7 6.7A13.7 13.7 0 0 0 2 12c1 2.5 5 7 10 7a10.3 10.3 0 0 0 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></span>
+              <span class="c-no">02</span>
             </div>
             <h3>카메라가 있는데 얼굴·번호판이 안 보여요</h3>
             <p>불 켜진 출입구와 어두운 실내, 역광 창가처럼 빛이 다르면 같은 카메라도 못 잡습니다. 촬영 높이와 각도, 조도 보정을 다시 계산합니다.</p>
@@ -1173,17 +1254,17 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
           <article class="c-card">
             <div class="c-card-top">
               <span class="c-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.2"/><path d="M12 16.2V18"/></svg></span>
-              <span class="c-no">02</span>
+              <span class="c-no">03</span>
             </div>
             <h3>무인매장·야간 출입 관리가 불안해요</h3>
-            <p>누가, 언제, 어느 문으로 들어왔는지 기록이 남아야 합니다. 출입 인증 방식과 동선을 정리하고 야간 사각지대를 없앱니다.</p>
-            <div class="c-fix"><b>해결</b> 출입통제 동선·원격 제어·사각지대 제거</div>
+            <p>누가, 언제, 어느 문으로 들어왔는지 기록이 남아야 합니다. 출입 인증 방식과 동선을 정리하고, 야간 사각지대는 침입·배회 감지 알림(보조 기능)으로 보완합니다.</p>
+            <div class="c-fix"><b>해결</b> 출입통제 동선·원격 제어·침입·배회 감지 알림(보조 기능)</div>
           </article>
 
           <article class="c-card">
             <div class="c-card-top">
               <span class="c-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-              <span class="c-no">03</span>
+              <span class="c-no">04</span>
             </div>
             <h3>며칠 전 영상이 이미 지워져 있어요</h3>
             <p>확인이 필요한 시점보다 저장기간이 짧으면 영상은 남지 않습니다. 사용 목적에 맞춰 저장기간을 함께 확인합니다.</p>
@@ -1192,12 +1273,12 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
 
           <article class="c-card">
             <div class="c-card-top">
-              <span class="c-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
-              <span class="c-no">04</span>
+              <span class="c-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="5.4" height="5.4" rx="1"/><rect x="9.3" y="3" width="5.4" height="5.4" rx="1" fill="currentColor"/><rect x="15.6" y="3" width="5.4" height="5.4" rx="1"/><rect x="3" y="9.3" width="5.4" height="5.4" rx="1"/><rect x="9.3" y="9.3" width="5.4" height="5.4" rx="1"/><rect x="15.6" y="9.3" width="5.4" height="5.4" rx="1" fill="currentColor"/><rect x="3" y="15.6" width="5.4" height="5.4" rx="1" fill="currentColor"/><rect x="9.3" y="15.6" width="5.4" height="5.4" rx="1"/><rect x="15.6" y="15.6" width="5.4" height="5.4" rx="1"/></svg></span>
+              <span class="c-no">05</span>
             </div>
-            <h3>전체 교체를 해야 할지, 일부만 고칠지 모르겠어요</h3>
-            <p>기존 카메라의 화각과 녹화 상태를 먼저 확인해, 조정이 필요한 부분과 교체가 필요한 부분을 나눠 짚습니다.</p>
-            <div class="c-fix"><b>해결</b> 기존 장비 상태 확인 후 필요 범위만 연결</div>
+            <h3>영상을 전달해야 하는데 다른 사람 얼굴도 찍혔어요</h3>
+            <p>민원·사고 확인으로 영상을 넘겨야 할 때, 다른 사람의 얼굴과 번호판이 함께 보이면 곤란합니다. 모자이크(실시간·보관 영상 가리기)와 전달 방식을 안내합니다.</p>
+            <div class="c-fix"><b>해결</b> 모자이크 기본 · 영상 보관: 사무실 안 / 외부 전달(정당한 요청에 한해)</div>
           </article>
         </div>
         <div class="c-dots" id="concernDots" role="tablist" aria-label="현장 고민 카드 위치">
@@ -1205,6 +1286,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
           <button class="c-dot" type="button" aria-label="2번 카드"></button>
           <button class="c-dot" type="button" aria-label="3번 카드"></button>
           <button class="c-dot" type="button" aria-label="4번 카드"></button>
+          <button class="c-dot" type="button" aria-label="5번 카드"></button>
         </div>
       </div>
     </div>
@@ -1253,7 +1335,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
 
         <div class="form-card">
           <h3>설치 상담·견적 문의서</h3>
-          <p><span class="f-tag">4칸 · 30초</span><br>연락처와 요청 내용을 남겨주시면 확인 후 연락드립니다. 내용은 상담 목적으로만 사용합니다.</p>
+          <p><span class="f-tag">30초 · 선택 2개 추가</span><br>연락처와 요청 내용을 남겨주시면 확인 후 연락드립니다. 내용은 상담 목적으로만 사용합니다.</p>
           <p class="form-photo-hint">현장 사진이 있으시면 문자로 보내주세요.</p>
           <form action="https://api.web3forms.com/submit" method="POST" id="consultForm">
             <input type="hidden" name="access_key" value="7ca6bff4-0cdd-4e47-9ed4-b55bf9353540">
@@ -1267,6 +1349,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
                 <option value="설치 상담 요청" selected>설치 상담 요청</option>
                 <option value="견적서 제출 요청">견적서 제출 요청</option>
                 <option value="기존 장비 재점검 상담">기존 장비 재점검 상담</option>
+                <option value="AI CCTV·비식별화 상담">AI CCTV·비식별화 상담</option>
               </select>
             </div>
 
@@ -1285,6 +1368,11 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
                 <option>사무실 · 공유오피스</option>
                 <option>공장 · 창고 · 주차장</option>
                 <option>빌라 · 주거 건물 공용부</option>
+                <option>아파트·공동주택</option>
+                <option>요양원·요양병원</option>
+                <option>산후조리원·병원</option>
+                <option>공사 현장</option>
+                <option>보안·출입관리 시설</option>
                 <option>기타</option>
               </select>
             </div>
@@ -1300,6 +1388,24 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
                 <button type="button" class="cc-plus" id="cctvPlus" aria-label="CCTV 대수 늘리기">+</button>
               </div>
               <input type="hidden" name="cctv_count" id="cctvCountInput" value="0대">
+            </div>
+
+            <div class="field">
+              <span class="f-label" id="cctvHaveLabel">기존 CCTV 보유 여부 <span class="opt">선택</span></span>
+              <div class="opt-row" role="radiogroup" aria-labelledby="cctvHaveLabel">
+                <label><input type="radio" name="기존 CCTV 보유 여부" value="있음">있음</label>
+                <label><input type="radio" name="기존 CCTV 보유 여부" value="없음">없음</label>
+                <label><input type="radio" name="기존 CCTV 보유 여부" value="잘 모르겠음">잘 모르겠음</label>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="f-label" id="interestLabel">관심 항목 <span class="opt">선택 · 복수</span></span>
+              <div class="opt-row" role="group" aria-labelledby="interestLabel">
+                <label><input type="checkbox" name="관심 항목" value="AI 감지 알림">AI 감지 알림</label>
+                <label><input type="checkbox" name="관심 항목" value="얼굴·번호판 모자이크">얼굴·번호판 모자이크</label>
+                <label><input type="checkbox" name="관심 항목" value="출입통제">출입통제</label>
+              </div>
             </div>
 
             <div class="field">
@@ -1414,6 +1520,38 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
   </section>
   -->
 
+  <!-- FAQ -->
+  <section class="section" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faqTitle">자주 묻는 질문</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary><span class="faq-q" aria-hidden="true">Q1</span>기존 CCTV가 있는데 AI CCTV로 교체해야 하나요?</summary>
+          <p>아닙니다. 기존 카메라와 녹화장비의 상태, 연결 환경을 확인한 뒤 기존 CCTV에 연결(사전 확인) 가능 여부부터 봅니다. 전체 교체부터 권하지 않습니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span class="faq-q" aria-hidden="true">Q2</span>모자이크는 따로 추가해야 하나요?</summary>
+          <p>아닙니다. 실시간 화면과 보관 영상 가리기가 기본입니다. 적용 범위는 상담 시 함께 확인합니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span class="faq-q" aria-hidden="true">Q3</span>AI 감지 알림은 어떤 범위인가요?</summary>
+          <p>불꽃·연기, 침입, 이상행동, 싸움, 넘어짐, 차량식별·추적, 배회 등 확인된 범위에서 안내합니다. 감지 범위는 현장 환경과 설치 조건에 따라 달라질 수 있습니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span class="faq-q" aria-hidden="true">Q4</span>영상은 어디에 보관되나요?</summary>
+          <p>영상 보관: 사무실 안 / 외부 전달. 외부 전달은 (정당한 요청에 한해) (영상 확인) 후 진행합니다. 보관 기간과 열람 권한은 이용기관이 정합니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span class="faq-q" aria-hidden="true">Q5</span>설치와 A/S는 누가 하나요?</summary>
+          <p>상담·설계는 무영시스템이 맡고, 시공 계약·설치·A/S는 제휴 시공업체 명의로 진행합니다.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <!-- CI · BRAND IDENTITY (푸터 바로 위) -->
   <section class="bi-section" id="ci" aria-labelledby="ciTitle">
     <div class="wrap">
@@ -1520,7 +1658,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
     <h3>1. 수집하는 개인정보 항목과 방법</h3>
     <ul>
       <li>무영인텔리전스 상담 신청 시: 성함 또는 닉네임(선택), 연락처, 상담 내용</li>
-      <li>무영시스템 설치 상담 신청 시: 요청 구분, 연락처, 공간 유형, CCTV 대수, 문의 내용</li>
+      <li>무영시스템 설치 상담 신청 시: 요청 구분, 연락처, 공간 유형, CCTV 대수, 문의 내용, 기존 CCTV 보유 여부, 관심 항목(선택)</li>
       <li>수집 방법: 홈페이지 상담 신청 폼(무영인텔리전스·무영시스템), 전화, 문자</li>
       <li>위임계약 체결 시: 계약서에 기재된 위임인 정보(성명, 생년월일, 연락처, 주소)</li>
     </ul>
@@ -1658,6 +1796,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
   if (track && dotWrap) {
     var dots = Array.prototype.slice.call(dotWrap.querySelectorAll('.c-dot'));
     var cards = Array.prototype.slice.call(track.querySelectorAll('.c-card'));
+    var pinned = -1; /* 점을 누른 직후: 화면 폭 때문에 끝 카드가 겹쳐 보여도 누른 점을 유지 */
     var sync = function(){
       if (!cards.length) return;
       var base = cards[0].offsetLeft;
@@ -1667,12 +1806,17 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
         var d = Math.abs((c.offsetLeft - base) - track.scrollLeft);
         if (d < minDist) { minDist = d; idx = i; }
       });
+      if (pinned >= 0) idx = Math.min(pinned, cards.length - 1);
       dots.forEach(function(d, i){
         var on = (i === idx);
         d.classList.toggle('active', on);
         d.setAttribute('aria-current', on ? 'true' : 'false');
       });
     };
+    var unpin = function(){ if (pinned >= 0) { pinned = -1; sync(); } };
+    track.addEventListener('wheel', unpin, {passive:true});
+    track.addEventListener('touchstart', unpin, {passive:true});
+    track.addEventListener('pointerdown', unpin, {passive:true});
     var raf = null;
     track.addEventListener('scroll', function(){
       if (raf) cancelAnimationFrame(raf);
@@ -1682,6 +1826,8 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
       d.addEventListener('click', function(){
         var target = cards[Math.min(i, cards.length - 1)];
         if (!target) return;
+        pinned = i;
+        sync();
         track.scrollTo({left: target.offsetLeft - cards[0].offsetLeft, behavior:'smooth'});
       });
     });
@@ -1710,7 +1856,11 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
 
       var fd = new FormData(form);
       var payload = {};
-      fd.forEach(function(v,k){ if (typeof v === 'string') payload[k] = v; });
+      fd.forEach(function(v,k){
+        if (typeof v !== 'string') return;
+        if (payload[k] === undefined) payload[k] = v;
+        else payload[k] = payload[k] + ', ' + v;
+      });
       var ctl = ('AbortController' in window) ? new AbortController() : null;
       var timer = setTimeout(function(){ if (ctl) ctl.abort(); }, 22000);
 
