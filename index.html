@@ -38,6 +38,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://hangeul.pstatic.net" crossorigin>
+<link rel="preload" href="assets/fonts/MaruBuri-Regular.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/MaruBuri-SemiBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/MaruBuri-Bold.subset.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap">
 
 <script type="application/ld+json">
@@ -80,9 +83,15 @@
 
 <style>
 /* 표제 글자체 — 마루 부리 (MaruBuri) */
-@font-face{font-family:'MU Display';font-style:normal;font-weight:400;src:url('https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Regular.woff2') format('woff2');font-display:swap}
-@font-face{font-family:'MU Display';font-style:normal;font-weight:600;src:url('https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-SemiBold.woff2') format('woff2');font-display:swap}
-@font-face{font-family:'MU Display';font-style:normal;font-weight:700;src:url('https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Bold.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'MU Display';font-style:normal;font-weight:400;src:url('assets/fonts/MaruBuri-Regular.subset.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'MU Display';font-style:normal;font-weight:600;src:url('assets/fonts/MaruBuri-SemiBold.subset.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'MU Display';font-style:normal;font-weight:700;src:url('assets/fonts/MaruBuri-Bold.subset.woff2') format('woff2');font-display:swap}
+/* 서브셋에 없는 글자가 생기면(문구 수정 시) 원본 전체 MaruBuri로 대체 — work/index-stability-fix-2026-12-25/rebuild_fonts.py
+   unicode-range로 한글·라틴 등만 잡아 두어, 원래 MaruBuri에 없는 한자(無影)·기호(✕) 때문에
+   원본 통파일 1.35MB가 내려받아지는 일은 없음 */
+@font-face{font-family:'MU Display Full';font-style:normal;font-weight:400;src:url('https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Regular.woff2') format('woff2');font-display:swap;unicode-range:U+0020-007E,U+00A0-024F,U+2000-206F,U+3000-303F,U+3130-318F,U+AC00-D7A3,U+FF00-FFEF}
+@font-face{font-family:'MU Display Full';font-style:normal;font-weight:600;src:url('https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-SemiBold.woff2') format('woff2');font-display:swap;unicode-range:U+0020-007E,U+00A0-024F,U+2000-206F,U+3000-303F,U+3130-318F,U+AC00-D7A3,U+FF00-FFEF}
+@font-face{font-family:'MU Display Full';font-style:normal;font-weight:700;src:url('https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Bold.woff2') format('woff2');font-display:swap;unicode-range:U+0020-007E,U+00A0-024F,U+2000-206F,U+3000-303F,U+3130-318F,U+AC00-D7A3,U+FF00-FFEF}
 :root{
   --ink:#0E1015;
   --ink-2:#13161D;
@@ -97,7 +106,7 @@
   --line:rgba(212,218,227,.18);
   --line-soft:rgba(255,255,255,.07);
   --sans:"Noto Sans KR","Noto Sans CJK KR",-apple-system,BlinkMacSystemFont,"Malgun Gothic",system-ui,sans-serif;
-  --serif:"MU Display","Noto Serif KR","Noto Serif CJK KR",Georgia,"Times New Roman",serif;
+  --serif:"MU Display","MU Display Full","Noto Serif KR","Noto Serif CJK KR",Georgia,"Times New Roman",serif;
   --wrap:1180px;
   --header-h:74px;
 }
@@ -146,12 +155,10 @@ button{font-family:inherit}
 .site-header{
   position:fixed;top:0;left:0;right:0;z-index:100;
   border-bottom:1px solid transparent;
-  transition:background .3s ease,border-color .3s ease,backdrop-filter .3s;
+  transition:background .3s ease,border-color .3s ease;
 }
 .site-header.scrolled{
-  background:rgba(14,16,21,.88);
-  backdrop-filter:saturate(140%) blur(14px);
-  -webkit-backdrop-filter:saturate(140%) blur(14px);
+  background:rgba(14,16,21,.96);
   border-bottom-color:var(--line-soft);
 }
 .header-inner{height:var(--header-h);display:flex;align-items:center;gap:clamp(12px,2vw,28px)}
@@ -196,7 +203,6 @@ button{font-family:inherit}
 .menu-toggle[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
 .mobile-menu{
   display:none;border-top:1px solid var(--line-soft);background:rgba(14,16,21,.98);
-  backdrop-filter:blur(14px);
 }
 .mobile-menu.open{display:block}
 .mobile-menu a{
@@ -543,15 +549,14 @@ button{font-family:inherit}
 .s-card .s-tag{
   position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:5px;
   font-size:0.75rem;letter-spacing:.12em;color:var(--gold-2);font-weight:500;
-  background:rgba(8,9,12,.55);border:1px solid rgba(212,218,227,.32);padding:4px 7px;border-radius:2px;
-  backdrop-filter:blur(3px);
+  background:rgba(8,9,12,.74);border:1px solid rgba(212,218,227,.32);padding:4px 7px;border-radius:2px;
 }
 .s-card .s-tag svg{width:9px;height:11px;fill:var(--gold-2)}
 .s-card .s-play{
   position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);
   width:54px;height:54px;border-radius:50%;display:grid;place-items:center;
-  background:rgba(8,9,12,.44);border:1px solid rgba(212,218,227,.85);
-  backdrop-filter:blur(2px);transition:background .28s,transform .28s,border-color .28s;
+  background:rgba(8,9,12,.64);border:1px solid rgba(212,218,227,.85);
+  transition:background .28s,transform .28s,border-color .28s;
 }
 .s-card .s-play svg{width:18px;height:18px;margin-left:3px;fill:var(--gold-2);transition:fill .28s}
 .s-card:hover .s-play,.s-card:focus-visible .s-play{background:rgba(212,218,227,.94);border-color:var(--gold-2);transform:translate(-50%,-50%) scale(1.06)}
@@ -566,7 +571,7 @@ button{font-family:inherit}
   position:absolute;top:calc(50% - 8px);transform:translateY(-50%);z-index:3;
   width:40px;height:62px;display:grid;place-items:center;cursor:pointer;
   border:1px solid rgba(212,218,227,.32);border-radius:2px;
-  background:rgba(8,9,12,.8);color:var(--gold-2);backdrop-filter:blur(4px);
+  background:rgba(8,9,12,.9);color:var(--gold-2);
   transition:background .2s,border-color .2s,color .2s,opacity .2s;
 }
 .s-nav:hover:not(:disabled){background:rgba(212,218,227,.9);border-color:var(--gold);color:#0E1015}
@@ -586,14 +591,14 @@ dialog.shorts-modal{
   width:min(92vw, calc(78vh * 0.5625));aspect-ratio:9 / 16;max-height:92vh;
   box-shadow:0 34px 90px rgba(0,0,0,.82);overflow:hidden;
 }
-dialog.shorts-modal::backdrop{background:rgba(3,4,6,.88);backdrop-filter:blur(4px)}
+dialog.shorts-modal::backdrop{background:rgba(3,4,6,.92)}
 .sm-frame{position:relative;width:100%;height:100%;background:#000}
 .sm-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .sm-close{
   position:absolute;top:10px;right:10px;z-index:4;width:34px;height:34px;
   display:grid;place-items:center;border-radius:50%;cursor:pointer;
-  border:1px solid rgba(255,255,255,.28);background:rgba(8,9,12,.72);color:#F2F4F8;
-  font-size:0.875rem;line-height:1;backdrop-filter:blur(3px);transition:background .2s,border-color .2s;
+  border:1px solid rgba(255,255,255,.28);background:rgba(8,9,12,.85);color:#F2F4F8;
+  font-size:0.875rem;line-height:1;transition:background .2s,border-color .2s;
 }
 .sm-close:hover{background:rgba(212,218,227,.9);border-color:var(--gold);color:#0E1015}
 body.no-scroll{overflow:hidden}
@@ -723,7 +728,7 @@ dialog.modal{
   max-width:760px;width:calc(100% - 32px);max-height:86vh;padding:0;border-radius:3px;
   box-shadow:0 30px 80px rgba(0,0,0,.7);
 }
-dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
+dialog.modal::backdrop{background:rgba(4,5,8,.92)}
 .modal-head{
   position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:16px;
   padding:20px 24px;background:var(--ink-2);border-bottom:1px solid var(--line-soft);
@@ -904,8 +909,7 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
     position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:70;
     display:flex;flex-direction:column;gap:4px;padding:10px 8px;
     border:1px solid rgba(212,218,227,.26);
-    background:rgba(14,16,21,.76);
-    -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
+    background:rgba(14,16,21,.93);
     box-shadow:0 20px 44px rgba(0,0,0,.48);
   }
   .dock::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,rgba(212,218,227,0),var(--gold),rgba(212,218,227,0));opacity:.6}
@@ -1063,7 +1067,7 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
   .mbar{
     display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;position:fixed;left:0;right:0;bottom:0;z-index:60;
     padding:8px 10px calc(8px + env(safe-area-inset-bottom));
-    background:rgba(14,16,21,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    background:rgba(14,16,21,.97);
     border-top:1px solid rgba(212,218,227,.3);
   }
   .mbar a{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:0;height:50px;border-radius:2px;padding:0 4px;
@@ -1205,7 +1209,7 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
 .split-grid{display:grid;grid-template-columns:1fr 1px 1fr;align-items:stretch;background:rgba(20,23,31,.72);border:1px solid rgba(212,218,227,.22);border-radius:14px;overflow:hidden}
 .split-divider{background:linear-gradient(180deg,transparent,rgba(212,218,227,.45),transparent);width:1px}
 .split-card{position:relative;padding:26px 28px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;overflow:hidden}
-.split-card.is-sys::before{content:"";position:absolute;top:-10px;right:-10px;width:210px;height:150px;background:url('assets/cctv-dome-round.jpg') center/cover no-repeat;opacity:.14;filter:grayscale(1) brightness(.85);mask-image:radial-gradient(ellipse at 75% 25%,#000 10%,transparent 72%);-webkit-mask-image:radial-gradient(ellipse at 75% 25%,#000 10%,transparent 72%);pointer-events:none}
+.split-card.is-sys::before{content:"";position:absolute;top:-10px;right:-10px;width:210px;height:150px;background:url('assets/cctv-dome-round.webp') center/cover no-repeat;opacity:.14;filter:grayscale(1) brightness(.85);mask-image:radial-gradient(ellipse at 75% 25%,#000 10%,transparent 72%);-webkit-mask-image:radial-gradient(ellipse at 75% 25%,#000 10%,transparent 72%);pointer-events:none}
 .split-head{display:flex;align-items:center;gap:12px}
 .split-head img{width:38px;height:46px;object-fit:contain;flex:0 0 auto}
 .split-head img.split-my{width:auto;height:22px}
@@ -1303,7 +1307,7 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
 <header class="site-header" id="siteHeader">
   <div class="wrap header-inner">
     <a class="brand" href="#top" aria-label="무영인텔리전스 홈으로">
-      <img src="assets/logo-shield.png" alt="" width="26" height="32">
+      <picture><source srcset="assets/logo-shield-78.webp" type="image/webp"><img src="assets/logo-shield.png" alt="" width="26" height="32"></picture>
       <span class="brand-text">
         <strong>무영인텔리전스</strong>
         <em class="kci"><span class="bem-1">탐정 · 무영시스템</span><span class="bem-2"> CCTV·출입통제</span></em>
@@ -1342,7 +1346,7 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
     <div class="hero-bg" aria-hidden="true">
       <span class="hero-bg-l l1"></span>
     </div>
-    <img class="hero-mark" src="assets/logo-shield.png" alt="" aria-hidden="true" width="560" height="687">
+    <picture><source srcset="assets/logo-shield-full.webp" type="image/webp"><img class="hero-mark" src="assets/logo-shield.png" alt="" aria-hidden="true" width="560" height="687"></picture>
     <div class="wrap hero-grid">
       <div class="hero-badges">
         <span class="hero-eyebrow">
@@ -1400,7 +1404,7 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
         <div class="split-card is-det">
           <div>
             <div class="split-head">
-              <img src="assets/logo-shield.png" alt="무영인텔리전스 마크" width="38" height="46">
+              <picture><source srcset="assets/logo-shield-full.webp" type="image/webp"><img src="assets/logo-shield.png" alt="무영인텔리전스 마크" width="38" height="46"></picture>
               <div>
                 <div class="split-kicker">KCI한국탐정연맹중앙회</div>
                 <h2>무영인텔리전스 탐정</h2>
@@ -1918,7 +1922,7 @@ dialog.modal::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(3px)}
     <div class="foot-top">
       <div>
         <div class="foot-brand">
-          <img src="assets/logo-shield.png" alt="" width="34" height="42">
+          <picture><source srcset="assets/logo-shield-full.webp" type="image/webp"><img src="assets/logo-shield.png" alt="" width="34" height="42"></picture>
           <span>
             <strong>무영인텔리전스</strong>
             <em class="kci" style="font-size:0.75rem;letter-spacing:.02em">탐정 · 무영시스템</em>
