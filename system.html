@@ -423,6 +423,91 @@ button{font-family:inherit}
   .sc-guide{font-size:0.88rem}
   .story-note{font-size:0.82rem;padding:12px 13px}
 }
+/* ---------- story lightbox : 전/후 비교 팝업 ---------- */
+.story-card{cursor:pointer}
+.story-card:focus-visible{outline:2px solid #8FD3FF;outline-offset:3px}
+.sc-open{
+  position:relative;z-index:2;align-self:flex-end;margin-top:12px;
+  display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:6px 12px;
+  border-radius:999px;border:1px solid rgba(143,211,255,.30);
+  background:rgba(29,78,216,.20);color:#BFE0FF;
+  font-family:inherit;font-size:.76rem;font-weight:700;letter-spacing:-.005em;line-height:1.2;
+  cursor:pointer;touch-action:manipulation;transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease;
+}
+.sc-open .sc-open-arrow{font-size:.82rem;line-height:1;transition:transform .2s ease}
+.story-card:hover .sc-open,.sc-open:hover{background:#2563EB;border-color:#93C5FD;color:#fff}
+.story-card:hover .sc-open .sc-open-arrow,.sc-open:hover .sc-open-arrow{transform:translateX(2px)}
+.sc-open:focus-visible{outline:2px solid #8FD3FF;outline-offset:2px}
+
+.cmp-modal{
+  width:min(1080px,calc(100vw - 24px));max-width:none;max-height:calc(100svh - 20px);
+  margin:auto;padding:0;border:none;background:transparent;color:#E6F3FF;overflow:visible;
+}
+.cmp-modal::backdrop{background:rgba(3,7,16,.80);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.cmp-shell{
+  display:flex;flex-direction:column;max-height:calc(100svh - 20px);
+  background:linear-gradient(180deg,rgba(16,33,62,.98) 0%,rgba(7,16,31,.99) 100%);
+  border:1px solid rgba(143,211,255,.24);border-radius:20px;
+  box-shadow:0 40px 110px rgba(0,0,0,.66),inset 0 1px 0 rgba(255,255,255,.06);overflow:hidden;
+}
+.cmp-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px;border-bottom:1px solid rgba(143,211,255,.16);background:rgba(11,30,58,.72)}
+.cmp-head h2{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;font-size:clamp(1rem,1.6vw,1.18rem);font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.35}
+.cmp-no{font-size:.8rem;font-weight:800;letter-spacing:.10em;color:#8FD3FF;font-variant-numeric:tabular-nums}
+.cmp-sep{color:rgba(143,211,255,.55);font-weight:700}
+.cmp-close{flex:0 0 auto;width:38px;height:38px;border-radius:10px;border:1px solid rgba(147,197,253,.35);background:none;color:#93C5FD;font:inherit;font-size:1rem;line-height:1;display:grid;place-items:center;cursor:pointer;transition:background .2s ease,color .2s ease}
+.cmp-close:hover{background:rgba(147,197,253,.14);color:#fff}
+.cmp-close:focus-visible{outline:2px solid #8FD3FF;outline-offset:2px}
+.cmp-body{padding:16px 20px 20px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.cmp-frame{
+  position:relative;aspect-ratio:16/9;width:100%;border-radius:14px;overflow:hidden;
+  background:#0A1730;border:1px solid rgba(143,211,255,.20);
+  touch-action:none;cursor:ew-resize;user-select:none;-webkit-user-select:none;
+}
+.cmp-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.cmp-after-wrap{position:absolute;inset:0;clip-path:inset(0 0 0 var(--pos,50%))}
+.cmp-badge{position:absolute;top:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;font-size:.76rem;font-weight:700;letter-spacing:-.005em;line-height:1.2;white-space:nowrap;pointer-events:none;backdrop-filter:blur(4px)}
+.cmp-badge::before{content:"";width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+.cmp-badge-l{left:12px;background:rgba(7,16,32,.78);border:1px solid rgba(255,255,255,.26);color:#ECF1FA}
+.cmp-badge-l::before{background:#94A3B8}
+.cmp-badge-r{right:12px;background:rgba(29,78,216,.90);border:1px solid rgba(147,197,253,.55);color:#fff}
+.cmp-badge-r::before{background:#34D399}
+.cmp-handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);transform:translateX(-50%);z-index:3;width:44px;display:grid;place-items:center;cursor:ew-resize;touch-action:none;background:none;border:none;padding:0}
+.cmp-handle-line{position:absolute;top:0;bottom:0;left:50%;width:2px;transform:translateX(-50%);background:#fff;box-shadow:0 0 0 1px rgba(7,16,31,.35),0 0 14px rgba(143,211,255,.85)}
+.cmp-handle-knob{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#2563EB;border:2px solid #fff;color:#fff;font-size:1rem;font-weight:800;line-height:1;box-shadow:0 6px 18px rgba(0,0,0,.5);user-select:none}
+.cmp-handle:focus-visible{outline:none}
+.cmp-handle:focus-visible .cmp-handle-knob{outline:2px solid #8FD3FF;outline-offset:3px}
+.cmp-notice{margin:12px 2px 0;text-align:center;font-size:.78rem;line-height:1.6;color:rgba(160,186,224,.88);letter-spacing:-.005em}
+.cmp-chips{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.cmp-chips li{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;border:1px solid rgba(147,197,253,.26);background:rgba(255,255,255,.045);font-size:.78rem;font-weight:700;color:#DCE9FB;letter-spacing:-.005em;line-height:1.25}
+.cmp-chips li::before{content:"";width:6px;height:6px;border-radius:50%;background:#60A5FA;flex:0 0 auto}
+.cmp-actions{margin-top:16px;display:flex;justify-content:center}
+.cmp-cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 24px;
+  border-radius:999px;border:1px solid rgba(147,197,253,.55);
+  background:linear-gradient(180deg,#3B82F6 0%,#2563EB 100%);color:#fff;
+  font-family:inherit;font-size:.92rem;font-weight:800;letter-spacing:-.01em;line-height:1.2;
+  cursor:pointer;box-shadow:0 10px 26px rgba(29,78,216,.42);transition:filter .2s ease,transform .2s ease;
+}
+.cmp-cta:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.cmp-cta:focus-visible{outline:2px solid #8FD3FF;outline-offset:3px}
+.cmp-frame.is-loading::after{content:"이미지 불러오는 중…";position:absolute;inset:0;display:grid;place-items:center;background:rgba(7,16,31,.86);color:#93C5FD;font-size:.82rem;font-weight:600;z-index:4}
+html.cmp-open,html.cmp-open body{overflow:hidden}
+@media (max-width:640px){
+  .cmp-modal{width:calc(100vw - 12px);max-height:calc(100svh - 12px)}
+  .cmp-shell{max-height:calc(100svh - 12px);border-radius:16px}
+  .cmp-head{padding:12px 14px}
+  .cmp-close{width:36px;height:36px}
+  .cmp-body{padding:12px 12px 16px}
+  .cmp-frame{border-radius:10px}
+  .cmp-badge{top:8px;padding:5px 9px;font-size:.66rem}
+  .cmp-badge-l{left:8px}
+  .cmp-badge-r{right:8px}
+  .cmp-handle{width:40px}
+  .cmp-handle-knob{width:36px;height:36px;font-size:.9rem}
+  .cmp-notice{font-size:.72rem;margin-top:10px}
+  .cmp-chips li{font-size:.73rem;padding:6px 10px}
+  .cmp-cta{width:100%;min-height:48px}
+}
 /* ---------- story-end ---------- */
 
 /* ---------- band (black strip) ---------- */
@@ -1105,67 +1190,75 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
         <p class="story-lead">아파트부터 요양원·산후조리원, 공장·물류창고, 학교·어린이집·유치원, 상가·매장·사무실까지. 기존 CCTV에 연결(사전 확인)해 AI 감지와 가림을 더할 때 각 현장에서 먼저 보는 장면입니다.</p>
       </div>
       <ol class="story-grid">
-        <li class="story-card">
+        <li class="story-card" data-compare="01" data-type="아파트·공동주택" data-after-label="AI 감지 · 얼굴·번호판 가리기" data-notice="※ 이해를 돕기 위한 연출 예시 이미지 (실제 사건·설치 화면 아님) · AI 영상분석은 선택 모듈이며 최종 판단은 담당자가 합니다." data-chips="화재·연기|침입·위험구역|얼굴·번호판 가리기(비식별화)" tabindex="0">
           <img class="sc-wm" src="assets/story-wm-01.webp" alt="" aria-hidden="true" width="800" height="500" loading="lazy" decoding="async">
           <div class="sc-top">
             <span class="sc-no">01</span><span class="sc-sep" aria-hidden="true">·</span><span class="sc-tag">아파트·공동주택</span>
           </div>
           <p class="sc-scene">지하주차장·승강기·공용부, 영상 요청이 잦은 곳. 밤 시간대 순찰이 닿지 않는 구역이 있고, 영상을 열면 다른 입주민 얼굴과 차량 번호판까지 함께 보입니다.</p>
           <p class="sc-guide"><span class="sc-arrow" aria-hidden="true">→</span><span>기존 CCTV에 연결(사전 확인) 가능 여부부터 봅니다. 야간 배회·침입 감지 알림(보조 기능)과 얼굴·번호판 모자이크(실시간·보관 영상 가리기)를 기본으로 안내합니다.</span></p>
+          <button type="button" class="sc-open" aria-haspopup="dialog" aria-label="01 아파트·공동주택 화면 미리보기 — 일반 CCTV 화면과 AI 적용 화면 비교">화면 미리보기 <span class="sc-open-arrow" aria-hidden="true">→</span></button>
         </li>
-        <li class="story-card">
+        <li class="story-card" data-compare="02" data-type="요양원·요양병원" data-after-label="얼굴 가리기 · AI 적용" data-notice="※ 이해를 돕기 위한 연출 예시 이미지 (실제 설치·제품 화면 아님) · AI 영상분석은 선택 모듈이며 최종 판단은 담당자가 합니다." data-chips="쓰러짐|폭력·이상행동|얼굴·번호판 가리기(비식별화)" tabindex="0">
           <img class="sc-wm" src="assets/story-wm-02.webp" alt="" aria-hidden="true" width="800" height="500" loading="lazy" decoding="async">
           <div class="sc-top">
             <span class="sc-no">02</span><span class="sc-sep" aria-hidden="true">·</span><span class="sc-tag">요양병원 · 요양원</span>
           </div>
           <p class="sc-scene">어르신이 오가는 복도·출입구. 넘어짐이 걱정되고, 다른 어르신·보호자 개인정보도 함께 챙겨야 합니다.</p>
           <p class="sc-guide"><span class="sc-arrow" aria-hidden="true">→</span><span>복도·출입구를 감지 구역으로 정해 넘어짐·이상행동 알림(보조 기능)을 검토하고, 얼굴 가림을 기본으로 둡니다. 시설 유형별 기준에 맞춰 안내합니다.</span></p>
+          <button type="button" class="sc-open" aria-haspopup="dialog" aria-label="02 요양병원 · 요양원 화면 미리보기 — 일반 CCTV 화면과 AI 적용 화면 비교">화면 미리보기 <span class="sc-open-arrow" aria-hidden="true">→</span></button>
         </li>
-        <li class="story-card">
+        <li class="story-card" data-compare="03" data-type="공사 현장" data-after-label="AI 감지 · 얼굴 가리기" data-notice="※ 이해를 돕기 위한 연출 예시 이미지 (실제 설치·제품 화면 아님) · AI 영상분석은 선택 모듈이며 최종 판단은 담당자가 합니다." data-chips="침입·위험구역|화재·연기|얼굴·번호판 가리기(비식별화)" tabindex="0">
           <img class="sc-wm" src="assets/story-wm-03.webp" alt="" aria-hidden="true" width="800" height="500" loading="lazy" decoding="async">
           <div class="sc-top">
             <span class="sc-no">03</span><span class="sc-sep" aria-hidden="true">·</span><span class="sc-tag">공사 현장</span>
           </div>
           <p class="sc-scene">야간 자재 구역과 외곽 출입로. 일과 후 비어 있는 자재 구역, 공사 단계마다 바뀌는 가설 동선.</p>
           <p class="sc-guide"><span class="sc-arrow" aria-hidden="true">→</span><span>가상펜스로 경계를 정해 침입·배회를 알림(보조 기능) 받고, 가설 카메라를 그대로 연결할 수 있는지 확인합니다.</span></p>
+          <button type="button" class="sc-open" aria-haspopup="dialog" aria-label="03 공사 현장 화면 미리보기 — 일반 CCTV 화면과 AI 적용 화면 비교">화면 미리보기 <span class="sc-open-arrow" aria-hidden="true">→</span></button>
         </li>
-        <li class="story-card">
+        <li class="story-card" data-compare="04" data-type="보안·출입관리 시설" data-after-label="AI 감지 · 얼굴 가리기" data-notice="※ 이해를 돕기 위한 연출 예시 이미지 (실제 설치·제품 화면 아님) · AI 영상분석은 선택 모듈이며 최종 판단은 담당자가 합니다." data-chips="침입·위험구역|얼굴·번호판 가리기(비식별화)" tabindex="0">
           <img class="sc-wm" src="assets/story-wm-04.webp" alt="" aria-hidden="true" width="800" height="500" loading="lazy" decoding="async">
           <div class="sc-top">
             <span class="sc-no">04</span><span class="sc-sep" aria-hidden="true">·</span><span class="sc-tag">보안·출입관리 시설</span>
           </div>
           <p class="sc-scene">넓은 부지, 밤에 더 까다로운 경계. 조경·담장·출입문이 넓은 공간은 카메라 수만 늘려서는 남는 구역이 생깁니다.</p>
           <p class="sc-guide"><span class="sc-arrow" aria-hidden="true">→</span><span>외곽 4면 가상펜스와 오경보 필터링(개발사 측정 최대 99%)으로 경계를 보완하고, 영상 반출 이력을 자동으로 남깁니다.</span></p>
+          <button type="button" class="sc-open" aria-haspopup="dialog" aria-label="04 보안·출입관리 시설 화면 미리보기 — 일반 CCTV 화면과 AI 적용 화면 비교">화면 미리보기 <span class="sc-open-arrow" aria-hidden="true">→</span></button>
         </li>
-        <li class="story-card">
+        <li class="story-card" data-compare="05" data-type="산후조리원·병원" data-after-label="얼굴 가리기 · AI 적용" data-notice="※ 이해를 돕기 위한 연출 예시 이미지 (실제 설치·제품 화면 아님) · AI 영상분석은 선택 모듈이며 최종 판단은 담당자가 합니다." data-chips="얼굴·번호판 가리기(비식별화)|쓰러짐" tabindex="0">
           <img class="sc-wm" src="assets/story-wm-05.webp" alt="" aria-hidden="true" width="800" height="500" loading="lazy" decoding="async">
           <div class="sc-top">
             <span class="sc-no">05</span><span class="sc-sep" aria-hidden="true">·</span><span class="sc-tag">산후조리원 · 병원</span>
           </div>
           <p class="sc-scene">산모·아기·보호자가 머무는 공간. 면회·출입 동선과 영상 확인 요청이 민감하고, 다른 아기와 가족 화면이 함께 보이지 않게 해야 합니다.</p>
           <p class="sc-guide"><span class="sc-arrow" aria-hidden="true">→</span><span>영상 가림을 기본으로 두고, 열람·반출 기준은 상담 때 먼저 정리합니다.</span></p>
+          <button type="button" class="sc-open" aria-haspopup="dialog" aria-label="05 산후조리원 · 병원 화면 미리보기 — 일반 CCTV 화면과 AI 적용 화면 비교">화면 미리보기 <span class="sc-open-arrow" aria-hidden="true">→</span></button>
         </li>
-        <li class="story-card">
+        <li class="story-card" data-compare="06" data-type="공장·창고·주차장" data-after-label="AI 감지 · 얼굴 가리기" data-notice="※ 이해를 돕기 위한 연출 예시 이미지 (실제 설치·제품 화면 아님) · AI 영상분석은 선택 모듈이며 최종 판단은 담당자가 합니다." data-chips="화재·연기|침입·위험구역|얼굴·번호판 가리기(비식별화)" tabindex="0">
           <img class="sc-wm" src="assets/story-wm-06.webp" alt="" aria-hidden="true" width="800" height="500" loading="lazy" decoding="async">
           <div class="sc-top">
             <span class="sc-no">06</span><span class="sc-sep" aria-hidden="true">·</span><span class="sc-tag">공장·물류창고</span>
           </div>
           <p class="sc-scene">넓은 작업장과 야간 출입 동선. 지게차·화물차가 오가는 하역 구역과 적재물에 가려 화면에 잘 담기지 않는 구석이 있습니다.</p>
           <p class="sc-guide"><span class="sc-arrow" aria-hidden="true">→</span><span>불꽃·연기·침입·차량식별·추적 감지 알림(보조 기능)과 기존 CCTV 연결(사전 확인) 가능 여부를 함께 검토합니다.</span></p>
+          <button type="button" class="sc-open" aria-haspopup="dialog" aria-label="06 공장·물류창고 화면 미리보기 — 일반 CCTV 화면과 AI 적용 화면 비교">화면 미리보기 <span class="sc-open-arrow" aria-hidden="true">→</span></button>
         </li>
-        <li class="story-card sc-pattern">
+        <li class="story-card sc-pattern" data-compare="07" data-type="학교·어린이집·유치원" data-after-label="얼굴 가리기 · AI 적용" data-notice="※ 이해를 돕기 위한 연출 예시 이미지 (실제 설치·제품 화면 아님) · AI 영상분석은 선택 모듈이며 최종 판단은 담당자가 합니다." data-chips="폭력·이상행동|쓰러짐|얼굴·번호판 가리기(비식별화)" tabindex="0">
           <div class="sc-top">
             <span class="sc-no">07</span><span class="sc-sep" aria-hidden="true">·</span><span class="sc-tag">학교·어린이집·유치원</span>
           </div>
           <p class="sc-scene">교문·복도·운동장, 학생과 아동 안전이 우선인 곳. 사람이 모든 화면을 계속 지켜보기 어렵고, 열람 요청 시 다른 학생·교직원 얼굴까지 함께 보입니다.</p>
           <p class="sc-guide"><span class="sc-arrow" aria-hidden="true">→</span><span>기존 CCTV에 연결(사전 확인) 가능 여부부터 확인합니다. 침입·배회·싸움·넘어짐 알림(보조 기능)과 얼굴 모자이크(실시간·보관 영상 가리기)를 안내합니다.</span></p>
+          <button type="button" class="sc-open" aria-haspopup="dialog" aria-label="07 학교·어린이집·유치원 화면 미리보기 — 일반 CCTV 화면과 AI 적용 화면 비교">화면 미리보기 <span class="sc-open-arrow" aria-hidden="true">→</span></button>
         </li>
-        <li class="story-card sc-pattern">
+        <li class="story-card sc-pattern" data-compare="08" data-type="상가·매장·사무실" data-after-label="얼굴 가리기 · AI 적용" data-notice="※ 이해를 돕기 위한 연출 예시 이미지 (실제 설치·제품 화면 아님) · AI 영상분석은 선택 모듈이며 최종 판단은 담당자가 합니다." data-chips="침입·위험구역|화재·연기|얼굴·번호판 가리기(비식별화)" tabindex="0">
           <div class="sc-top">
             <span class="sc-no">08</span><span class="sc-sep" aria-hidden="true">·</span><span class="sc-tag">상가·매장·사무실</span>
           </div>
           <p class="sc-scene">출입구·계산대·창고, 무인·야간 운영이 잦은 곳. 기존 카메라가 있어도 교체 비용이 부담되고, 사각지대와 분쟁 상황 확인이 늦어집니다.</p>
           <p class="sc-guide"><span class="sc-arrow" aria-hidden="true">→</span><span>기존 CCTV·NVR에 HDMI 출력 연결(사전 확인)을 먼저 검토합니다. 야간 침입·불꽃·배회 알림(보조 기능)과 출입 동선·역광 각도 조정을 함께 안내합니다.</span></p>
+          <button type="button" class="sc-open" aria-haspopup="dialog" aria-label="08 상가·매장·사무실 화면 미리보기 — 일반 CCTV 화면과 AI 적용 화면 비교">화면 미리보기 <span class="sc-open-arrow" aria-hidden="true">→</span></button>
         </li>
       </ol>
       <p class="story-note">영상 가림과 감지 알림은 담당자의 확인을 돕는 보조 수단입니다. 화면 각도·조명·가림 상태에 따라 가림이나 감지가 빠질 수 있고, 카메라에 잡히지 않는 곳은 AI도 볼 수 없으므로 위치·각도 설계로 함께 보완합니다. 내보내기 전에 담당자가 영상을 확인해 주세요. 영상 설치 목적·보관 기간·열람 권한은 이용기관이 정합니다. AI CCTV·비식별화는 협력사 ㈜지에스피솔루션 · 삐삐AI와 함께하며, 모자이크(실시간·보관 영상 가리기)는 기본입니다. 수치는 개발사 측정 기준(최대값)이며 설치 환경에 따라 달라질 수 있습니다. 무영시스템은 사전 설계와 솔루션 연결을 맡고, 계약·공급·설치·A/S는 제휴 시공업체가 진행합니다.</p>
@@ -1844,6 +1937,35 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
   </div>
 </footer>
 
+<!-- STORY COMPARE LIGHTBOX (현장별 전/후 비교 팝업) -->
+<dialog class="cmp-modal" id="storyModal" aria-labelledby="cmpTitle">
+  <div class="cmp-shell">
+    <div class="cmp-head">
+      <h2 id="cmpTitle"><span class="cmp-no" id="cmpNo">01</span><span class="cmp-sep" aria-hidden="true">·</span><span class="cmp-tag" id="cmpTag">아파트·공동주택</span></h2>
+      <button type="button" class="cmp-close" id="cmpClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="cmp-body">
+      <div class="cmp-frame is-loading" id="cmpFrame">
+        <img class="cmp-img cmp-before" id="cmpBefore" alt="" width="1200" height="675" decoding="async" draggable="false">
+        <div class="cmp-after-wrap" id="cmpAfterWrap">
+          <img class="cmp-img cmp-after" id="cmpAfter" alt="" width="1200" height="675" decoding="async" draggable="false">
+        </div>
+        <span class="cmp-badge cmp-badge-l">일반 CCTV 화면</span>
+        <span class="cmp-badge cmp-badge-r" id="cmpAfterBadge">얼굴 가리기 · AI 적용</span>
+        <button type="button" class="cmp-handle" id="cmpHandle" role="slider" aria-label="전/후 비교 슬라이더" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-orientation="horizontal">
+          <span class="cmp-handle-line" aria-hidden="true"></span>
+          <span class="cmp-handle-knob" aria-hidden="true">⇄</span>
+        </button>
+      </div>
+      <p class="cmp-notice" id="cmpNotice"></p>
+      <ul class="cmp-chips" id="cmpChips" aria-label="핵심 적용 포인트"></ul>
+      <div class="cmp-actions">
+        <button type="button" class="cmp-cta" id="cmpCta">이 현장 기준으로 문의하기 <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
 <!-- POLICY MODALS (개인정보처리방침 · 이용약관) -->
 <dialog class="policy-modal" id="privacy" aria-labelledby="privacyTitle">
   <div class="pm-head">
@@ -2372,6 +2494,187 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
   };
   fromHash();
   window.addEventListener('hashchange', fromHash);
+})();
+</script>
+
+<script>
+/* 현장별 카드 클릭 → 드래그·터치·화살표키 전/후 비교 팝업 (2026-12-25) */
+(function(){
+  var dlg = document.getElementById('storyModal');
+  var grid = document.querySelector('.story-grid');
+  if (!dlg || !grid) return;
+  var frame = document.getElementById('cmpFrame');
+  var imgB = document.getElementById('cmpBefore');
+  var imgA = document.getElementById('cmpAfter');
+  var handle = document.getElementById('cmpHandle');
+  var elNo = document.getElementById('cmpNo');
+  var elTag = document.getElementById('cmpTag');
+  var elBadgeR = document.getElementById('cmpAfterBadge');
+  var elNotice = document.getElementById('cmpNotice');
+  var elChips = document.getElementById('cmpChips');
+  var btnClose = document.getElementById('cmpClose');
+  var btnCta = document.getElementById('cmpCta');
+
+  var lastTrigger = null;
+  var currentCard = null;
+  var pos = 50;
+  var dragging = false;
+  var activePointer = null;
+  var loadToken = 0;
+
+  function setPos(p){
+    p = Math.max(0, Math.min(100, p));
+    pos = p;
+    frame.style.setProperty('--pos', p.toFixed(2) + '%');
+    handle.setAttribute('aria-valuenow', String(Math.round(p)));
+    handle.setAttribute('aria-valuetext', Math.round(p) + '% — 왼쪽은 일반 CCTV 화면, 오른쪽은 AI 적용 화면');
+  }
+  function posFromEvent(e){
+    var r = frame.getBoundingClientRect();
+    if (!r.width) return pos;
+    return ((e.clientX - r.left) / r.width) * 100;
+  }
+  frame.addEventListener('pointerdown', function(e){
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    dragging = true;
+    activePointer = e.pointerId;
+    try { frame.setPointerCapture(e.pointerId); } catch (err) {}
+    setPos(posFromEvent(e));
+    e.preventDefault();
+  });
+  frame.addEventListener('pointermove', function(e){
+    if (!dragging || e.pointerId !== activePointer) return;
+    setPos(posFromEvent(e));
+    e.preventDefault();
+  });
+  function endDrag(e){
+    if (e && activePointer !== null && e.pointerId !== activePointer) return;
+    dragging = false;
+    activePointer = null;
+  }
+  frame.addEventListener('pointerup', endDrag);
+  frame.addEventListener('pointercancel', endDrag);
+  frame.addEventListener('lostpointercapture', endDrag);
+
+  handle.addEventListener('keydown', function(e){
+    var step = e.shiftKey ? 10 : 2, next = null;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') next = pos - step;
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') next = pos + step;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = 100;
+    if (next === null) return;
+    e.preventDefault();
+    setPos(next);
+  });
+
+  function fillModal(card){
+    var id = card.getAttribute('data-compare');
+    var nameEl = card.querySelector('.sc-tag');
+    var name = nameEl ? nameEl.textContent : '';
+    elNo.textContent = id;
+    elTag.textContent = name;
+    elBadgeR.textContent = card.getAttribute('data-after-label') || '얼굴 가리기 · AI 적용';
+    elNotice.textContent = card.getAttribute('data-notice') || '';
+    elChips.innerHTML = '';
+    (card.getAttribute('data-chips') || '').split('|').forEach(function(t){
+      if (!t) return;
+      var li = document.createElement('li');
+      li.textContent = t;
+      elChips.appendChild(li);
+    });
+    imgB.alt = name + ' 일반 CCTV 화면 예시';
+    imgA.alt = name + ' 얼굴 가리기 · AI 적용 화면 예시';
+    if (frame.getAttribute('data-loaded') === id) return;
+    frame.setAttribute('data-loaded', id);
+    frame.classList.add('is-loading');
+    var token = ++loadToken;
+    var pending = 2;
+    function done(){
+      if (token !== loadToken) return;
+      pending -= 1;
+      if (pending <= 0) frame.classList.remove('is-loading');
+    }
+    function attach(img, url){
+      var fired = false;
+      function fin(){ if (fired) return; fired = true; img.onload = null; img.onerror = null; done(); }
+      img.onload = fin;
+      img.onerror = fin;
+      img.src = url;
+      if (img.complete && img.naturalWidth) fin();
+    }
+    attach(imgB, 'assets/story-compare/' + id + '-before.webp');
+    attach(imgA, 'assets/story-compare/' + id + '-after.webp');
+  }
+
+  function openCard(card, trigger){
+    if (!card || dlg.open) return;
+    currentCard = card;
+    lastTrigger = trigger || card.querySelector('.sc-open') || card;
+    fillModal(card);
+    setPos(50);
+    if (typeof dlg.showModal === 'function') { if (!dlg.open) dlg.showModal(); }
+    else { dlg.setAttribute('open', ''); }
+    document.documentElement.classList.add('cmp-open');
+    try { handle.focus({preventScroll: true}); } catch (err) { handle.focus(); }
+  }
+  function closeModal(){
+    if (dlg.close) dlg.close(); else { dlg.removeAttribute('open'); }
+  }
+
+  btnClose.addEventListener('click', closeModal);
+  dlg.addEventListener('click', function(e){ if (e.target === dlg) closeModal(); });
+  dlg.addEventListener('cancel', function(){ dragging = false; });
+  dlg.addEventListener('close', function(){
+    document.documentElement.classList.remove('cmp-open');
+    dragging = false;
+    activePointer = null;
+    if (lastTrigger && lastTrigger.focus) {
+      try { lastTrigger.focus({preventScroll: true}); } catch (err) { lastTrigger.focus(); }
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && dlg.open) { e.preventDefault(); closeModal(); }
+  });
+
+  grid.addEventListener('click', function(e){
+    var card = e.target && e.target.closest ? e.target.closest('.story-card') : null;
+    if (!card || !grid.contains(card)) return;
+    var btn = card.querySelector('.sc-open');
+    openCard(card, btn || card);
+  });
+  grid.addEventListener('keydown', function(e){
+    if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+    var t = e.target;
+    if (t && t.classList && t.classList.contains('story-card')) {
+      e.preventDefault();
+      openCard(t, t.querySelector('.sc-open') || t);
+    }
+  });
+
+  btnCta.addEventListener('click', function(){
+    var type = currentCard ? (currentCard.getAttribute('data-type') || '') : '';
+    closeModal();
+    var sel = document.getElementById('s-type');
+    if (sel && type) {
+      for (var i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].textContent === type) {
+          sel.selectedIndex = i;
+          try { sel.dispatchEvent(new Event('change', {bubbles: true})); } catch (err) {}
+          break;
+        }
+      }
+    }
+    var target = document.getElementById('contact') || document.getElementById('consult');
+    window.setTimeout(function(){
+      if (target) {
+        try { target.scrollIntoView({behavior: 'smooth', block: 'start'}); }
+        catch (err) { target.scrollIntoView(); }
+      }
+      window.setTimeout(function(){
+        if (sel) { try { sel.focus({preventScroll: true}); } catch (err) {} }
+      }, 650);
+    }, 90);
+  });
 })();
 </script>
 
