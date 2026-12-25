@@ -256,9 +256,9 @@ button{font-family:inherit}
 }
 .hero-eyebrow::before{content:"";display:block;flex:0 0 auto;width:28px;height:1px;background:linear-gradient(90deg,#60A5FA,rgba(96,165,250,.15))}
 .hero-title{
-  margin-top:clamp(14px,1.9vw,24px);
+  margin-top:clamp(14px,1.7vw,22px);
   font-weight:800;color:#fff;
-  font-size:clamp(2.25rem,4.6vw,4.5rem);line-height:1.14;letter-spacing:-.03em;
+  font-size:clamp(2.05rem,3.5vw,3.4rem);line-height:1.16;letter-spacing:-.038em;
   text-shadow:0 2px 26px rgba(2,6,14,.35);
 }
 .hero-title .line{display:block;width:-webkit-fit-content;width:fit-content;max-width:100%}
@@ -689,6 +689,50 @@ dialog.policy-modal::backdrop{background:rgba(3,7,16,.78);-webkit-backdrop-filte
 
 /* ---------- AI CCTV · 비식별화 (협력사) ---------- */
 /* ---------- AI CCTV · 비식별화 (협력사) — 연결 구조 띠 · 수치 띠 · 구성 3칸 ---------- */
+/* AI 감지 7종 · 앱 알림 하이라이트 배너 (딥 네이비) */
+.ai-alert{margin-top:clamp(22px,2.8vw,34px);position:relative;overflow:hidden;isolation:isolate;border-radius:22px;border:1px solid rgba(147,197,253,.22);color:#fff;
+  background:
+    radial-gradient(ellipse 62% 86% at 92% 4%, rgba(37,99,235,.42), transparent 64%),
+    radial-gradient(ellipse 52% 70% at 0% 100%, rgba(0,71,186,.30), transparent 68%),
+    linear-gradient(135deg,#0D2448 0%,#0A1B36 100%);
+  padding:clamp(20px,2.9vw,36px);display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:clamp(20px,2.8vw,38px);align-items:center}
+.ai-alert-copy,.ai-alert-preview{min-width:0}
+.ai-alert-kicker{display:inline-flex;align-items:center;gap:9px;font-size:0.72rem;font-weight:800;letter-spacing:.15em;line-height:1.4;color:#93C5FD}
+.ai-alert-kicker::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:#60A5FA;box-shadow:0 0 0 4px rgba(96,165,250,.20)}
+.ai-alert-title{margin:12px 0 0;font-weight:800;font-size:clamp(1.5rem,2.35vw,2.05rem);line-height:1.26;letter-spacing:-.03em;color:#fff;word-break:keep-all}
+.ai-alert-title .aat-line{display:block}
+.ai-alert-title .aat-grad{background:linear-gradient(120deg,#FFFFFF 0%,#93C5FD 58%,#60A5FA 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none}
+.ai-alert-desc{margin-top:12px;font-size:clamp(0.9rem,1.05vw,0.97rem);line-height:1.72;color:rgba(226,232,240,.88);letter-spacing:-.01em}
+.ai-alert-badge{display:inline-flex;align-items:center;vertical-align:middle;margin-left:6px;padding:3px 12px;border-radius:999px;background:linear-gradient(135deg,#1D4ED8 0%,#2563EB 100%);border:1px solid rgba(147,197,253,.55);color:#fff;font-size:0.78rem;font-weight:800;letter-spacing:-.01em;line-height:1.5;white-space:nowrap;box-shadow:0 6px 16px rgba(13,36,72,.45)}
+.ai-alert-chips{margin-top:18px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.ai-alert-chips li{display:inline-flex;align-items:center;gap:7px;min-width:0;padding:7px 12px;border-radius:10px;background:rgba(147,197,253,.09);border:1px solid rgba(147,197,253,.24);color:#E8EEF9;font-size:0.84rem;font-weight:700;letter-spacing:-.01em;line-height:1.35;white-space:nowrap}
+.ai-alert-chips svg{width:17px;height:17px;flex:0 0 auto;fill:none;stroke:#93C5FD;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ai-alert-preview{display:flex;justify-content:flex-end}
+.ai-notif{position:relative;margin:0;width:100%;max-width:400px;background:#F8FAFC;color:var(--ink);border-radius:18px;padding:16px 18px 13px 20px;overflow:hidden;box-shadow:0 24px 50px rgba(2,8,22,.45)}
+.ai-notif::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(180deg,#60A5FA,#1D4ED8)}
+.ain-head{display:flex;align-items:center;gap:9px;min-width:0}
+.ain-app{flex:0 0 auto;width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#1D4ED8,#2563EB);display:grid;place-items:center}
+.ain-app svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ain-appname{font-size:0.8rem;font-weight:800;color:var(--blue-2);letter-spacing:-.01em;line-height:1.3}
+.ain-time{margin-left:auto;flex:0 0 auto;font-size:0.74rem;font-weight:600;color:var(--muted);line-height:1.3}
+.ain-title{margin-top:11px;font-size:clamp(1rem,1.25vw,1.1rem);font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.4}
+.ain-sub{margin-top:4px;font-size:0.84rem;line-height:1.6;color:var(--slate);letter-spacing:-.01em}
+.ain-tags{margin-top:11px;display:flex;flex-wrap:wrap;gap:6px}
+.ain-tags span{padding:4px 10px;border-radius:999px;background:#E0EAFF;color:var(--blue-2);font-size:0.76rem;font-weight:800;line-height:1.4;letter-spacing:-.01em}
+.ain-note{display:block;margin-top:12px;padding-top:9px;border-top:1px dashed #CBD5E1;font-size:0.72rem;font-weight:600;line-height:1.45;color:var(--muted);letter-spacing:-.01em;text-align:right}
+@media (max-width:860px){
+  .ai-alert{grid-template-columns:minmax(0,1fr);gap:22px;align-items:start}
+  .ai-alert-preview{justify-content:flex-start}
+  .ai-notif{max-width:440px}
+}
+@media (max-width:720px){
+  .ai-alert{border-radius:18px;padding:20px 18px}
+  .ai-alert-kicker{font-size:0.66rem;letter-spacing:.12em}
+  .ai-alert-title{font-size:clamp(1.2rem,5.5vw,1.9rem);line-height:1.3}
+  .ai-alert-chips{gap:7px}
+  .ai-alert-chips li{padding:6px 10px;font-size:0.8rem;gap:6px}
+  .ai-notif{max-width:none;padding:14px 14px 12px 17px}
+}
 .ai-grid{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .ai-grid .card{padding:clamp(20px,2.2vw,26px)}
 .ai-grid .card h3{margin-top:14px;font-size:clamp(1.02rem,1.3vw,1.16rem);line-height:1.45}
@@ -782,7 +826,7 @@ dialog.policy-modal::backdrop{background:rgba(3,7,16,.78);-webkit-backdrop-filte
   }
   .hero-eyebrow{font-size:0.62rem;letter-spacing:.11em;gap:8px}
   .hero-eyebrow::before{width:16px}
-  .hero-title{margin-top:12px;font-size:clamp(1.85rem,8.0vw,2.35rem);line-height:1.16;word-break:keep-all}
+  .hero-title{margin-top:12px;font-size:clamp(1.1rem,6.15vw,2.1rem);line-height:1.22;letter-spacing:-.042em;word-break:keep-all}
   .hero-lede{margin-top:14px;font-size:0.93rem;line-height:1.66}
   .hero-slider{margin-top:18px;max-width:none}
   .hero-slides{min-height:122px}
@@ -947,7 +991,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
       <p class="hero-eyebrow">MUYOUNG SYSTEM · AI CCTV &amp; ACCESS CONTROL</p>
 
       <h1 class="hero-title" id="heroTitle">
-        <span class="line">기존 CCTV에 AI를 얹습니다</span>
+        <span class="line">기존 CCTV에 AI 기술을 탑재합니다</span>
         <span class="line grad">필요한 자리에 맞게 설계합니다</span>
       </h1>
 
@@ -1224,6 +1268,40 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
         <p class="lead">무영시스템은 협력사 ㈜지에스피솔루션 · 삐삐AI와 함께합니다.<br>기존 CCTV·IP카메라·NVR의 HDMI 출력에 연결하는 소프트웨어 방식이라, 카메라 교체 없이 AI 감지와 비식별화를 더할 수 있습니다. 연결 가능 여부는 사전 확인합니다.</p>
       </div>
 
+      <!-- 0. AI 감지 7종 · 앱 알림 하이라이트 배너 -->
+      <div class="ai-alert" role="group" aria-labelledby="aiAlertTitle">
+        <div class="ai-alert-copy">
+          <span class="ai-alert-kicker">AI DETECTION · REAL-TIME ALERT</span>
+          <h3 class="ai-alert-title" id="aiAlertTitle">
+            <span class="aat-line">AI 감지 7종</span>
+            <span class="aat-line"><span class="aat-grad">발생 즉시 휴대폰 앱으로</span> 알림</span>
+          </h3>
+          <p class="ai-alert-desc">감지 시 위치·시간·스크린샷을 휴대폰 앱으로 전달합니다. <span class="ai-alert-badge">수신 3명 기본 포함</span></p>
+          <ul class="ai-alert-chips" aria-label="AI 감지 7종">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 3.5z"/></svg>불꽃·연기</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg>침입</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="7.5" r="3.2"/><path d="M2.5 20.5v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1"/><path d="M20 4.5v6"/><path d="M20 14.5h.01"/></svg>이상행동</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6-1.2 2.4h2.4L12 7.4"/><circle cx="6.5" cy="10" r="2.4"/><path d="M2 20.5v-.7a4.5 4.5 0 0 1 4.5-4.5h0a4.5 4.5 0 0 1 4.5 4.5v.7"/><circle cx="17.5" cy="10" r="2.4"/><path d="M22 20.5v-.7a4.5 4.5 0 0 0-4.5-4.5h0a4.5 4.5 0 0 0-4.5 4.5v.7"/></svg>싸움</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5h18"/><circle cx="17.2" cy="6.8" r="2.4"/><path d="M15.6 8.9 10.4 13.6"/><path d="M13 11.1l3.6 2.4"/><path d="M10.4 13.6 5.8 14.4"/><path d="M10.4 13.6 8.4 18"/></svg>넘어짐</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.3-1.4.7l-1.4 2.1C2 10.2 2 10.6 2 11v5c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>차량식별·추적</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/><path d="M16 17h4"/><path d="M4 13h4"/></svg>배회</li>
+          </ul>
+        </div>
+        <div class="ai-alert-preview">
+          <figure class="ai-notif">
+            <div class="ain-head">
+              <span class="ain-app" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.4 3.1 8.1 7.5 9.5 4.4-1.4 7.5-5.1 7.5-9.5V6L12 3Z"/><path d="m9.2 12 2.1 2.1 4-4.2"/></svg></span>
+              <span class="ain-appname">AI 감지 알림</span>
+              <span class="ain-time">방금 전</span>
+            </div>
+            <p class="ain-title">침입 감지 · 후문 주차장</p>
+            <p class="ain-sub">위치·시간·현장 스크린샷이 함께 전송됩니다.</p>
+            <div class="ain-tags"><span>위치</span><span>시간</span><span>스크린샷</span></div>
+            <figcaption class="ain-note">연출 예시 · 실제 앱 화면 아님</figcaption>
+          </figure>
+        </div>
+      </div>
+
       <!-- A. 연결 구조 띠 -->
       <div class="ai-flow" role="group" aria-label="AI CCTV 연결 구조">
         <div class="ai-flow-steps">
@@ -1265,7 +1343,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
         <li class="card">
           <div class="card-top"><span class="idx">05</span></div>
           <h3>AI 감지 7종 · 앱 알림</h3>
-          <p>불꽃·연기, 침입, 이상행동, 싸움, 넘어짐, 차량식별·추적, 배회. 감지 시 위치·시간·스크린샷을 휴대폰 앱으로 보냅니다(수신 3명 기본 포함).</p>
+          <p>불꽃·연기부터 배회까지 7종을 감지해 발생 즉시 휴대폰 앱으로 먼저 알립니다. 구성에 따라 선택하는 감지 항목 수가 달라집니다.</p>
         </li>
         <li class="card">
           <div class="card-top"><span class="idx">06</span></div>
