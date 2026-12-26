@@ -1289,6 +1289,28 @@ dialog.modal::backdrop{background:rgba(4,5,8,.92)}
 /* ==== 시안 전용 추가 (차콜 + 플래티넘 실버) ==== */
 .brand img,.hero-mark,.split-head img:not(.split-my),.foot-brand img{filter:grayscale(1) brightness(1.18) contrast(1.05)}
 ::selection{background:rgba(212,218,227,.28);color:#FFFFFF}
+
+/* ---------- [은빛 물결 목업] 슬로건 배너 라이브 루프 (은빛 물결·새벽빛) ---------- */
+/* 성능: 필터·블러 없음(물결·새벽빛 반사는 영상 자체에만 있음), 합성 레이어 최소화(translateZ(0) 1개, will-change:auto) */
+/* veil: 제목 구간은 03번과 같은 .70 유지, 하단 수면 쪽은 .34까지 열어 물결이 veil에 묻히지 않고 보이도록 조정(대비 실측 유지) */
+.slogan-live{overflow:hidden;isolation:isolate;background:var(--ink)}
+.slogan-live .slogan-video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;z-index:0;pointer-events:none;filter:none;transform:translateZ(0);will-change:auto}
+.slogan-live .slogan-veil{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(14,16,21,.70) 0%,rgba(14,16,21,.70) 32%,rgba(14,16,21,.52) 58%,rgba(14,16,21,.34) 100%)}
+.slogan-live .slogan-head,.slogan-live .slogan-grid,.slogan-live .slogan-notice{position:relative;z-index:2}
+.slogan-live::before{z-index:3}
+.slogan-live .slogan-notice{margin:clamp(16px,2.2vw,24px) 0 0;text-align:right;font-size:11px;line-height:1.5;letter-spacing:-.01em;color:#C4CBD5;text-shadow:0 1px 2px rgba(8,9,12,.8)}
+.slogan-live .slogan-pause{position:absolute;top:12px;right:12px;z-index:3;display:flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border:1px solid rgba(212,218,227,.32);border-radius:50%;background:rgba(14,16,21,.55);color:var(--gold-2);cursor:pointer;transition:border-color .2s,background .2s}
+.slogan-live .slogan-pause:hover,.slogan-live .slogan-pause:focus-visible{border-color:var(--gold);background:rgba(14,16,21,.78);outline:none}
+.slogan-pause .sp-bars{display:block;width:9px;height:10px;border-left:2px solid currentColor;border-right:2px solid currentColor}
+.slogan-pause[aria-pressed="true"] .sp-bars{width:0;height:0;border:0;border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:2px}
+.slogan-live.is-static .slogan-pause{display:none}
+@media (max-width:720px){
+  .slogan-live .slogan-notice{margin-top:14px;font-size:10.5px;text-align:center}
+  .slogan-live .slogan-pause{top:10px;right:10px;width:28px;height:28px}
+}
+@media (max-width:360px){
+  .slogan-live .slogan-notice{font-size:10px}
+}
 </style>
 </head>
 <body id="top">
@@ -1474,7 +1496,11 @@ dialog.modal::backdrop{background:rgba(4,5,8,.92)}
   <!-- BRAND SLOGAN · 신의와 선의 -->
   <section class="slogan-sec" id="slogan" aria-labelledby="sloganTitle">
     <div class="wrap">
-      <div class="slogan-panel reveal">
+      <div class="slogan-panel slogan-live reveal">
+        <video class="slogan-video" autoplay muted loop playsinline webkit-playsinline preload="none"
+               tabindex="-1" aria-hidden="true" disablepictureinpicture
+               data-poster="assets/live-slogan-dawn-poster.webp" data-src="assets/live-slogan-dawn.mp4"></video>
+        <div class="slogan-veil" aria-hidden="true"></div>
         <div class="slogan-head">
           <span class="eyebrow">SLOGAN · 무영인텔리전스</span>
           <h2 class="slogan-main" id="sloganTitle"><span class="sg-q" aria-hidden="true">“</span><span class="sg-phrase">신의와 선의</span><span class="sg-q" aria-hidden="true">”</span></h2>
@@ -1489,6 +1515,8 @@ dialog.modal::backdrop{background:rgba(4,5,8,.92)}
             <p>남에게 도움을 주고자 하거나 좋은 목적을 가진 착한 마음</p>
           </article>
         </div>
+        <p class="slogan-notice">※ 배경 영상은 연출 예시이며, 실제 사건·의뢰와 무관합니다.</p>
+        <button class="slogan-pause" type="button" aria-pressed="false" aria-label="배경 영상 정지" title="배경 영상 정지"><span class="sp-bars" aria-hidden="true"></span></button>
       </div>
     </div>
   </section>
@@ -2692,6 +2720,53 @@ dialog.modal::backdrop{background:rgba(4,5,8,.92)}
       };
       requestAnimationFrame(function () { requestAnimationFrame(go); });
     });
+  });
+})();
+</script>
+<script>
+/* [은빛 물결 목업] 슬로건 배너 라이브 루프 — 배너 근접 시 포스터만 먼저 로드, 35% 진입 시 mp4 로드·재생, 이탈·탭 숨김 시 정지, 동작 줄이기·데이터 절약은 poster 정지 */
+(function () {
+  var panel = document.querySelector('.slogan-live');
+  if (!panel) return;
+  var v = panel.querySelector('.slogan-video');
+  var btn = panel.querySelector('.slogan-pause');
+  if (!v) return;
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  var save = !!(conn && conn.saveData);
+  var dataSrc = v.getAttribute('data-src');
+  var dataPoster = v.getAttribute('data-poster');
+  function showPoster() { if (dataPoster && !v.getAttribute('poster')) v.setAttribute('poster', dataPoster); }
+  if ('IntersectionObserver' in window) {
+    /* 포스터는 배너가 화면 150px 앞에 올 때만 내려받는다 → 첫 로드(히어로)에는 영상·포스터 요청 0 */
+    var near = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { showPoster(); near.disconnect(); } });
+    }, { rootMargin: '150px 0px', threshold: 0 });
+    near.observe(panel);
+  }
+  if (reduce || save || !dataSrc) { panel.classList.add('is-static'); if (!('IntersectionObserver' in window)) showPoster(); return; }
+  var loaded = false, inView = false, userPaused = false;
+  function pause() { if (!v.paused) v.pause(); }
+  function play() {
+    if (!inView || userPaused || document.hidden) return;
+    if (!loaded) { showPoster(); v.src = dataSrc; loaded = true; }
+    var p = v.play();
+    if (p && p.catch) p.catch(function () { panel.classList.add('is-static'); });
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { inView = en.isIntersecting; if (inView) play(); else pause(); });
+    }, { threshold: 0.35 }).observe(panel);
+  } else {
+    showPoster(); inView = true; play();
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) pause(); else play(); });
+  if (btn) btn.addEventListener('click', function () {
+    userPaused = !userPaused;
+    btn.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
+    var label = userPaused ? '배경 영상 재생' : '배경 영상 정지';
+    btn.setAttribute('aria-label', label); btn.title = label;
+    if (userPaused) pause(); else play();
   });
 })();
 </script>
