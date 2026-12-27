@@ -917,16 +917,22 @@ dialog.policy-modal::backdrop{background:rgba(3,7,16,.78);-webkit-backdrop-filte
 .opt-row label:has(input:checked){border-color:var(--blue-2);background:var(--ice);color:var(--blue-2);font-weight:700}
 
 /* ---------- 무료 도구 안내 바 (CCTV 열람·용량 무료 계산기) ---------- */
-.tool-strip{background:linear-gradient(180deg,#070A11 0%,#0D1320 100%);border-top:1px solid rgba(226,232,240,.16);border-bottom:1px solid rgba(226,232,240,.16);color:#fff}
-.tool-strip-in{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 0}
-.tool-strip-txt{display:flex;align-items:center;gap:12px;min-width:0;margin:0;font-size:0.95rem;font-weight:700;letter-spacing:-.01em;color:#E2E8F0;line-height:1.5}
+.tool-strip{background:linear-gradient(180deg,#070A11 0%,#0D1320 100%);border-top:1px solid rgba(226,232,240,.16);border-bottom:1px solid rgba(226,232,240,.16);color:#fff;max-width:100%;overflow:hidden}
+.tool-strip .wrap{padding-left:0;padding-right:0}
+.tool-strip-in{display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;max-width:100%;padding:16px 20px;box-sizing:border-box;overflow:hidden}
+@media (min-width:721px){
+  .tool-strip-in{padding:16px clamp(20px,5vw,40px)}
+}
+.tool-strip-txt{display:flex;align-items:center;gap:12px;flex:1 1 auto;min-width:0;margin:0;font-size:0.95rem;font-weight:700;letter-spacing:-.01em;color:#E2E8F0;line-height:1.5}
 .tool-strip-txt .ts-ico{flex:0 0 auto;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:rgba(37,99,235,.18);border:1px solid rgba(147,197,253,.32);color:var(--blue-pale)}
 .tool-strip-txt .ts-ico svg{width:18px;height:18px}
+.tool-strip-txt .ts-txt{flex:1 1 auto;min-width:0;overflow-wrap:break-word}
 .tool-strip-txt .ts-free{color:var(--blue-soft);font-weight:800}
-.tool-strip-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 20px;border-radius:10px;background:linear-gradient(135deg,#0047BA 0%,#1D4ED8 100%);border:1px solid rgba(147,197,253,.45);color:#fff;font-size:0.9rem;font-weight:800;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 10px 24px rgba(0,71,186,.36),inset 0 1px 0 rgba(255,255,255,.18);transition:background .2s,box-shadow .2s,transform .2s}
-.tool-strip-btn:hover{background:linear-gradient(135deg,#0A56D6 0%,#2563EB 100%);box-shadow:0 14px 30px rgba(37,99,235,.46),inset 0 1px 0 rgba(255,255,255,.24);transform:translateY(-1px)}
+.tool-strip-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 20px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(148,163,184,.55);color:#F8FAFC;font-size:0.9rem;font-weight:800;letter-spacing:-.01em;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.08);transition:background .2s,border-color .2s,box-shadow .2s,transform .2s}
+.tool-strip-btn:hover{background:rgba(255,255,255,.16);border-color:rgba(203,213,225,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 18px rgba(0,0,0,.28);transform:translateY(-1px)}
+.tool-strip-btn:focus-visible{outline:2px solid var(--blue-soft);outline-offset:2px}
 @media (max-width:720px){
-  .tool-strip-in{gap:12px;padding:14px 0;flex-direction:column;align-items:stretch}
+  .tool-strip-in{gap:12px;padding:16px 20px;flex-direction:column;align-items:stretch}
   .tool-strip-txt{gap:10px;font-size:0.875rem;align-items:flex-start}
   .tool-strip-txt .ts-ico{width:30px;height:30px;border-radius:8px}
   .tool-strip-txt .ts-ico svg{width:16px;height:16px}
@@ -1212,6 +1218,19 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
             <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12 8 5.2Z"/></svg>
           </button>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 무료 도구 안내 바 (CCTV 열람·용량 무료 계산기) -->
+  <section class="tool-strip" aria-label="무료 도구 안내">
+    <div class="wrap">
+      <div class="tool-strip-in">
+        <p class="tool-strip-txt">
+          <span class="ts-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="3"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16.5h.01M12 16.5h.01M16 16.5h.01"/></svg></span>
+          <span class="ts-txt"><b class="ts-free">무료 도구</b> · CCTV 열람 답장 · 하드 용량 3초 계산</span>
+        </p>
+        <a class="tool-strip-btn" href="https://muyoung.co.kr/tools/cctv/">바로 쓰기 →</a>
       </div>
     </div>
   </section>
@@ -1612,19 +1631,6 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
           <button class="c-dot" type="button" aria-label="4번 카드"></button>
           <button class="c-dot" type="button" aria-label="5번 카드"></button>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 무료 도구 안내 바 (CCTV 열람·용량 무료 계산기) -->
-  <section class="tool-strip" aria-label="무료 도구 안내">
-    <div class="wrap">
-      <div class="tool-strip-in">
-        <p class="tool-strip-txt">
-          <span class="ts-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="3"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16.5h.01M12 16.5h.01M16 16.5h.01"/></svg></span>
-          <span class="ts-txt"><b class="ts-free">무료 도구</b> · CCTV 열람 답장 · 하드 용량 3초 계산</span>
-        </p>
-        <a class="tool-strip-btn" href="https://muyoung.co.kr/tools/cctv/">바로 쓰기 →</a>
       </div>
     </div>
   </section>
