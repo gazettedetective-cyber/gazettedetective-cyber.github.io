@@ -244,9 +244,9 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--silver-dim)}
         </details>
       </article>
 
-      <!-- 2. 모자이크 비용 얼마 받을 수 있을까? -->
+      <!-- 2. 모자이크 비용은 얼마나 드나요? -->
       <article class="card" id="feeCard">
-        <div class="card-head"><span class="num">2</span><h2>모자이크 비용 얼마 받을 수 있을까?</h2></div>
+        <div class="card-head"><span class="num">2</span><h2>모자이크 비용은 얼마나 드나요?</h2></div>
         <label class="field" for="feeMin">
           <span class="lbl">영상 길이 (분)</span>
           <input type="number" id="feeMin" min="0.5" max="600" step="0.5" value="10" inputmode="decimal">
@@ -261,7 +261,7 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--silver-dim)}
         </label>
         <label class="check" for="feeFault">
           <input type="checkbox" id="feeFault">
-          <span><b>우리 쪽 실수</b>로 생긴 요청이에요 — 이럴 땐 비용을 받을 수 없어요</span>
+          <span><b>우리 쪽 실수</b>로 생긴 요청이에요 — 이럴 땐 실비가 발생하지 않아요</span>
         </label>
         <div class="result" id="feeResult" aria-live="polite"></div>
         <details class="law" id="feeDetail">
@@ -273,7 +273,7 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--silver-dim)}
             <li><b>시행령 제47조②</b>: 열람등요구를 하게 된 사유가 개인정보처리자에게 있으면 수수료·우송료를 청구할 수 없습니다.</li>
             <li>개인정보위원회 해석 사례(2024): CCTV 열람에 수반되는 모자이크 등 비용도 실비 범위에서 요청자에게 부담하도록 요구할 수 있습니다.</li>
             <li>시중 AI 자동 모자이크 대행 공개 가격(2026-12 기준): 분당 <b>4,000~13,000원</b> 수준 — 1분 13,000원, 10분 80,000원, 1시간 312,000원, 1시간 99,000원 등.</li>
-            <li>이 계산기의 단가는 시중 시세를 참고한 <b>예상 범위</b>이며 실제 견적·청구액이 아닙니다. 청구 전에는 작업 항목과 산정 근거를 요청자에게 함께 안내하세요.</li>
+            <li>이 계산기의 단가는 시중 시세를 참고한 <b>예상 범위</b>이며 실제 견적·실비가 아닙니다. 실비 안내 전에는 작업 항목과 산정 근거를 요청자에게 함께 안내하세요.</li>
           </ul>
         </details>
       </article>
@@ -718,8 +718,8 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--silver-dim)}
     if (fault) {
       out.className = 'result';
       out.innerHTML =
-        '<div class="big">0원<span class="badge warn">청구할 수 없어요</span></div>' +
-        '<p class="note">우리 쪽 실수로 생긴 요청이라 비용을 받을 수 없어요.</p>';
+        '<div class="big">0원<span class="badge warn">비용 없음</span></div>' +
+        '<p class="note">우리 쪽 실수로 생긴 요청이라 실비가 발생하지 않아요.</p>';
       if (body) {
         body.innerHTML =
           '<dl class="kv">' +
@@ -740,9 +740,9 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--silver-dim)}
         '<dl class="kv">' +
           '<dt>계산</dt><dd>' + mins.toLocaleString('ko-KR') + '분 × 분당 ' + lv.low.toLocaleString('ko-KR') + '~' + lv.high.toLocaleString('ko-KR') + '원 (' + lv.label + ' 난이도)</dd>' +
           '<dt>시중 자동 모자이크 가격</dt><dd>' + won(mktLow) + ' ~ ' + won(mktHigh) + ' (' + mins.toLocaleString('ko-KR') + '분 × 분당 4,000~13,000원)</dd>' +
-          '<dt>청구 근거</dt><dd>법 제38조③ · 시행령 제47조① — 실비 범위에서 처리자가 정하는 바</dd>' +
+          '<dt>실비 근거</dt><dd>법 제38조③ · 시행령 제47조① — 실비 범위에서 처리자가 정하는 바</dd>' +
         '</dl>' +
-        '<p class="note">위 금액은 시중 대행 가격을 참고한 <b>예상 범위</b>이며 실제 견적·청구액이 아닙니다. 청구 전에는 작업 항목과 산정 근거를 요청자에게 함께 안내하고, 처리자 과실이면 청구하지 마세요.</p>';
+        '<p class="note">위 금액은 시중 대행 가격을 참고한 <b>예상 범위</b>이며 실제 견적·실비가 아닙니다. 실비 안내 전에는 작업 항목과 산정 근거를 요청자에게 함께 안내하고, 처리자 과실이면 비용을 안내하지 마세요.</p>';
     }
     if (isUser) track('cctv-tool-fee');
   }
