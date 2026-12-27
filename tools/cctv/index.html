@@ -140,26 +140,25 @@ input[type=range]{width:100%;accent-color:var(--accent);height:32px}
 .note{font-size:13px;color:var(--muted);margin:10px 0 0;line-height:1.55}
 .note b{color:var(--label);font-weight:600}
 
-/* ── 모자이크 비용 2줄 비교 (구분선 비교표 · 누르는 박스 아님) ── */
-.fee-cmp{display:block;margin-top:2px;cursor:default}
-.fee-row{cursor:default;border:0;border-top:1px solid var(--line-soft);border-radius:0;background:transparent;padding:12px 0;min-width:0}
-.fee-cmp .fee-row:first-child{border-top:0;padding-top:4px}
-.fee-cmp .fee-row:last-child{border-bottom:1px solid var(--line-soft);padding-bottom:10px}
-.fee-cmp .fee-row.ai:first-child,.fee-row.ai{background:var(--accent-soft);border-top:0;border-left:0;border-radius:4px;padding:12px 12px}
-.fee-row.manual{background:transparent}
+/* ── 모자이크 비용 2줄 라디오 선택 (누르면 선택되는 버튼 · border-left 없음) ── */
+.fee-cmp{display:grid;gap:8px;margin-top:2px;cursor:default}
+.fee-row{display:block;width:100%;margin:0;appearance:none;-webkit-appearance:none;font:inherit;color:inherit;text-align:left;cursor:pointer;border:1px solid #E2E8F0;border-radius:6px;background:#FFFFFF;padding:12px 12px;min-width:0;transition:background .15s,border-color .15s}
+.fee-row:hover{border-color:#BFD4F5}
+.fee-row[aria-checked="true"]{background:#F1F6FF;border-color:#BFD4F5}
+.fee-row:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .fee-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.fee-name{font-size:15px;font-weight:700;letter-spacing:-.01em}
-.fee-row.ai .fee-name{color:var(--h2)}
-.fee-row.manual .fee-name{color:var(--text-2)}
-.fee-meta{font-size:13px;font-weight:400;padding:0;border:0;border-radius:0;background:none;white-space:nowrap;line-height:1.5}
-.fee-row.ai .fee-meta,.fee-row.manual .fee-meta{color:var(--muted);background:none;border:0}
-.fee-amt{font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.25;margin-top:4px;color:var(--h-title);font-variant-numeric:tabular-nums}
-.fee-row.manual .fee-amt{font-size:24px;color:var(--text-2)}
-.fee-rate{font-size:13px;color:var(--muted);margin-top:2px;line-height:1.45;overflow-wrap:anywhere}
-.fee-row.ai .fee-rate,.fee-row.manual .fee-rate{color:var(--muted)}
+.fee-name{font-size:15px;font-weight:700;letter-spacing:-.01em;color:var(--text-2)}
+.fee-row[aria-checked="true"] .fee-name{color:var(--h2)}
+.fee-meta{font-size:13px;font-weight:400;padding:0;border:0;border-radius:0;background:none;white-space:nowrap;line-height:1.5;color:var(--muted)}
+.fee-pick{margin-left:auto;font-size:12px;font-weight:700;color:var(--accent);background:#FFFFFF;border:1px solid #BFD4F5;border-radius:4px;padding:2px 7px;line-height:1.4;white-space:nowrap;letter-spacing:0}
+.fee-amt{display:block;font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.25;margin-top:4px;color:var(--text-2);font-variant-numeric:tabular-nums}
+.fee-row[aria-checked="true"] .fee-amt{font-size:28px;color:var(--h-title)}
+.fee-rate{display:block;font-size:13px;color:var(--muted);margin-top:2px;line-height:1.45;overflow-wrap:anywhere}
 .fee-zero{font-size:14px;font-weight:600;color:var(--muted);margin-left:2px;letter-spacing:0}
 .fee-row.zero .fee-amt{font-size:24px}
-.fee-row.zero.manual .fee-amt{color:var(--text-2)}
+.fee-row.zero[aria-checked="true"] .fee-amt{font-size:24px;color:var(--h-title)}
+.fee-picked{margin:10px 0 0;font-size:13px;color:var(--text-2);line-height:1.55}
+.fee-picked b{color:var(--accent);font-weight:700;margin-right:5px}
 
 /* ── details ── */
 details.law{margin-top:12px;border-top:1px solid var(--line-soft);padding-top:10px}
@@ -794,6 +793,23 @@ footer.site .fine{margin:10px 0 0;font-size:12px;color:var(--muted)}
     return won(low) + ' ~ ' + won(high);
   }
   function rateText(r) { return r.low.toLocaleString('ko-KR') + '~' + r.high.toLocaleString('ko-KR') + '원'; }
+  var selectedMethod = 'ai'; /* 'ai' | 'manual' — 사용자가 마지막으로 선택한 처리 방식 (시간·복잡도 변경 시 유지) */
+  var FEE_METHODS = {
+    ai:     { name: 'AI 자동 처리',     desc: '빠른 자동 비식별 처리 기준. 원본 영상을 외부 업체에 전달해야 하는 점 유의.' },
+    manual: { name: '수작업 정밀 대행', desc: '사람이 프레임별로 직접 가리는 정밀 작업 기준. 군중·복잡한 움직임이 많은 영상에 적합.' }
+  };
+  function feeRowHtml(method, amtHtml, rateHtml, isZero) {
+    var m = FEE_METHODS[method];
+    var on = selectedMethod === method;
+    return '<button type="button" class="fee-row ' + method + (isZero ? ' zero' : '') + '" role="radio" aria-checked="' + (on ? 'true' : 'false') + '" data-method="' + method + '" tabindex="' + (on ? '0' : '-1') + '">' +
+      '<span class="fee-head"><span class="fee-name">' + m.name + '</span>' +
+      (isZero ? '' : '<span class="fee-meta">참고 시세</span>') +
+      (on ? '<span class="fee-pick">선택됨</span>' : '') +
+      '</span>' +
+      '<span class="fee-amt">' + amtHtml + '</span>' +
+      (isZero ? '' : '<span class="fee-rate">' + rateHtml + '</span>') +
+    '</button>';
+  }
   function renderFee(isUser) {
     var out = $('feeResult');
     var body = $('feeDetailBody');
@@ -810,13 +826,16 @@ footer.site .fine{margin:10px 0 0;font-size:12px;color:var(--muted)}
     var minTxt = mins.toLocaleString('ko-KR') + '분';
     var aiLow = mins * lv.auto.low, aiHigh = mins * lv.auto.high;
     var manLow = mins * lv.manual.low, manHigh = mins * lv.manual.high;
+    var pick = FEE_METHODS[selectedMethod] || FEE_METHODS.ai;
+    var pickedHtml = '<p class="fee-picked"><b>' + pick.name + ' 선택됨</b>' + pick.desc + '</p>';
     if (fault) {
       out.className = 'result';
       out.innerHTML =
-        '<div class="fee-cmp">' +
-          '<div class="fee-row ai zero"><div class="fee-head"><span class="fee-name">AI 자동 처리</span></div><div class="fee-amt">0원 <span class="fee-zero">(실비 없음)</span></div></div>' +
-          '<div class="fee-row manual zero"><div class="fee-head"><span class="fee-name">수작업 정밀 대행</span></div><div class="fee-amt">0원 <span class="fee-zero">(실비 없음)</span></div></div>' +
+        '<div class="fee-cmp" role="radiogroup" aria-label="모자이크 처리 방식 선택">' +
+          feeRowHtml('ai', '0원 <span class="fee-zero">(실비 없음)</span>', '', true) +
+          feeRowHtml('manual', '0원 <span class="fee-zero">(실비 없음)</span>', '', true) +
         '</div>' +
+        pickedHtml +
         '<p class="note">우리 쪽 실수로 생긴 요청이므로 실비가 발생하지 않습니다.</p>';
       if (body) {
         body.innerHTML =
@@ -831,18 +850,11 @@ footer.site .fine{margin:10px 0 0;font-size:12px;color:var(--muted)}
     }
     out.className = 'result';
     out.innerHTML =
-      '<div class="fee-cmp">' +
-        '<div class="fee-row ai">' +
-          '<div class="fee-head"><span class="fee-name">AI 자동 처리</span><span class="fee-meta">참고 시세</span></div>' +
-          '<div class="fee-amt">' + feeRange(aiLow, aiHigh) + '</div>' +
-          '<div class="fee-rate">' + minTxt + ' × 분당 ' + rateText(lv.auto) + '</div>' +
-        '</div>' +
-        '<div class="fee-row manual">' +
-          '<div class="fee-head"><span class="fee-name">수작업 정밀 대행</span><span class="fee-meta">참고 시세</span></div>' +
-          '<div class="fee-amt">' + feeRange(manLow, manHigh) + '</div>' +
-          '<div class="fee-rate">' + minTxt + ' × 분당 ' + rateText(lv.manual) + '</div>' +
-        '</div>' +
+      '<div class="fee-cmp" role="radiogroup" aria-label="모자이크 처리 방식 선택">' +
+        feeRowHtml('ai', feeRange(aiLow, aiHigh), minTxt + ' × 분당 ' + rateText(lv.auto), false) +
+        feeRowHtml('manual', feeRange(manLow, manHigh), minTxt + ' × 분당 ' + rateText(lv.manual), false) +
       '</div>' +
+      pickedHtml +
       '<p class="note">' + minTxt + ' · ' + lv.label + ' 난이도 기준 예상 비용입니다. 실제 견적과 다를 수 있습니다.<br>※ 참고 시세이며 부가세(VAT) 별도/포함 여부는 업체·견적서마다 다릅니다.</p>';
     if (body) {
       body.innerHTML =
@@ -1212,6 +1224,24 @@ footer.site .fine{margin:10px 0 0;font-size:12px;color:var(--muted)}
     $('feeMin').addEventListener('input', function () { renderFee(true); });
     $('feeLevel').addEventListener('change', function () { renderFee(true); });
     $('feeFault').addEventListener('change', function () { renderFee(true); });
+    $('feeResult').addEventListener('click', function (e) {
+      var row = e.target && e.target.closest ? e.target.closest('.fee-row') : null;
+      if (!row || !row.dataset.method || selectedMethod === row.dataset.method) return;
+      selectedMethod = row.dataset.method;
+      renderFee(true);
+      var again = $('feeResult').querySelector('.fee-row[data-method="' + selectedMethod + '"]');
+      if (again) again.focus();
+    });
+    $('feeResult').addEventListener('keydown', function (e) {
+      var row = e.target && e.target.closest ? e.target.closest('.fee-row') : null;
+      if (!row) return;
+      var next = ({ ArrowDown: 'manual', ArrowRight: 'manual', ArrowUp: 'ai', ArrowLeft: 'ai' })[e.key];
+      if (!next) return;
+      e.preventDefault();
+      if (selectedMethod !== next) { selectedMethod = next; renderFee(true); }
+      var el = $('feeResult').querySelector('.fee-row[data-method="' + selectedMethod + '"]');
+      if (el) el.focus();
+    });
     $('replyBiz').addEventListener('input', function () { renderReply(false); });
     $('replyName').addEventListener('input', function () { renderReply(false); });
     $('btnCopy').addEventListener('click', copyReply);
