@@ -916,6 +916,23 @@ dialog.policy-modal::backdrop{background:rgba(3,7,16,.78);-webkit-backdrop-filte
 .opt-row input:focus-visible{outline:2px solid var(--blue-2);outline-offset:2px}
 .opt-row label:has(input:checked){border-color:var(--blue-2);background:var(--ice);color:var(--blue-2);font-weight:700}
 
+/* ---------- 무료 도구 안내 바 (CCTV 열람·용량 무료 계산기) ---------- */
+.tool-strip{background:linear-gradient(180deg,#070A11 0%,#0D1320 100%);border-top:1px solid rgba(226,232,240,.16);border-bottom:1px solid rgba(226,232,240,.16);color:#fff}
+.tool-strip-in{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 0}
+.tool-strip-txt{display:flex;align-items:center;gap:12px;min-width:0;margin:0;font-size:0.95rem;font-weight:700;letter-spacing:-.01em;color:#E2E8F0;line-height:1.5}
+.tool-strip-txt .ts-ico{flex:0 0 auto;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:rgba(37,99,235,.18);border:1px solid rgba(147,197,253,.32);color:var(--blue-pale)}
+.tool-strip-txt .ts-ico svg{width:18px;height:18px}
+.tool-strip-txt .ts-free{color:var(--blue-soft);font-weight:800}
+.tool-strip-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 20px;border-radius:10px;background:linear-gradient(135deg,#0047BA 0%,#1D4ED8 100%);border:1px solid rgba(147,197,253,.45);color:#fff;font-size:0.9rem;font-weight:800;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 10px 24px rgba(0,71,186,.36),inset 0 1px 0 rgba(255,255,255,.18);transition:background .2s,box-shadow .2s,transform .2s}
+.tool-strip-btn:hover{background:linear-gradient(135deg,#0A56D6 0%,#2563EB 100%);box-shadow:0 14px 30px rgba(37,99,235,.46),inset 0 1px 0 rgba(255,255,255,.24);transform:translateY(-1px)}
+@media (max-width:720px){
+  .tool-strip-in{gap:12px;padding:14px 0;flex-direction:column;align-items:stretch}
+  .tool-strip-txt{gap:10px;font-size:0.875rem;align-items:flex-start}
+  .tool-strip-txt .ts-ico{width:30px;height:30px;border-radius:8px}
+  .tool-strip-txt .ts-ico svg{width:16px;height:16px}
+  .tool-strip-btn{width:100%;padding:12px 16px}
+}
+
 /* ---------- responsive ---------- */
 @media (max-width:960px){
   .services{grid-template-columns:repeat(2,1fr)}
@@ -1093,6 +1110,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
     <a href="#services">동선·각도 설계 <b>01</b></a>
     <a href="#concerns">현장 고민 <b>CHECK</b></a>
     <a href="#consult">상담 신청 <b>02</b></a>
+    <a href="https://muyoung.co.kr/tools/cctv/">무료 계산기 <b>FREE</b></a>
     <a href="tel:05053020112"><span>대표 전화 · 0505-302-0112</span> <b>☎</b></a>
     <a href="tel:01074867478"><span>직통 전화 · 010-7486-7478</span> <b>☎</b></a>
     <a href="sms:01074867478?body=%5B%EB%AC%B4%EC%98%81%EC%8B%9C%EC%8A%A4%ED%85%9C%5D%20%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%20%EC%83%81%EB%8B%B4%20%EA%B0%80%EB%8A%A5%20%EC%97%AC%EB%B6%80%EB%A7%8C%20%EB%A8%BC%EC%A0%80%20%EC%97%AC%EC%AD%99%EA%B3%A0%20%EC%8B%B6%EC%8A%B5%EB%8B%88%EB%8B%A4.%20%28%EC%9E%90%EC%84%B8%ED%95%9C%20%EC%82%AC%EC%A0%95%EC%9D%80%20%ED%86%B5%ED%99%94%20%EB%95%8C%20%EB%A7%90%EC%94%80%EB%93%9C%EB%A6%AC%EA%B2%A0%EC%8A%B5%EB%8B%88%EB%8B%A4%29">문자 상담 <b>✉</b></a>
@@ -1594,6 +1612,19 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;u
           <button class="c-dot" type="button" aria-label="4번 카드"></button>
           <button class="c-dot" type="button" aria-label="5번 카드"></button>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 무료 도구 안내 바 (CCTV 열람·용량 무료 계산기) -->
+  <section class="tool-strip" aria-label="무료 도구 안내">
+    <div class="wrap">
+      <div class="tool-strip-in">
+        <p class="tool-strip-txt">
+          <span class="ts-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="3"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16.5h.01M12 16.5h.01M16 16.5h.01"/></svg></span>
+          <span class="ts-txt"><b class="ts-free">무료 도구</b> · CCTV 열람 답장 · 하드 용량 3초 계산</span>
+        </p>
+        <a class="tool-strip-btn" href="https://muyoung.co.kr/tools/cctv/">바로 쓰기 →</a>
       </div>
     </div>
   </section>
