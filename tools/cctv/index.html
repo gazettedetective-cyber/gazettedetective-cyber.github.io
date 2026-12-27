@@ -265,9 +265,9 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--dim)}
   <section class="wrap panel" id="tab1" role="tabpanel" aria-labelledby="tabBtn1">
     <div class="grid two">
 
-      <!-- 1. 언제까지 답장해야 할까? -->
+      <!-- 1. 언제까지 답변해야 하나요? -->
       <article class="card" id="deadlineCard">
-        <div class="card-head"><span class="num">1</span><h2>언제까지 답장해야 할까?</h2></div>
+        <div class="card-head"><span class="num">1</span><h2>언제까지 답변해야 하나요?</h2></div>
         <label class="field" for="reqDate">
           <span class="lbl">요청 받은 날</span>
           <input type="date" id="reqDate" value="2026-12-27">
@@ -289,9 +289,9 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--dim)}
         </details>
       </article>
 
-      <!-- 2. 모자이크 비용은 얼마나 드나요? -->
+      <!-- 2. 모자이크 예상 비용은 얼마인가요? -->
       <article class="card" id="feeCard">
-        <div class="card-head"><span class="num">2</span><h2>모자이크 비용은 얼마나 드나요?</h2></div>
+        <div class="card-head"><span class="num">2</span><h2>모자이크 예상 비용은 얼마인가요?</h2></div>
         <label class="field" for="feeMin">
           <span class="lbl">영상 길이 (분)</span>
           <input type="number" id="feeMin" min="0.5" max="600" step="0.5" value="10" inputmode="decimal">
@@ -306,7 +306,7 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--dim)}
         </label>
         <label class="check" for="feeFault">
           <input type="checkbox" id="feeFault">
-          <span><b>우리 쪽 실수</b>로 생긴 요청이에요 — 이럴 땐 실비가 발생하지 않아요</span>
+          <span><b>우리 쪽 실수</b>로 생긴 요청입니다 — 이 경우 실비가 발생하지 않습니다</span>
         </label>
         <div class="result" id="feeResult" aria-live="polite"></div>
         <details class="law" id="feeDetail">
@@ -324,10 +324,10 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--dim)}
         </details>
       </article>
 
-      <!-- 3. 상황 고르면 답장 문자 완성 -->
+      <!-- 3. 상황별 답장 문구 자동 작성 -->
       <article class="card" id="replyCard">
-        <div class="card-head"><span class="num">3</span><h2>상황 고르면 답장 문자 완성</h2></div>
-        <p class="desc">해당하는 상황을 고르면 <b>답장 문구</b>가 아래에 바로 만들어져요. 복사해서 쓰거나 상황에 맞게 고쳐 쓰세요.</p>
+        <div class="card-head"><span class="num">3</span><h2>상황별 답장 문구 자동 작성</h2></div>
+        <p class="desc">해당하는 상황을 선택하면 <b>답장 문구</b>가 아래에 바로 생성됩니다. 복사하거나 상황에 맞게 수정해 주세요.</p>
 
         <div class="field-row">
           <label class="field" for="replyBiz">
@@ -365,7 +365,7 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--dim)}
 
       <!-- 4. 출시 알림 신청 -->
       <article class="card cta" id="waitlistCard">
-        <div class="card-head"><span class="num">4</span><h2>편한 정식판(19,900원) 출시 알림 신청</h2></div>
+        <div class="card-head"><span class="num">4</span><h2>정식판(19,900원) 출시 알림 신청</h2></div>
         <div class="price-row">
           <span class="price">19,900원<small>예정 · 건당</small></span>
           <span class="badge blue">출시 전 미리 신청</span>
@@ -377,7 +377,7 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--dim)}
           <li>본인 확인 요청·열람 통지서 서식 모음</li>
           <li>영상 파일은 받지 않습니다 — 서류·기록 도구</li>
         </ul>
-        <p class="desc">정식판은 <b>19,900원(예정)</b> 건당 도구예요. 지금은 <b>결제 없이</b> 알림 신청만 받아요.</p>
+        <p class="desc">정식판은 <b>19,900원(예정)</b> 건당 도구입니다. 지금은 <b>결제 없이</b> 알림 신청만 받습니다.</p>
 
         <form id="waitlistForm" novalidate>
           <label class="field" for="wlSector">
@@ -407,7 +407,7 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--dim)}
           </div>
           <label class="check" for="wlConsent">
             <input type="checkbox" id="wlConsent">
-            <span>사전 알림 수신에 동의합니다. (수집 항목: 업종, 이메일 또는 연락처 / 목적: 정식판 출시 안내 / 보유: 목적 달성 시까지 · 동의하지 않아도 도구는 계속 무료로 쓸 수 있습니다)</span>
+            <span>사전 알림 수신에 동의합니다. (수집 항목: 업종, 이메일 또는 연락처 / 목적: 정식판 출시 안내 / 보유: 목적 달성 시까지 · 동의하지 않아도 도구는 계속 무료로 이용할 수 있습니다)</span>
           </label>
           <div class="btn-row">
             <button class="btn primary" type="submit" id="wlSubmit">사전 알림 신청 (결제 없음)</button>
@@ -427,7 +427,7 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--dim)}
       <!-- 공통 설정 -->
       <article class="card span2" id="storageConfig">
         <div class="card-head"><span class="num">1</span><h2>카메라 설정</h2></div>
-        <p class="desc">카메라 대수와 화질을 고르면 아래 <b>몇 TB 사야 하는지</b>와 <b>며칠 저장되는지</b>가 함께 다시 계산돼요.</p>
+        <p class="desc">카메라 대수와 화질을 고르면 아래 <b>몇 TB가 필요한지</b>와 <b>며칠 저장되는지</b>가 함께 다시 계산됩니다.</p>
         <div class="field-row five">
           <label class="field" for="camCount">
             <span class="lbl">카메라 대수</span>
@@ -481,9 +481,9 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--dim)}
 
       <!-- 카드 A: 필요 용량 -->
       <article class="card" id="modeA">
-        <div class="card-head"><span class="num">2</span><h2>하드디스크 몇 TB 사야 할까?</h2></div>
+        <div class="card-head"><span class="num">2</span><h2>하드디스크는 몇 TB가 필요한가요?</h2></div>
         <label class="field" for="daysInput">
-          <span class="lbl">며칠 저장하고 싶어요? (7~90일)</span>
+          <span class="lbl">저장 기간 (7~90일)</span>
           <input type="number" id="daysInput" min="7" max="90" step="1" value="30" inputmode="numeric">
         </label>
         <div class="chips" role="group" aria-label="보관일수 빠른 선택">
@@ -496,7 +496,7 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--dim)}
         </div>
         <div class="result" id="modeAResult" aria-live="polite"></div>
         <div class="hdd-list" id="hddSummary" aria-label="용량 요약"></div>
-        <p class="note"><b>실제 저장 기간은 설치 환경과 움직임 양에 따라 달라질 수 있어요.</b> 위 값은 표준 화질 기준 추정치예요.</p>
+        <p class="note"><b>실제 저장 기간은 설치 환경과 움직임 양에 따라 달라질 수 있습니다.</b> 위 값은 표준 화질 기준 추정치입니다.</p>
         <details class="law" id="modeADetail">
           <summary>계산식 자세히 보기</summary>
           <div id="modeADetailBody"></div>
@@ -515,9 +515,9 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--dim)}
 
       <!-- 카드 B: 현재 용량 → 일수 -->
       <article class="card" id="modeB">
-        <div class="card-head"><span class="num">3</span><h2>지금 있는 하드로 며칠 저장될까?</h2></div>
+        <div class="card-head"><span class="num">3</span><h2>보유한 하드로 며칠 저장되나요?</h2></div>
         <label class="field" for="hddInput">
-          <span class="lbl">가진 하드 용량 (TB)</span>
+          <span class="lbl">보유한 하드 용량 (TB)</span>
           <input type="number" id="hddInput" min="0.5" max="100" step="0.5" value="4" inputmode="decimal">
         </label>
         <div class="chips" role="group" aria-label="HDD 용량 빠른 선택">
@@ -530,7 +530,7 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--dim)}
           <button class="chip" type="button" data-hdd="16">16TB</button>
         </div>
         <div class="result" id="modeBResult" aria-live="polite"></div>
-        <p class="note"><b>실제 저장 기간은 설치 환경과 움직임 양에 따라 달라질 수 있어요.</b></p>
+        <p class="note"><b>실제 저장 기간은 설치 환경과 움직임 양에 따라 달라질 수 있습니다.</b></p>
         <details class="law" id="modeBDetail">
           <summary>계산식 자세히 보기</summary>
           <div id="modeBDetailBody"></div>
@@ -550,8 +550,8 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--dim)}
   <section class="wrap ai-band" aria-label="AI CCTV·자동 비식별 도입 문의">
     <div class="ai-band-card">
       <div class="ai-band-txt">
-        <p class="ai-band-title">모자이크·열람 업무가 잦은 현장이라면?</p>
-        <p class="ai-band-desc">기존 CCTV에 연동해 자동 비식별(모자이크) 처리하는 AI CCTV 도입 안내를 받아 보실 수 있어요. (영상 1건만 따로 처리하는 건별 후처리는 지원하지 않습니다.)</p>
+        <p class="ai-band-title">모자이크·열람 업무가 잦은 현장을 위한 AI CCTV</p>
+        <p class="ai-band-desc">기존 CCTV에 연동해 자동 비식별(모자이크) 처리하는 AI CCTV 도입 안내를 받으실 수 있습니다. (영상 1건만 따로 처리하는 건별 후처리는 지원하지 않습니다.)</p>
       </div>
       <div class="ai-band-acts">
         <a class="ai-band-btn" href="https://muyoung.co.kr/system.html#consult">도입 안내 보기 →</a>
@@ -696,7 +696,7 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--dim)}
     return { recv: recv, base: base, rolled: rolled, safeBase: safeBase, safeRolled: safeRolled, diff: diff };
   }
 
-  /* ══════════════ 1-1. 언제까지 답장해야 할까? ══════════════ */
+  /* ══════════════ 1-1. 언제까지 답변해야 하나요? ══════════════ */
   function renderDeadline(isUser) {
     var inp = $('reqDate');
     var out = $('deadlineResult');
@@ -704,19 +704,19 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--dim)}
     var d = parseISO(inp.value);
     if (!d) {
       out.className = 'result muted';
-      out.innerHTML = '요청 받은 날을 골라 주세요.';
+      out.innerHTML = '요청 받은 날을 선택해 주세요.';
       if (body) body.innerHTML = '';
       return null;
     }
     var r = calcDeadline(d);
     var badge, lead;
-    if (r.diff > 0) { badge = '<span class="badge ok">D-' + r.diff + '</span>'; lead = '오늘부터 ' + r.diff + '일 남았어요.'; }
-    else if (r.diff === 0) { badge = '<span class="badge warn">오늘 마감</span>'; lead = '오늘이 답장 마감일이에요.'; }
-    else { badge = '<span class="badge danger">기한 지남 +' + (-r.diff) + '일</span>'; lead = '기한이 ' + (-r.diff) + '일 지났어요.'; }
+    if (r.diff > 0) { badge = '<span class="badge ok">D-' + r.diff + '</span>'; lead = '오늘부터 ' + r.diff + '일 남았습니다.'; }
+    else if (r.diff === 0) { badge = '<span class="badge warn">오늘 마감</span>'; lead = '오늘이 답장 마감일입니다.'; }
+    else { badge = '<span class="badge danger">기한 지남 +' + (-r.diff) + '일</span>'; lead = '기한이 ' + (-r.diff) + '일 지났습니다.'; }
 
     var shortNote = r.rolled.skipped > 0
-      ? '10일째 날이 ' + esc(nonWorkReason(r.base)) + '이라서 다음 날까지 답장하면 돼요.'
-      : '10일째 날이 평일이라 그날까지 답장하면 돼요.';
+      ? '10일째 날이 ' + esc(nonWorkReason(r.base)) + '이라서 다음 날까지 답장하면 됩니다.'
+      : '10일째 날이 평일이라 그날까지 답장하면 됩니다.';
 
     var rollNote;
     if (r.rolled.skipped > 0) {
@@ -783,7 +783,7 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--dim)}
           '<div class="fee-row ai zero"><div class="fee-head"><span class="fee-name">AI 자동 처리</span></div><div class="fee-amt">0원 <span class="fee-zero">(실비 없음)</span></div></div>' +
           '<div class="fee-row manual zero"><div class="fee-head"><span class="fee-name">수작업 정밀 대행</span></div><div class="fee-amt">0원 <span class="fee-zero">(실비 없음)</span></div></div>' +
         '</div>' +
-        '<p class="note">우리 쪽 실수로 생긴 요청이라 실비가 발생하지 않아요.</p>';
+        '<p class="note">우리 쪽 실수로 생긴 요청이므로 실비가 발생하지 않습니다.</p>';
       if (body) {
         body.innerHTML =
           '<dl class="kv">' +
@@ -809,7 +809,7 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--dim)}
           '<div class="fee-rate">' + minTxt + ' × 분당 ' + rateText(lv.manual) + '</div>' +
         '</div>' +
       '</div>' +
-      '<p class="note">' + minTxt + ' · ' + lv.label + ' 난이도 기준 예상 비용이에요. 실제 견적과 다를 수 있어요.</p>';
+      '<p class="note">' + minTxt + ' · ' + lv.label + ' 난이도 기준 예상 비용입니다. 실제 견적과 다를 수 있습니다.</p>';
     if (body) {
       body.innerHTML =
         '<dl class="kv">' +
@@ -895,7 +895,7 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--dim)}
   function renderReply(isUser) {
     var ta = $('replyOut');
     var txt = buildReply();
-    ta.value = txt || '위에서 상황을 하나 이상 고르면 답장 문구가 여기에 만들어져요.';
+    ta.value = txt || '위에서 상황을 하나 이상 선택하면 답장 문구가 여기에 생성됩니다.';
     if (!txt) ta.dataset.empty = '1'; else delete ta.dataset.empty;
     if (isUser) track('cctv-tool-reply');
   }
@@ -906,7 +906,7 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--dim)}
   }
   function selectReplyText() {
     var ta = $('replyOut');
-    if (ta.dataset.empty) { setCopyStatus('고른 상황이 없습니다.', 'err'); return false; }
+    if (ta.dataset.empty) { setCopyStatus('선택한 상황이 없습니다.', 'err'); return false; }
     ta.focus();
     try { ta.setSelectionRange(0, ta.value.length); } catch (e) {}
     try { ta.select(); } catch (e2) {}
@@ -914,7 +914,7 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--dim)}
   }
   function copyReply() {
     var ta = $('replyOut');
-    if (ta.dataset.empty) { setCopyStatus('고른 상황이 없습니다.', 'err'); return; }
+    if (ta.dataset.empty) { setCopyStatus('선택한 상황이 없습니다.', 'err'); return; }
     var text = ta.value;
     function legacy() {
       var ok = false;
@@ -1071,14 +1071,14 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--dim)}
 
       outA.className = 'result';
       outA.innerHTML =
-        '<div class="big">' + (recoTB ? recoTB + 'TB 이상 추천' : '16TB보다 커야 해요') + '<span class="badge blue">' + c.n + '대 · ' + days + '일</span></div>' +
-        '<p class="note">' + days + '일 저장에 필요한 양을 담을 수 있는 가장 작은 용량이에요.</p>';
+        '<div class="big">' + (recoTB ? recoTB + 'TB 이상 추천' : '16TB보다 커야 합니다') + '<span class="badge blue">' + c.n + '대 · ' + days + '일</span></div>' +
+        '<p class="note">' + days + '일 저장에 필요한 양을 담을 수 있는 가장 작은 용량입니다.</p>';
 
       var statusOf = function (tb) {
         var ok90 = tb * USE_LOW >= reqTB - EPS;
         var ok93 = tb * USE_HIGH >= reqTB - EPS;
         if (ok90) return { cls: 'hdd-row', b: '<span class="badge ok">충분</span>' };
-        if (ok93) return { cls: 'hdd-row', b: '<span class="badge warn">아슬아슬</span>' };
+        if (ok93) return { cls: 'hdd-row', b: '<span class="badge warn">경계</span>' };
         return { cls: 'hdd-row fail', b: '<span class="badge danger">부족</span>' };
       };
 
@@ -1139,12 +1139,12 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--dim)}
       }
       var cmp;
       if (dLow >= 30) cmp = '<span class="badge ok">30일 가능</span> 90% 기준 약 ' + num1(dLow - 30) + '일 여유';
-      else if (dHigh >= 30) cmp = '<span class="badge warn">30일 경계</span> 표기 용량의 93%까지 써야 겨우 충족';
+      else if (dHigh >= 30) cmp = '<span class="badge warn">30일 경계</span> 표기 용량의 93%까지 사용해야 충족';
       else cmp = '<span class="badge danger">30일 부족</span> 최대 약 ' + num1(dHigh) + '일';
       outB.className = 'result';
       outB.innerHTML =
         '<div class="big">' + dayTxt + ' 저장</div>' +
-        '<p class="note">' + hdd + 'TB 하드 기준이에요.</p>';
+        '<p class="note">' + hdd + 'TB 하드 기준입니다.</p>';
       detailB.innerHTML =
         '<dl class="kv">' +
           '<dt>사용 가능 용량</dt><dd>' + num2(usableLow) + '~' + num2(usableHigh) + ' TB (표기 ' + hdd + 'TB × 90~93%)</dd>' +
