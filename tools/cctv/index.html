@@ -180,6 +180,24 @@ footer.site .fbrand{font-weight:700;color:#F3F7FF;font-size:13.5px;margin-bottom
 footer.site .contact{margin:0;color:var(--text-2)}
 footer.site .contact b{color:var(--muted);font-weight:600}
 footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--dim)}
+
+/* ── AI CCTV 도입 문의 바 ── */
+.ai-band{padding-bottom:30px}
+.ai-band-card{display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;background:linear-gradient(180deg,#0B1526 0%,#080F1C 100%);border:1px solid rgba(148,163,184,.30);border-radius:14px;padding:13px 16px;overflow:hidden}
+.ai-band-txt{flex:1 1 320px;min-width:0}
+.ai-band-title{margin:0;font-size:13.5px;font-weight:800;color:#F3F7FF;letter-spacing:-.01em}
+.ai-band-desc{margin:4px 0 0;font-size:12px;line-height:1.55;color:var(--text-2);overflow-wrap:anywhere}
+.ai-band-acts{display:flex;align-items:center;flex-wrap:wrap;gap:8px;flex:0 1 auto;max-width:100%;min-width:0}
+.ai-band-btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 14px;border-radius:10px;background:linear-gradient(135deg,#0047BA 0%,#1D4ED8 100%);border:1px solid rgba(147,197,253,.45);color:#fff;font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap;box-shadow:0 8px 18px rgba(0,71,186,.30),inset 0 1px 0 rgba(255,255,255,.16);transition:background .15s,border-color .15s}
+.ai-band-btn:hover{background:linear-gradient(135deg,#0A56D6 0%,#2563EB 100%);border-color:rgba(147,197,253,.62)}
+.ai-band-mail{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 12px;border-radius:10px;border:1px solid rgba(148,163,184,.38);background:rgba(255,255,255,.05);color:var(--blue-pale);font-size:12px;font-weight:600;text-decoration:none;overflow-wrap:anywhere;transition:background .15s,border-color .15s}
+.ai-band-mail:hover{border-color:rgba(147,197,253,.60);background:rgba(255,255,255,.10)}
+.ai-band-btn:focus-visible,.ai-band-mail:focus-visible{outline:2px solid var(--blue-soft);outline-offset:2px}
+@media (max-width:540px){
+  .ai-band-card{padding:13px 14px}
+  .ai-band-acts{width:100%}
+  .ai-band-btn,.ai-band-mail{flex:1 1 auto}
+}
 </style>
 </head>
 <body>
@@ -502,6 +520,20 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--dim)}
         </details>
       </article>
 
+    </div>
+  </section>
+
+  <!-- AI CCTV·자동 비식별 도입 문의 (19,900원 알림 신청 카드와 별도) -->
+  <section class="wrap ai-band" aria-label="AI CCTV·자동 비식별 도입 문의">
+    <div class="ai-band-card">
+      <div class="ai-band-txt">
+        <p class="ai-band-title">모자이크·열람 업무가 잦은 현장이라면?</p>
+        <p class="ai-band-desc">기존 CCTV에 연동해 자동 비식별(모자이크) 처리하는 AI CCTV 도입 안내를 받아 보실 수 있어요. (영상 1건만 따로 처리하는 건별 후처리는 지원하지 않습니다.)</p>
+      </div>
+      <div class="ai-band-acts">
+        <a class="ai-band-btn" href="https://muyoung.co.kr/system.html#consult">도입 안내 보기 →</a>
+        <a class="ai-band-mail" href="mailto:help@muyoung.co.kr">이메일 : help@muyoung.co.kr</a>
+      </div>
     </div>
   </section>
 </main>
