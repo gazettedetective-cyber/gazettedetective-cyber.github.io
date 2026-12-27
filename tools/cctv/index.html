@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0E1015">
-<title>CCTV 열람요청 대응 도구 · 저장기간 계산기 | 무영시스템 무료 도구</title>
-<meta name="description" content="CCTV 열람 요청 10일 기한 계산, 비식별 실비 범위, 거절·연기 회신 문구 초안, 저장기간·HDD 용량 계산을 무료로. 영상 파일은 서버로 받지 않습니다.">
+<title>CCTV 열람·용량 무료 계산기 | 무영시스템 무료 도구</title>
+<meta name="description" content="CCTV 답장 마감일, 모자이크 비용, 답장 문구, 하드디스크 용량을 3초 만에 계산하는 무료 도구. 영상 파일은 받지 않습니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="무영시스템 MUYOUNG SYSTEM">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="CCTV 열람요청 대응 도구 · 저장기간·HDD 계산기 | 무영시스템">
-<meta property="og:description" content="CCTV 열람 요청을 받은 날부터 10일 기한 계산, 비식별 실비 기준, 회신 문구 초안, HDD 저장기간 계산을 한 페이지에서. 영상 파일은 서버로 받지 않습니다.">
+<meta property="og:title" content="CCTV 열람·용량 무료 계산기 | 무영시스템">
+<meta property="og:description" content="날짜 · 모자이크 비용 · 답장 문구 · 하드 용량을 3초 만에. 영상 파일은 받지 않습니다.">
 <meta property="og:url" content="https://muyoung.co.kr/tools/cctv/">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://muyoung.co.kr/tools/cctv/">
@@ -195,23 +195,23 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--silver-dim)}
 <main id="top">
   <div class="wrap hero">
     <span class="kicker">CCTV 운영자용 무료 도구</span>
-    <h1>CCTV 열람요청 대응 · 저장기간 계산</h1>
-    <p>10일 기한 계산, 비식별 실비 기준, 회신 문구 초안, HDD 용량·보관일수 계산을 한 페이지에서.</p>
+    <h1>CCTV 열람·용량 무료 계산기</h1>
+    <p>날짜 · 모자이크 비용 · 답장 문구 · 하드 용량을 3초 만에</p>
     <div class="notice" role="note">
       <svg class="dot" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l6 11H2l6-11z" fill="none" stroke="#D4DAE3" stroke-width="1.3"/><path d="M8 6v3.4M8 11.2v.2" stroke="#D4DAE3" stroke-width="1.4" stroke-linecap="round"/></svg>
-      <span><b>영상 파일은 서버로 받지 않습니다.</b> 이 페이지는 계산과 서식 문구만 만들며, 업로드 기능이 없습니다. · <b>법령 정보 참고용</b>(개별 법률 판단·자문 아님)</span>
+      <span><b>영상 파일은 받지 않습니다</b> · 법령 참고용(법률 판단·자문 아님)</span>
     </div>
   </div>
 
   <div class="wrap tabs">
     <div class="tablist" role="tablist" aria-label="도구 선택">
       <button class="tab" type="button" role="tab" id="tabBtn1" aria-controls="tab1" aria-selected="true" data-tab="tab1">
-        열람요청 대응 도구
-        <small>기한 · 실비 · 회신 문구</small>
+        CCTV 열람 답장 도우미
+        <small>마감일 · 비용 · 답장 문구</small>
       </button>
       <button class="tab" type="button" role="tab" id="tabBtn3" aria-controls="tab3" aria-selected="false" data-tab="tab3">
-        저장기간·HDD 계산기
-        <small>목표 일수 ↔ HDD 용량</small>
+        하드디스크 용량 계산기
+        <small>몇 TB · 며칠 저장</small>
       </button>
     </div>
   </div>
@@ -220,22 +220,23 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--silver-dim)}
   <section class="wrap panel" id="tab1" role="tabpanel" aria-labelledby="tabBtn1">
     <div class="grid two">
 
-      <!-- 1. 10일 기한 계산기 -->
+      <!-- 1. 언제까지 답장해야 할까? -->
       <article class="card" id="deadlineCard">
-        <div class="card-head"><span class="num">1</span><h2>10일 기한 계산기</h2></div>
-        <p class="desc">열람 요청을 받은 날을 넣으면 <b>개인정보 보호법 시행령 제41조④·⑤, 제42조②</b>의 10일 기한을 기준으로 마감일과 남은 날을 계산합니다.</p>
+        <div class="card-head"><span class="num">1</span><h2>언제까지 답장해야 할까?</h2></div>
         <label class="field" for="reqDate">
-          <span class="lbl">열람 요청 접수일</span>
+          <span class="lbl">요청 받은 날</span>
           <input type="date" id="reqDate" value="2026-12-27">
         </label>
         <div class="result" id="deadlineResult" aria-live="polite"></div>
-        <details class="law">
-          <summary>계산 기준과 주의 (민법 기간 계산)</summary>
+        <details class="law" id="deadlineDetail">
+          <summary>계산 기준·법령 자세히 보기</summary>
+          <div id="deadlineDetailBody"></div>
           <ul>
-            <li>시행령 제41조④: 법 제35조제3항 전단의 “대통령령으로 정하는 기간”은 <b>10일</b>입니다. 달력일 기준(영업일 아님)입니다.</li>
+            <li>시행령 제41조④·⑤: 법 제35조제3항 전단의 “대통령령으로 정하는 기간”은 <b>10일</b>입니다. 달력일 기준(영업일 아님)입니다.</li>
             <li>민법 제157조: 기간을 일로 정한 때에는 <b>초일(접수일)을 산입하지 않습니다</b> → 접수일 다음 날을 1일째로 셉니다.</li>
             <li>민법 제161조: 기간의 말일이 <b>토요일 또는 공휴일</b>에 해당하면 기간은 <b>그 익일</b>로 만료됩니다. (공휴일 = 관공서 공휴일 + 대체공휴일, 임시공휴일·선거일은 별도 확인)</li>
             <li>연기·거절하는 경우에도 <b>열람 요구를 받은 날부터 10일 이내</b>에 사유와 이의제기 방법을 통지해야 합니다(시행령 제42조②).</li>
+            <li>정당한 사유가 있으면 사유를 알리고 열람을 연기할 수 있으며, 사유가 소멸하면 지체 없이 열람하게 해야 합니다(법 제35조제3항 후단).</li>
             <li>실무상 “받은 날부터”에서 접수일을 1일째로 세는 해석 여지가 있어, <b>접수일을 포함해 계산한 안전 마감일(접수일 + 9일)</b>도 함께 표시합니다.</li>
             <li>접수일이 주말·공휴일이면 실제로 요구를 확인한 다음 평일을 접수일로 보는 것이 안전합니다.</li>
             <li>공휴일 데이터: 2026년·2027년 관공서 공휴일(대체공휴일 포함, 우주항공청 월력요항 기준). 법령 정보 참고용이며 개별 사건의 법률 판단·자문이 아닙니다.</li>
@@ -243,29 +244,29 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--silver-dim)}
         </details>
       </article>
 
-      <!-- 2. 비식별 실비 계산기 -->
+      <!-- 2. 모자이크 비용 얼마 받을 수 있을까? -->
       <article class="card" id="feeCard">
-        <div class="card-head"><span class="num">2</span><h2>비식별 실비 청구 기준 &amp; 계산기</h2></div>
-        <p class="desc">수수료·우송료는 <b>실비 범위</b>에서 처리자가 정하는 바에 따릅니다(법 제38조③, 시행령 제47조①). <b>요청 사유가 처리자 과실이면 청구할 수 없습니다</b>(시행령 제47조②).</p>
+        <div class="card-head"><span class="num">2</span><h2>모자이크 비용 얼마 받을 수 있을까?</h2></div>
         <label class="field" for="feeMin">
-          <span class="lbl">비식별(모자이크) 처리할 영상 길이 (분)</span>
+          <span class="lbl">영상 길이 (분)</span>
           <input type="number" id="feeMin" min="0.5" max="600" step="0.5" value="10" inputmode="decimal">
         </label>
         <label class="field" for="feeLevel">
-          <span class="lbl">예상 인원 · 난이도</span>
+          <span class="lbl">화면 복잡도</span>
           <select id="feeLevel">
-            <option value="easy">단순 — 1~2명, 고정된 화면</option>
-            <option value="normal" selected>보통 — 여러 명이 지나다니는 화면</option>
-            <option value="hard">복잡 — 다수 인물 · 차량번호 · 빠른 움직임</option>
+            <option value="easy">단순 — 1~2명, 움직임 적음</option>
+            <option value="normal" selected>보통 — 사람 여러 명이 지나다님</option>
+            <option value="hard">복잡 — 사람·차량번호 많고 움직임 빠름</option>
           </select>
         </label>
         <label class="check" for="feeFault">
           <input type="checkbox" id="feeFault">
-          <span>열람 요청 사유가 <b>처리자(운영자) 과실</b>에 있음 — 예: 직원 실수, 시설 관리 잘못</span>
+          <span><b>우리 쪽 실수</b>로 생긴 요청이에요 — 이럴 땐 비용을 받을 수 없어요</span>
         </label>
         <div class="result" id="feeResult" aria-live="polite"></div>
-        <details class="law">
-          <summary>근거와 시중 시세 참고</summary>
+        <details class="law" id="feeDetail">
+          <summary>비용 기준·법령 자세히 보기</summary>
+          <div id="feeDetailBody"></div>
           <ul>
             <li><b>법 제38조③</b>: 개인정보처리자는 열람등요구를 하는 자에게 대통령령으로 정하는 바에 따라 수수료와 우송료를 청구할 수 있습니다.</li>
             <li><b>시행령 제47조①</b>: 수수료·우송료는 열람등요구에 필요한 <b>실비의 범위</b>에서 해당 개인정보처리자가 정하는 바에 따릅니다.</li>
@@ -277,10 +278,10 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--silver-dim)}
         </details>
       </article>
 
-      <!-- 3. 거절·제한·연기 체크리스트 -->
+      <!-- 3. 상황 고르면 답장 문자 완성 -->
       <article class="card" id="replyCard">
-        <div class="card-head"><span class="num">3</span><h2>거절·제한·연기 사유 체크리스트</h2></div>
-        <p class="desc">해당하는 상황을 고르면 <b>회신 문구 초안</b>이 아래에 자동으로 만들어집니다. 문구를 복사해 쓰거나, 상황에 맞게 다듬어 쓰세요.</p>
+        <div class="card-head"><span class="num">3</span><h2>상황 고르면 답장 문자 완성</h2></div>
+        <p class="desc">해당하는 상황을 고르면 <b>답장 문구</b>가 아래에 바로 만들어져요. 복사해서 쓰거나 상황에 맞게 고쳐 쓰세요.</p>
 
         <div class="field-row">
           <label class="field" for="replyBiz">
@@ -302,10 +303,11 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--silver-dim)}
           <button class="btn" type="button" id="btnSelectAll">전체 선택</button>
         </div>
         <p class="status" id="copyStatus" aria-live="polite"></p>
-        <p class="note">복사가 막히는 앱(일부 WebView)에서는 <b>전체 선택</b>을 누른 뒤 길게 눌러 복사하세요. 문구는 참고용 초안이며, 실제 통지 전에는 해당 사건의 사실관계와 「개인정보 보호법」 제35조 해당 여부를 직접 확인하세요.</p>
+        <p class="note">복사가 막히면 <b>전체 선택</b>을 누른 뒤 길게 눌러 복사하세요.</p>
         <details class="law">
-          <summary>조항 근거 메모</summary>
+          <summary>조항 근거 자세히 보기</summary>
           <ul>
+            <li>문구는 참고용 초안입니다. 실제로 보내기 전에는 해당 사건의 사실관계와 개인정보 보호법 제35조 해당 여부를 직접 확인하세요.</li>
             <li>제35조④: 제1호 법률에 따라 열람이 금지·제한되는 경우 · 제2호 다른 사람의 생명·신체를 해할 우려가 있거나 다른 사람의 재산과 그 밖의 이익을 부당하게 침해할 우려가 있는 경우 · 제3호 공공기관 업무에 중대한 지장을 초래하는 경우</li>
             <li>제35조③ 후단: 기간 내에 열람할 수 없는 정당한 사유가 있으면 사유를 알리고 열람을 연기할 수 있으며, 사유가 소멸하면 지체 없이 열람하게 해야 합니다.</li>
             <li>시행령 제42조①: 일부 사항이 제35조④ 각 호에 해당하면 그 일부에 대해서만 열람을 제한하고, 나머지는 열람할 수 있게 해야 합니다.</li>
@@ -315,21 +317,21 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--silver-dim)}
         </details>
       </article>
 
-      <!-- 4. 사전 알림 신청 -->
+      <!-- 4. 출시 알림 신청 -->
       <article class="card cta" id="waitlistCard">
-        <div class="card-head"><span class="num">4</span><h2>CCTV 열람요청 대응팩 사전 알림 신청</h2></div>
+        <div class="card-head"><span class="num">4</span><h2>편한 정식판(19,900원) 출시 알림 신청</h2></div>
         <div class="price-row">
           <span class="price">19,900원<small>예정 · 건당</small></span>
-          <span class="badge silver">정식판 출시 전 수요 확인</span>
+          <span class="badge silver">출시 전 미리 신청</span>
         </div>
         <ul class="pack-list">
-          <li>10일 기한 관리와 연기·거절 통지 문구 초안</li>
-          <li>비식별 실비 산정표와 청구 안내 문구</li>
+          <li>10일 기한 관리와 연기·거절 답장 문구 초안</li>
+          <li>모자이크 비용 산정표와 청구 안내 문구</li>
           <li>개인영상정보 관리대장(처리 기록) 양식</li>
           <li>본인 확인 요청·열람 통지서 서식 모음</li>
           <li>영상 파일은 받지 않습니다 — 서류·기록 도구</li>
         </ul>
-        <p class="desc">정식판은 <b>19,900원(예정)</b>의 건당 도구로 준비 중입니다. 지금은 <b>실제 결제 없이</b> 알림 신청만 받아 수요를 확인합니다.</p>
+        <p class="desc">정식판은 <b>19,900원(예정)</b> 건당 도구예요. 지금은 <b>결제 없이</b> 알림 신청만 받아요.</p>
 
         <form id="waitlistForm" novalidate>
           <label class="field" for="wlSector">
@@ -378,15 +380,15 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--silver-dim)}
 
       <!-- 공통 설정 -->
       <article class="card span2" id="storageConfig">
-        <div class="card-head"><span class="num">1</span><h2>카메라 설정 (두 계산기에 공통 적용)</h2></div>
-        <p class="desc">대수·해상도·코덱·프레임·녹화 방식을 고르면 아래 <b>모드 A(필요 HDD 용량)</b>와 <b>모드 B(예상 보관일수)</b>가 함께 다시 계산됩니다.</p>
+        <div class="card-head"><span class="num">1</span><h2>카메라 설정</h2></div>
+        <p class="desc">카메라 대수와 화질을 고르면 아래 <b>몇 TB 사야 하는지</b>와 <b>며칠 저장되는지</b>가 함께 다시 계산돼요.</p>
         <div class="field-row five">
           <label class="field" for="camCount">
             <span class="lbl">카메라 대수</span>
             <input type="number" id="camCount" min="1" max="64" step="1" value="4" inputmode="numeric">
           </label>
           <label class="field" for="resSel">
-            <span class="lbl">해상도</span>
+            <span class="lbl">화질</span>
             <select id="resSel">
               <option value="2">2MP (1080p)</option>
               <option value="4" selected>4MP (1440p)</option>
@@ -395,14 +397,14 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--silver-dim)}
             </select>
           </label>
           <label class="field" for="codecSel">
-            <span class="lbl">코덱</span>
+            <span class="lbl">압축 방식</span>
             <select id="codecSel">
-              <option value="h265" selected>H.265</option>
-              <option value="h264">H.264</option>
+              <option value="h265" selected>H.265 (용량 적음)</option>
+              <option value="h264">H.264 (구형 장비)</option>
             </select>
           </label>
           <label class="field" for="fpsSel">
-            <span class="lbl">프레임</span>
+            <span class="lbl">초당 화면 수</span>
             <select id="fpsSel">
               <option value="10">10 fps</option>
               <option value="15">15 fps</option>
@@ -414,26 +416,28 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--silver-dim)}
           <label class="field" for="recSel">
             <span class="lbl">녹화 방식</span>
             <select id="recSel">
-              <option value="cont" selected>상시 녹화 (100%)</option>
-              <option value="motion">움직임 감지 (35~50%)</option>
+              <option value="cont" selected>24시간 계속 녹화</option>
+              <option value="motion">움직임 있을 때만 녹화</option>
             </select>
           </label>
         </div>
         <div id="motionWrap" hidden>
           <label class="field" for="motionRange">
-            <span class="lbl">움직임 감지 시 실제 녹화 비율 — <b id="motionVal">40%</b></span>
+            <span class="lbl">움직임이 있을 때 실제로 녹화되는 비율 — <b id="motionVal">40%</b></span>
             <input type="range" id="motionRange" min="35" max="50" step="1" value="40">
           </label>
         </div>
-        <p class="note" id="bitrateChip" aria-live="polite"></p>
+        <details class="law">
+          <summary>계산에 쓰는 값 자세히 보기</summary>
+          <p class="note" id="bitrateChip" aria-live="polite"></p>
+        </details>
       </article>
 
-      <!-- 모드 A -->
+      <!-- 카드 A: 필요 용량 -->
       <article class="card" id="modeA">
-        <div class="card-head"><span class="num">A</span><h2>모드 A · 목표 보관일수 → 필요 HDD 용량</h2></div>
-        <p class="desc">보관하고 싶은 일수를 넣으면 필요한 저장용량과 맞는 감시용 HDD 용량을 계산합니다.</p>
+        <div class="card-head"><span class="num">2</span><h2>하드디스크 몇 TB 사야 할까?</h2></div>
         <label class="field" for="daysInput">
-          <span class="lbl">목표 보관일수 (7~90일)</span>
+          <span class="lbl">며칠 저장하고 싶어요? (7~90일)</span>
           <input type="number" id="daysInput" min="7" max="90" step="1" value="30" inputmode="numeric">
         </label>
         <div class="chips" role="group" aria-label="보관일수 빠른 선택">
@@ -445,27 +449,29 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--silver-dim)}
           <button class="chip" type="button" data-days="90">90일</button>
         </div>
         <div class="result" id="modeAResult" aria-live="polite"></div>
-        <div class="hdd-list" id="hddList" aria-label="감시용 HDD 권장 용량 안내"></div>
-        <p class="note">영상 보관기간은 설치 환경·움직임 비율에 따라 달라집니다. 시중 감시용 HDD 예: WD Purple, Seagate SkyHawk, Toshiba S300.</p>
-        <details class="law">
-          <summary>계산식과 가정</summary>
+        <div class="hdd-list" id="hddSummary" aria-label="용량 요약"></div>
+        <p class="note"><b>실제 저장 기간은 설치 환경과 움직임 양에 따라 달라질 수 있어요.</b> 위 값은 표준 화질 기준 추정치예요.</p>
+        <details class="law" id="modeADetail">
+          <summary>계산식 자세히 보기</summary>
+          <div id="modeADetailBody"></div>
+          <div class="hdd-list" id="hddList" aria-label="감시용 HDD 권장 용량 안내"></div>
           <ul>
             <li>하루 저장량(GB) = 비트레이트(Mbps) × 86,400초 ÷ 8 ÷ 1,024 (1 GB = 1,024 MB, 1 TB = 1,024 GB)</li>
             <li>필요 용량 = 대수 × 하루 저장량 × 보관일수 × 녹화 비율</li>
             <li>표준 비트레이트(25 fps, Mbps): 2MP H.265 2.0 / H.264 4.0 · 4MP 3.0 / 6.0 · 5MP 4.0 / 8.0 · 8MP 6.0 / 12.0. 프레임은 25 fps 기준 비례 환산합니다.</li>
             <li>녹화 비율: 상시 100%, 움직임 감지 35~50%(기본 40%) — 실제 움직임 빈도에 따라 달라집니다.</li>
             <li>HDD는 포맷·파일시스템·시스템 예약 영역을 빼고 <b>표기 용량의 약 90~93%</b>를 사용 가능한 용량으로 봅니다(권장 판정은 보수적으로 90% 기준).</li>
+            <li>시중 감시용 HDD 예: WD Purple, Seagate SkyHawk, Toshiba S300.</li>
             <li>실제 비트레이트는 VBR/CBR, 화질 설정, 장면 복잡도에 따라 달라지므로 결과는 <b>추정치</b>입니다.</li>
           </ul>
         </details>
       </article>
 
-      <!-- 모드 B -->
+      <!-- 카드 B: 현재 용량 → 일수 -->
       <article class="card" id="modeB">
-        <div class="card-head"><span class="num">B</span><h2>모드 B · 현재 HDD 용량 → 예상 보관일수</h2></div>
-        <p class="desc">가진 HDD의 표기 용량을 넣으면 위 카메라 설정 기준으로 며칠을 보관할 수 있는지 역산합니다. 표기 용량의 <b>약 90~93%</b>를 사용 가능한 용량으로 반영합니다.</p>
+        <div class="card-head"><span class="num">3</span><h2>지금 있는 하드로 며칠 저장될까?</h2></div>
         <label class="field" for="hddInput">
-          <span class="lbl">HDD 표기 용량 (TB)</span>
+          <span class="lbl">가진 하드 용량 (TB)</span>
           <input type="number" id="hddInput" min="0.5" max="100" step="0.5" value="4" inputmode="decimal">
         </label>
         <div class="chips" role="group" aria-label="HDD 용량 빠른 선택">
@@ -478,7 +484,17 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--silver-dim)}
           <button class="chip" type="button" data-hdd="16">16TB</button>
         </div>
         <div class="result" id="modeBResult" aria-live="polite"></div>
-        <p class="note"><b>영상 보관기간은 설치 환경·움직임 비율에 따라 달라집니다.</b> 위 값은 추정치이며, 정확한 일수는 녹화기(NVR/DVR) 설정의 실제 비트레이트로 확인하세요.</p>
+        <p class="note"><b>실제 저장 기간은 설치 환경과 움직임 양에 따라 달라질 수 있어요.</b></p>
+        <details class="law" id="modeBDetail">
+          <summary>계산식 자세히 보기</summary>
+          <div id="modeBDetailBody"></div>
+          <ul>
+            <li>표기 용량의 <b>약 90~93%</b>를 사용 가능한 용량으로 봅니다(포맷·파일시스템·예약 영역 제외).</li>
+            <li>하루 저장량 = 대수 × 대당 비트레이트 × 86,400초 ÷ 8 ÷ 1,024 × 녹화 비율</li>
+            <li>저장 일수 = 사용 가능 용량 ÷ 하루 저장량. 비트레이트는 VBR 설정이면 장면에 따라 더 낮아질 수 있습니다.</li>
+            <li>정확한 일수는 녹화기(NVR/DVR) 설정의 실제 비트레이트로 확인하세요.</li>
+          </ul>
+        </details>
       </article>
 
     </div>
@@ -620,21 +636,27 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--silver-dim)}
     return { recv: recv, base: base, rolled: rolled, safeBase: safeBase, safeRolled: safeRolled, diff: diff };
   }
 
-  /* ══════════════ 1-1. 10일 기한 계산기 ══════════════ */
+  /* ══════════════ 1-1. 언제까지 답장해야 할까? ══════════════ */
   function renderDeadline(isUser) {
     var inp = $('reqDate');
     var out = $('deadlineResult');
+    var body = $('deadlineDetailBody');
     var d = parseISO(inp.value);
     if (!d) {
       out.className = 'result muted';
-      out.innerHTML = '요청 접수일을 선택해 주세요.';
+      out.innerHTML = '요청 받은 날을 골라 주세요.';
+      if (body) body.innerHTML = '';
       return null;
     }
     var r = calcDeadline(d);
     var badge, lead;
-    if (r.diff > 0) { badge = '<span class="badge ok">D-' + r.diff + '</span>'; lead = '오늘부터 ' + r.diff + '일 남았습니다.'; }
-    else if (r.diff === 0) { badge = '<span class="badge warn">오늘 마감</span>'; lead = '오늘이 10일 기한의 마지막 날입니다.'; }
-    else { badge = '<span class="badge danger">기한 경과 +' + (-r.diff) + '일</span>'; lead = '10일 기한이 ' + (-r.diff) + '일 지났습니다.'; }
+    if (r.diff > 0) { badge = '<span class="badge ok">D-' + r.diff + '</span>'; lead = '오늘부터 ' + r.diff + '일 남았어요.'; }
+    else if (r.diff === 0) { badge = '<span class="badge warn">오늘 마감</span>'; lead = '오늘이 답장 마감일이에요.'; }
+    else { badge = '<span class="badge danger">기한 지남 +' + (-r.diff) + '일</span>'; lead = '기한이 ' + (-r.diff) + '일 지났어요.'; }
+
+    var shortNote = r.rolled.skipped > 0
+      ? '10일째 날이 ' + esc(nonWorkReason(r.base)) + '이라서 다음 날까지 답장하면 돼요.'
+      : '10일째 날이 평일이라 그날까지 답장하면 돼요.';
 
     var rollNote;
     if (r.rolled.skipped > 0) {
@@ -648,21 +670,24 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--silver-dim)}
 
     out.className = 'result';
     out.innerHTML =
-      '<div class="big">' + fmtKR(r.rolled.date) + '<small>마감일</small>' + badge + '</div>' +
-      '<p class="note">' + lead + ' ' + rollNote + '</p>' +
-      '<dl class="kv">' +
-        '<dt>접수일</dt><dd>' + fmtKR(d) + recvNote + '</dd>' +
-        '<dt>1일째</dt><dd>' + fmtKR(addDays(d, 1)) + ' (접수일 다음 날)</dd>' +
-        '<dt>10일째 날</dt><dd>' + fmtKR(r.base) + (r.rolled.skipped ? ' — ' + esc(nonWorkReason(r.base)) : '') + '</dd>' +
-        '<dt>최종 마감일</dt><dd><b>' + fmtKR(r.rolled.date) + '</b></dd>' +
-        '<dt>안전 마감일</dt><dd>' + safeTxt + '</dd>' +
-      '</dl>' +
-      '<p class="note">정당한 사유가 있으면 사유를 알리고 열람을 연기할 수 있으며, 사유가 소멸하면 지체 없이 열람하게 해야 합니다(법 제35조제3항 후단). 연기·거절도 받은 날부터 10일 이내에 사유와 이의제기 방법을 통지해야 합니다(시행령 제42조②).</p>';
+      '<div class="big">' + fmtKR(r.rolled.date) + '까지 ' + badge + '</div>' +
+      '<p class="note">' + lead + ' ' + shortNote + '</p>';
+    if (body) {
+      body.innerHTML =
+        '<dl class="kv">' +
+          '<dt>접수일</dt><dd>' + fmtKR(d) + recvNote + '</dd>' +
+          '<dt>1일째</dt><dd>' + fmtKR(addDays(d, 1)) + ' (접수일 다음 날)</dd>' +
+          '<dt>10일째 날</dt><dd>' + fmtKR(r.base) + (r.rolled.skipped ? ' — ' + esc(nonWorkReason(r.base)) : '') + '</dd>' +
+          '<dt>최종 마감일</dt><dd><b>' + fmtKR(r.rolled.date) + '</b> — ' + rollNote + '</dd>' +
+          '<dt>안전 마감일</dt><dd>' + safeTxt + '</dd>' +
+        '</dl>' +
+        '<p class="note">연기·거절도 받은 날부터 10일 이내에 사유와 이의제기 방법을 통지해야 합니다(시행령 제42조②).</p>';
+    }
     if (isUser) track('cctv-tool-deadline');
     return r;
   }
 
-  /* ══════════════ 1-2. 비식별 실비 계산기 ══════════════ */
+  /* ══════════════ 1-2. 모자이크 비용 ══════════════ */
   var FEE_RATE = {
     easy:   { low: 4000,  high: 7000,  label: '단순' },
     normal: { low: 6000,  high: 10000, label: '보통' },
@@ -670,8 +695,14 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--silver-dim)}
   };
   var MARKET_RATE = { low: 4000, high: 13000 };
   function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+  function manNum(n) { return (Math.round(n / 1000) / 10).toLocaleString('ko-KR', { maximumFractionDigits: 1 }); }
+  function feeRange(low, high) {
+    if (low >= 10000) return manNum(low) + '만 ~ ' + manNum(high) + '만 원';
+    return won(low) + ' ~ ' + won(high);
+  }
   function renderFee(isUser) {
     var out = $('feeResult');
+    var body = $('feeDetailBody');
     var minsRaw = parseFloat($('feeMin').value);
     var mins = Number.isFinite(minsRaw) && minsRaw > 0 ? Math.min(600, minsRaw) : 0;
     var lv = FEE_RATE[$('feeLevel').value] || FEE_RATE.normal;
@@ -679,6 +710,7 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--silver-dim)}
     if (mins <= 0) {
       out.className = 'result muted';
       out.innerHTML = '영상 길이를 0.5분 이상으로 입력해 주세요.';
+      if (body) body.innerHTML = '';
       return;
     }
     var low = mins * lv.low, high = mins * lv.high;
@@ -686,55 +718,63 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--silver-dim)}
     if (fault) {
       out.className = 'result';
       out.innerHTML =
-        '<div class="big">0원<span class="badge warn">처리자 과실 — 청구 금지</span></div>' +
-        '<p class="note">열람등요구를 하게 된 사유가 개인정보처리자에게 있는 경우에는 수수료와 우송료를 <b>청구할 수 없습니다</b>(시행령 제47조②). 이번 요청의 비용 부담은 처리자(운영자)에 있습니다.</p>' +
-        '<dl class="kv">' +
-          '<dt>영상 길이</dt><dd>' + mins.toLocaleString('ko-KR') + '분 · ' + lv.label + ' 난이도</dd>' +
-          '<dt>참고(같은 길이 시중 시세)</dt><dd>' + won(mktLow) + ' ~ ' + won(mktHigh) + ' (분당 4,000~13,000원 기준)</dd>' +
-        '</dl>';
+        '<div class="big">0원<span class="badge warn">청구할 수 없어요</span></div>' +
+        '<p class="note">우리 쪽 실수로 생긴 요청이라 비용을 받을 수 없어요.</p>';
+      if (body) {
+        body.innerHTML =
+          '<dl class="kv">' +
+            '<dt>영상 길이</dt><dd>' + mins.toLocaleString('ko-KR') + '분 · ' + lv.label + ' 난이도</dd>' +
+            '<dt>참고(같은 길이 시중 가격)</dt><dd>' + won(mktLow) + ' ~ ' + won(mktHigh) + ' (분당 4,000~13,000원 기준)</dd>' +
+          '</dl>' +
+          '<p class="note">열람등요구를 하게 된 사유가 개인정보처리자에게 있는 경우에는 수수료와 우송료를 <b>청구할 수 없습니다</b>(시행령 제47조②). 이번 요청의 비용 부담은 처리자(운영자)에 있습니다.</p>';
+      }
       if (isUser) track('cctv-tool-fee');
       return;
     }
     out.className = 'result';
     out.innerHTML =
-      '<div class="big">' + won(low) + ' ~ ' + won(high) + '<small>예상 실비(참고)</small></div>' +
-      '<dl class="kv">' +
-        '<dt>산정</dt><dd>' + mins.toLocaleString('ko-KR') + '분 × 분당 ' + lv.low.toLocaleString('ko-KR') + '~' + lv.high.toLocaleString('ko-KR') + '원 (' + lv.label + ' 난이도)</dd>' +
-        '<dt>시중 AI 자동 시세 참고</dt><dd>' + won(mktLow) + ' ~ ' + won(mktHigh) + ' (' + mins.toLocaleString('ko-KR') + '분 × 분당 4,000~13,000원)</dd>' +
-        '<dt>청구 근거</dt><dd>법 제38조③ · 시행령 제47조① — 실비 범위에서 처리자가 정하는 바</dd>' +
-      '</dl>' +
-      '<p class="note">위 금액은 시중 대행 시세를 참고한 <b>예상 범위</b>이며 실제 견적·청구액이 아닙니다. 청구 전에는 작업 항목과 산정 근거를 요청자에게 함께 안내하고, 처리자 과실이면 청구하지 마세요.</p>';
+      '<div class="big">' + feeRange(low, high) + '</div>' +
+      '<p class="note">' + mins.toLocaleString('ko-KR') + '분 · ' + lv.label + ' 난이도 기준 예상 비용이에요. 실제 견적과 다를 수 있어요.</p>';
+    if (body) {
+      body.innerHTML =
+        '<dl class="kv">' +
+          '<dt>계산</dt><dd>' + mins.toLocaleString('ko-KR') + '분 × 분당 ' + lv.low.toLocaleString('ko-KR') + '~' + lv.high.toLocaleString('ko-KR') + '원 (' + lv.label + ' 난이도)</dd>' +
+          '<dt>시중 자동 모자이크 가격</dt><dd>' + won(mktLow) + ' ~ ' + won(mktHigh) + ' (' + mins.toLocaleString('ko-KR') + '분 × 분당 4,000~13,000원)</dd>' +
+          '<dt>청구 근거</dt><dd>법 제38조③ · 시행령 제47조① — 실비 범위에서 처리자가 정하는 바</dd>' +
+        '</dl>' +
+        '<p class="note">위 금액은 시중 대행 가격을 참고한 <b>예상 범위</b>이며 실제 견적·청구액이 아닙니다. 청구 전에는 작업 항목과 산정 근거를 요청자에게 함께 안내하고, 처리자 과실이면 청구하지 마세요.</p>';
+    }
     if (isUser) track('cctv-tool-fee');
   }
 
   /* ══════════════ 1-3. 체크리스트 → 회신 문구 ══════════════ */
   var REPLY_ITEMS = [
     { id: 'third', checked: true,
-      label: '영상에 다른 사람의 얼굴·차량번호 등 타인의 개인정보가 함께 찍혀 있음',
+      label: '영상에 다른 사람 얼굴·차량번호가 함께 찍혀 있음',
       text: '요청하신 영상에는 제3자의 얼굴·차량번호 등 개인정보가 함께 포함되어 있어, 해당 부분을 식별할 수 없도록 비식별 조치(모자이크 등)한 후 열람하실 수 있습니다(개인정보 보호법 제35조제4항제2호, 시행령 제42조제1항). 비식별 조치에 소요되는 비용은 실비 범위에서 청구될 수 있습니다(법 제38조제3항, 시행령 제47조제1항).' },
     { id: 'harm', checked: false,
-      label: '다른 사람의 생명·신체를 해할 우려 또는 재산·이익을 부당하게 침해할 우려가 있음',
+      label: '다른 사람의 생명·재산에 해가 될 우려가 있음',
       text: '이 영상의 열람으로 다른 사람의 생명·신체를 해할 우려가 있거나 다른 사람의 재산과 그 밖의 이익을 부당하게 침해할 우려가 있어, 개인정보 보호법 제35조제4항제2호에 따라 열람을 제한합니다. 제35조제4항 각 호에 해당하지 않는 부분은 열람하실 수 있도록 안내드리겠습니다(시행령 제42조제1항).' },
     { id: 'law', checked: false,
-      label: '법률에 따라 열람이 금지되거나 제한되는 경우에 해당 (예: 수사기관의 압수·수사 자료)',
+      label: '법으로 열람이 금지된 영상 (예: 수사기관 압수·수사 자료)',
       text: '요청하신 정보는 다른 법률에 따라 열람이 금지되거나 제한되는 경우에 해당하여 개인정보 보호법 제35조제4항제1호에 따라 열람을 제한합니다.' },
     { id: 'investigation', checked: false,
-      label: '수사·재판이 진행 중이어서 기한 내 열람이 어려움 (연기 사유)',
+      label: '수사·재판 중이라 기한 안에 보여주기 어려움',
       text: '수사·재판이 진행 중이어서 기한 내 열람이 어려운 정당한 사유가 있습니다. 개인정보 보호법 제35조제3항 후단에 따라 열람을 연기하며, 사유가 소멸하면 지체 없이 열람할 수 있도록 안내드리겠습니다.' },
     { id: 'deleted', checked: false,
-      label: '보유기간(보관기간)이 지나 영상이 이미 삭제됨',
+      label: '보관기간이 지나 영상이 이미 삭제됨',
       text: '요청하신 일시·장소의 영상은 보관기간이 지나 이미 삭제되어 현재 보유하고 있지 않아 열람할 수 없음을 안내드립니다. (보관기간: 운영·관리 방침에 적힌 기간을 적어 주세요.)' },
     { id: 'identity', checked: false,
-      label: '요청자가 본인 또는 정당한 대리인임이 확인되지 않음',
+      label: '본인 또는 정당한 대리인인지 확인이 안 됨',
       text: '열람 요구를 하신 분이 정보주체 본인 또는 정당한 대리인인지 확인이 필요합니다. 신분증 사본, 위임장 등 확인 자료를 제출해 주시기 바랍니다(시행령 제46조). 확인되는 대로 안내드리겠습니다.' },
     { id: 'scope', checked: false,
-      label: '촬영 일시·장소·카메라 위치 등 요청 범위가 특정되지 않음',
+      label: '언제·어디·어느 카메라인지 요청이 부족함',
       text: '열람을 원하시는 영상의 촬영 일시(시간대)·장소·카메라 위치를 특정해 주시기 바랍니다. 확인되는 대로 처리하겠습니다.' },
     { id: 'public', checked: false,
-      label: '공공기관의 조세·성적평가·시험·보상금·감사 업무에 중대한 지장 (공공기관인 경우)',
+      label: '공공기관 업무에 큰 지장이 있음 (공공기관인 경우)',
       text: '공공기관 업무(개인정보 보호법 제35조제4항제3호)에 중대한 지장을 초래할 우려가 있어 열람을 제한합니다.' },
     { id: 'ourfault', checked: false,
-      label: '열람 요청 사유가 처리자(운영자) 측 과실에 있음 → 비용 청구 금지',
+      label: '우리 쪽 실수로 생긴 요청 → 비용을 받을 수 없음',
       text: '이번 열람 요청은 처리자 측 사유로 발생하여 수수료와 우송료를 청구하지 않습니다(시행령 제47조제2항).' }
   ];
 
@@ -779,7 +819,7 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--silver-dim)}
   function renderReply(isUser) {
     var ta = $('replyOut');
     var txt = buildReply();
-    ta.value = txt || '해당하는 상황을 하나 이상 선택하면 회신 문구 초안이 여기에 만들어집니다.';
+    ta.value = txt || '위에서 상황을 하나 이상 고르면 답장 문구가 여기에 만들어져요.';
     if (!txt) ta.dataset.empty = '1'; else delete ta.dataset.empty;
     if (isUser) track('cctv-tool-reply');
   }
@@ -790,7 +830,7 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--silver-dim)}
   }
   function selectReplyText() {
     var ta = $('replyOut');
-    if (ta.dataset.empty) { setCopyStatus('선택한 사유가 없습니다.', 'err'); return false; }
+    if (ta.dataset.empty) { setCopyStatus('고른 상황이 없습니다.', 'err'); return false; }
     ta.focus();
     try { ta.setSelectionRange(0, ta.value.length); } catch (e) {}
     try { ta.select(); } catch (e2) {}
@@ -798,7 +838,7 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--silver-dim)}
   }
   function copyReply() {
     var ta = $('replyOut');
-    if (ta.dataset.empty) { setCopyStatus('선택한 사유가 없습니다.', 'err'); return; }
+    if (ta.dataset.empty) { setCopyStatus('고른 상황이 없습니다.', 'err'); return; }
     var text = ta.value;
     function legacy() {
       var ok = false;
@@ -936,14 +976,14 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--silver-dim)}
       (c.codec === 'h265' ? 'H.265' : 'H.264') + ' · ' + c.fps + ' fps · 녹화 비율 ' + c.ratio + '%)';
     $('bitrateChip').textContent = chip;
 
-    /* ── 모드 A ── */
-    var outA = $('modeAResult'), listA = $('hddList');
+    /* ── 카드 A: 며칠 저장 → 몇 TB ── */
+    var outA = $('modeAResult'), listA = $('hddList'), sumA = $('hddSummary'), detailA = $('modeADetailBody');
     var daysRaw = parseFloat($('daysInput').value);
     var days = Number.isFinite(daysRaw) ? clampNum(daysRaw, 7, 90, function (x) { return x; }) : 0;
     if (c.n < 1 || days < 7) {
       outA.className = 'result muted';
-      outA.innerHTML = '카메라 대수(1~64대)와 목표 보관일수(7~90일)를 입력해 주세요.';
-      listA.innerHTML = '';
+      outA.innerHTML = '카메라 대수(1~64대)와 저장 일수(7~90일)를 입력해 주세요.';
+      listA.innerHTML = ''; sumA.innerHTML = ''; detailA.innerHTML = '';
     } else {
       var perCamDayGB = c.mbps * GB_PER_MBPS_DAY;                       // 대당 하루 저장량(GB)
       var perDayGB = perCamDayGB * c.n * (c.ratio / 100);               // 전체 하루 저장량(GB)
@@ -955,28 +995,40 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--silver-dim)}
 
       outA.className = 'result';
       outA.innerHTML =
-        '<div class="big">' + (recoTB ? recoTB + 'TB 이상' : '16TB 초과') + '<small>권장 HDD 표기 용량</small><span class="badge silver">' + c.n + '대 · ' + days + '일</span></div>' +
+        '<div class="big">' + (recoTB ? recoTB + 'TB 이상 추천' : '16TB보다 커야 해요') + '<span class="badge silver">' + c.n + '대 · ' + days + '일</span></div>' +
+        '<p class="note">' + days + '일 저장에 필요한 양을 담을 수 있는 가장 작은 용량이에요.</p>';
+
+      var statusOf = function (tb) {
+        var ok90 = tb * USE_LOW >= reqTB - EPS;
+        var ok93 = tb * USE_HIGH >= reqTB - EPS;
+        if (ok90) return { cls: 'hdd-row', b: '<span class="badge ok">충분</span>' };
+        if (ok93) return { cls: 'hdd-row', b: '<span class="badge warn">아슬아슬</span>' };
+        return { cls: 'hdd-row fail', b: '<span class="badge danger">부족</span>' };
+      };
+
+      var sumTB = [2, 4, 6];
+      if (recoTB && sumTB.indexOf(recoTB) < 0) sumTB.push(recoTB);
+      sumA.innerHTML = sumTB.map(function (tb) {
+        var s = statusOf(tb), cls = s.cls, b = s.b;
+        if (tb === recoTB) { cls += ' reco'; b = '<span class="badge silver">추천</span> ' + b; }
+        return '<div class="' + cls + '">' +
+          '<span class="cap">' + tb + 'TB</span>' +
+          '<span>' + b + '</span>' +
+          '</div>';
+      }).join('');
+
+      detailA.innerHTML =
         '<dl class="kv">' +
           '<dt>필요 저장용량</dt><dd><b>' + num1(reqGB) + ' GB</b> (' + num2(reqTB) + ' TB, 사용 가능 기준)</dd>' +
           '<dt>계산식</dt><dd>' + c.n + '대 × ' + num1(c.mbps) + ' Mbps × 86,400초 ÷ 8 ÷ 1,024 × ' + days + '일 × ' + c.ratio + '% = ' + num1(reqGB) + ' GB</dd>' +
           '<dt>표기 용량 환산</dt><dd>' + num2(reqTB) + ' TB ÷ 90% = <b>' + num2(needNominal) + ' TB</b> 이상 필요 (93% 가정 시 ' + num2(reqTB / USE_HIGH) + ' TB)</dd>' +
         '</dl>' +
-        '<p class="note"><b>영상 보관기간은 설치 환경·움직임 비율에 따라 달라집니다.</b> 위 값은 표준 비트레이트 기준 추정치입니다.</p>';
+        '<p class="note">위 값은 표준 비트레이트 기준 추정치입니다.</p>';
 
       listA.innerHTML = HDD_LIST.map(function (tb) {
         var lo = tb * USE_LOW, hi = tb * USE_HIGH;
-        var ok90 = lo >= reqTB - EPS;
-        var ok93 = hi >= reqTB - EPS;
-        var cls = 'hdd-row', b;
-        if (ok90) {
-          b = '<span class="badge ok">충족</span>';
-        } else if (ok93) {
-          b = '<span class="badge warn">경계 · 여유 없음</span>';
-        } else {
-          b = '<span class="badge danger">부족</span>';
-          cls += ' fail';
-        }
-        if (tb === recoTB) { cls += ' reco'; b = '<span class="badge silver">권장</span> ' + b; }
+        var s = statusOf(tb), cls = s.cls, b = s.b;
+        if (tb === recoTB) { cls += ' reco'; b = '<span class="badge silver">추천</span> ' + b; }
         return '<div class="' + cls + '">' +
           '<span class="cap">' + tb + 'TB</span>' +
           '<span class="use">사용 가능 약 ' + num1(lo) + '~' + num1(hi) + ' TB</span>' +
@@ -988,33 +1040,42 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--silver-dim)}
       el.setAttribute('aria-pressed', String(parseFloat(el.dataset.days) === days));
     });
 
-    /* ── 모드 B ── */
-    var outB = $('modeBResult');
+    /* ── 카드 B: 현재 용량 → 몇 일 ── */
+    var outB = $('modeBResult'), detailB = $('modeBDetailBody');
     var hddRaw = parseFloat($('hddInput').value);
     var hdd = Number.isFinite(hddRaw) ? clampNum(hddRaw, 0.5, 100, function (x) { return x; }) : 0;
     if (c.n < 1 || hdd <= 0) {
       outB.className = 'result muted';
-      outB.innerHTML = '카메라 대수(1~64대)와 HDD 표기 용량(0.5~100TB)을 입력해 주세요.';
+      outB.innerHTML = '카메라 대수(1~64대)와 하드 용량(0.5~100TB)을 입력해 주세요.';
+      detailB.innerHTML = '';
     } else {
       var perDayGB2 = c.mbps * GB_PER_MBPS_DAY * c.n * (c.ratio / 100);
       var perDayTB2 = perDayGB2 / 1024;
       var usableLow = hdd * USE_LOW, usableHigh = hdd * USE_HIGH;
       var dLow = usableLow / perDayTB2;
       var dHigh = usableHigh / perDayTB2;
+      var dayTxt;
+      if (dHigh < 1) {
+        dayTxt = '1일 미만';
+      } else {
+        var dLo = Math.max(1, Math.round(dLow)), dHi = Math.max(1, Math.round(dHigh));
+        dayTxt = (dLo === dHi) ? ('약 ' + dLo + '일') : ('약 ' + dLo + '~' + dHi + '일');
+      }
       var cmp;
       if (dLow >= 30) cmp = '<span class="badge ok">30일 가능</span> 90% 기준 약 ' + num1(dLow - 30) + '일 여유';
       else if (dHigh >= 30) cmp = '<span class="badge warn">30일 경계</span> 표기 용량의 93%까지 써야 겨우 충족';
       else cmp = '<span class="badge danger">30일 부족</span> 최대 약 ' + num1(dHigh) + '일';
       outB.className = 'result';
       outB.innerHTML =
-        '<div class="big">약 ' + num1(dLow) + '~' + num1(dHigh) + '일<small>' + hdd + 'TB 기준 · 90~93% 사용 가정</small></div>' +
+        '<div class="big">' + dayTxt + ' 저장</div>' +
+        '<p class="note">' + hdd + 'TB 하드 기준이에요.</p>';
+      detailB.innerHTML =
         '<dl class="kv">' +
           '<dt>사용 가능 용량</dt><dd>' + num2(usableLow) + '~' + num2(usableHigh) + ' TB (표기 ' + hdd + 'TB × 90~93%)</dd>' +
           '<dt>하루 저장량</dt><dd>' + num1(perDayGB2) + ' GB/일 (' + c.n + '대 × ' + num1(c.mbps) + ' Mbps × ' + c.ratio + '%)</dd>' +
           '<dt>계산식</dt><dd>사용 가능 용량 ÷ 하루 저장량 = ' + num2(usableLow) + ' TB ÷ ' + num3(perDayTB2) + ' TB/일</dd>' +
           '<dt>30일 보관 참고</dt><dd>' + cmp + '</dd>' +
-        '</dl>' +
-        '<p class="note"><b>영상 보관기간은 설치 환경·움직임 비율에 따라 달라집니다.</b> 비트레이트는 VBR(가변) 설정이면 장면에 따라 더 낮아질 수 있습니다.</p>';
+        '</dl>';
     }
     document.querySelectorAll('#modeB .chip').forEach(function (el) {
       el.setAttribute('aria-pressed', String(parseFloat(el.dataset.hdd) === hdd));
