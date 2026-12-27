@@ -125,8 +125,30 @@ input[type=range]{width:100%;accent-color:#3B82F6;height:32px}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:12.5px;margin:10px 0 0;color:var(--text-2)}
 .kv dt{color:var(--muted);white-space:nowrap}
 .kv dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.kv dd b{white-space:nowrap}
 .note{font-size:11.5px;color:var(--muted);margin:10px 0 0;line-height:1.55}
 .note b{color:var(--text-2);font-weight:600}
+
+/* ── 모자이크 비용 2줄 비교 ── */
+.fee-cmp{display:grid;gap:8px}
+.fee-row{border-radius:12px;padding:11px 12px;border:1px solid var(--line-soft);background:rgba(147,197,253,.04);min-width:0}
+.fee-row.ai{border-color:rgba(96,165,250,.55);background:linear-gradient(135deg,rgba(37,99,235,.26) 0%,rgba(13,36,72,.55) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.fee-row.manual{border-color:rgba(148,163,184,.24);background:rgba(148,163,184,.06)}
+.fee-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.fee-name{font-size:12.5px;font-weight:800;letter-spacing:-.01em}
+.fee-row.ai .fee-name{color:#DBEAFE}
+.fee-row.manual .fee-name{color:var(--text-2)}
+.fee-meta{font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap;line-height:1.5}
+.fee-row.ai .fee-meta{color:var(--blue-bright);background:rgba(37,99,235,.26);border:1px solid rgba(96,165,250,.45)}
+.fee-row.manual .fee-meta{color:var(--muted);background:rgba(148,163,184,.10);border:1px solid rgba(148,163,184,.26)}
+.fee-amt{font-size:23px;font-weight:800;letter-spacing:-.03em;line-height:1.25;margin-top:3px;color:#F3F7FF}
+.fee-row.manual .fee-amt{font-size:19px;color:#C7D2E4}
+.fee-rate{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.45;overflow-wrap:anywhere}
+.fee-row.ai .fee-rate{color:#B6C8E6}
+.fee-row.manual .fee-rate{color:var(--dim)}
+.fee-zero{font-size:12.5px;font-weight:600;color:var(--muted);margin-left:2px;letter-spacing:0}
+.fee-row.zero .fee-amt{font-size:20px}
+.fee-row.zero.manual .fee-amt{color:#C7D2E4}
 
 /* ── details ── */
 details.law{margin-top:12px;border-top:1px solid var(--line-soft);padding-top:10px}
@@ -295,8 +317,9 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--dim)}
             <li><b>시행령 제47조①</b>: 수수료·우송료는 열람등요구에 필요한 <b>실비의 범위</b>에서 해당 개인정보처리자가 정하는 바에 따릅니다.</li>
             <li><b>시행령 제47조②</b>: 열람등요구를 하게 된 사유가 개인정보처리자에게 있으면 수수료·우송료를 청구할 수 없습니다.</li>
             <li>개인정보위원회 해석 사례(2024): CCTV 열람에 수반되는 모자이크 등 비용도 실비 범위에서 요청자에게 부담하도록 요구할 수 있습니다.</li>
-            <li>시중 AI 자동 모자이크 대행 공개 가격(2026-12 기준): 분당 <b>4,000~13,000원</b> 수준 — 1분 13,000원, 10분 80,000원, 1시간 312,000원, 1시간 99,000원 등.</li>
-            <li>이 계산기의 단가는 시중 시세를 참고한 <b>예상 범위</b>이며 실제 견적·실비가 아닙니다. 실비 안내 전에는 작업 항목과 산정 근거를 요청자에게 함께 안내하세요.</li>
+            <li><b>AI 자동 처리 공개 가격(2026-12 기준)</b>: 프라이버시프로 — 10분 3.5만 원·30분 7.5만 원(6분부터, 분당 약 2,000원) · 시큐모자이크(AI 자동 + 담당자 검수) — 10분 5만 원·30분 11만 원·60분 19만 원(6명 이상 1.5배 28.5만 원, 11명 이상 2배 38만 원).</li>
+            <li><b>수작업 정밀 대행 시장 평균(2026-12 기준)</b>: 분당 8,000~15,000원 — 60분 48~90만 원.</li>
+            <li>이 계산기의 단가는 위 2026년 시중 공개 가격을 참고한 <b>예상 범위</b>이며 실제 견적·실비가 아닙니다. 실비 안내 전에는 작업 항목과 산정 근거를 요청자에게 함께 안내하세요.</li>
           </ul>
         </details>
       </article>
@@ -726,17 +749,17 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--dim)}
 
   /* ══════════════ 1-2. 모자이크 비용 ══════════════ */
   var FEE_RATE = {
-    easy:   { low: 4000,  high: 7000,  label: '단순' },
-    normal: { low: 6000,  high: 10000, label: '보통' },
-    hard:   { low: 10000, high: 13000, label: '복잡' }
+    easy:   { auto: { low: 2000, high: 3500 }, manual: { low: 6000,  high: 8000  }, label: '단순' },
+    normal: { auto: { low: 3000, high: 5000 }, manual: { low: 8000,  high: 11000 }, label: '보통' },
+    hard:   { auto: { low: 4500, high: 6500 }, manual: { low: 10000, high: 15000 }, label: '복잡' }
   };
-  var MARKET_RATE = { low: 4000, high: 13000 };
   function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
   function manNum(n) { return (Math.round(n / 1000) / 10).toLocaleString('ko-KR', { maximumFractionDigits: 1 }); }
   function feeRange(low, high) {
     if (low >= 10000) return manNum(low) + '만 ~ ' + manNum(high) + '만 원';
     return won(low) + ' ~ ' + won(high);
   }
+  function rateText(r) { return r.low.toLocaleString('ko-KR') + '~' + r.high.toLocaleString('ko-KR') + '원'; }
   function renderFee(isUser) {
     var out = $('feeResult');
     var body = $('feeDetailBody');
@@ -750,18 +773,22 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--dim)}
       if (body) body.innerHTML = '';
       return;
     }
-    var low = mins * lv.low, high = mins * lv.high;
-    var mktLow = mins * MARKET_RATE.low, mktHigh = mins * MARKET_RATE.high;
+    var minTxt = mins.toLocaleString('ko-KR') + '분';
+    var aiLow = mins * lv.auto.low, aiHigh = mins * lv.auto.high;
+    var manLow = mins * lv.manual.low, manHigh = mins * lv.manual.high;
     if (fault) {
       out.className = 'result';
       out.innerHTML =
-        '<div class="big">0원<span class="badge warn">비용 없음</span></div>' +
+        '<div class="fee-cmp">' +
+          '<div class="fee-row ai zero"><div class="fee-head"><span class="fee-name">AI 자동 처리</span></div><div class="fee-amt">0원 <span class="fee-zero">(실비 없음)</span></div></div>' +
+          '<div class="fee-row manual zero"><div class="fee-head"><span class="fee-name">수작업 정밀 대행</span></div><div class="fee-amt">0원 <span class="fee-zero">(실비 없음)</span></div></div>' +
+        '</div>' +
         '<p class="note">우리 쪽 실수로 생긴 요청이라 실비가 발생하지 않아요.</p>';
       if (body) {
         body.innerHTML =
           '<dl class="kv">' +
-            '<dt>영상 길이</dt><dd>' + mins.toLocaleString('ko-KR') + '분 · ' + lv.label + ' 난이도</dd>' +
-            '<dt>참고(같은 길이 시중 가격)</dt><dd>' + won(mktLow) + ' ~ ' + won(mktHigh) + ' (분당 4,000~13,000원 기준)</dd>' +
+            '<dt>영상 길이</dt><dd>' + minTxt + ' · ' + lv.label + ' 난이도</dd>' +
+            '<dt>참고(같은 길이 시중 가격)</dt><dd>AI 자동 ' + feeRange(aiLow, aiHigh) + ' · 수작업 ' + feeRange(manLow, manHigh) + '</dd>' +
           '</dl>' +
           '<p class="note">열람등요구를 하게 된 사유가 개인정보처리자에게 있는 경우에는 수수료와 우송료를 <b>청구할 수 없습니다</b>(시행령 제47조②). 이번 요청의 비용 부담은 처리자(운영자)에 있습니다.</p>';
       }
@@ -770,16 +797,28 @@ footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--dim)}
     }
     out.className = 'result';
     out.innerHTML =
-      '<div class="big">' + feeRange(low, high) + '</div>' +
-      '<p class="note">' + mins.toLocaleString('ko-KR') + '분 · ' + lv.label + ' 난이도 기준 예상 비용이에요. 실제 견적과 다를 수 있어요.</p>';
+      '<div class="fee-cmp">' +
+        '<div class="fee-row ai">' +
+          '<div class="fee-head"><span class="fee-name">AI 자동 처리</span><span class="fee-meta">참고 시세</span></div>' +
+          '<div class="fee-amt">' + feeRange(aiLow, aiHigh) + '</div>' +
+          '<div class="fee-rate">' + minTxt + ' × 분당 ' + rateText(lv.auto) + '</div>' +
+        '</div>' +
+        '<div class="fee-row manual">' +
+          '<div class="fee-head"><span class="fee-name">수작업 정밀 대행</span><span class="fee-meta">참고 시세</span></div>' +
+          '<div class="fee-amt">' + feeRange(manLow, manHigh) + '</div>' +
+          '<div class="fee-rate">' + minTxt + ' × 분당 ' + rateText(lv.manual) + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<p class="note">' + minTxt + ' · ' + lv.label + ' 난이도 기준 예상 비용이에요. 실제 견적과 다를 수 있어요.</p>';
     if (body) {
       body.innerHTML =
         '<dl class="kv">' +
-          '<dt>계산</dt><dd>' + mins.toLocaleString('ko-KR') + '분 × 분당 ' + lv.low.toLocaleString('ko-KR') + '~' + lv.high.toLocaleString('ko-KR') + '원 (' + lv.label + ' 난이도)</dd>' +
-          '<dt>시중 자동 모자이크 가격</dt><dd>' + won(mktLow) + ' ~ ' + won(mktHigh) + ' (' + mins.toLocaleString('ko-KR') + '분 × 분당 4,000~13,000원)</dd>' +
+          '<dt>입력</dt><dd>' + minTxt + ' · ' + lv.label + ' 난이도</dd>' +
+          '<dt>AI 자동 처리</dt><dd>' + minTxt + ' × 분당 ' + rateText(lv.auto) + ' = <b>' + feeRange(aiLow, aiHigh) + '</b></dd>' +
+          '<dt>수작업 정밀 대행</dt><dd>' + minTxt + ' × 분당 ' + rateText(lv.manual) + ' = <b>' + feeRange(manLow, manHigh) + '</b></dd>' +
           '<dt>실비 근거</dt><dd>법 제38조③ · 시행령 제47조① — 실비 범위에서 처리자가 정하는 바</dd>' +
         '</dl>' +
-        '<p class="note">위 금액은 시중 대행 가격을 참고한 <b>예상 범위</b>이며 실제 견적·실비가 아닙니다. 실비 안내 전에는 작업 항목과 산정 근거를 요청자에게 함께 안내하고, 처리자 과실이면 비용을 안내하지 마세요.</p>';
+        '<p class="note">위 금액은 2026년 시중 공개 가격을 참고한 <b>예상 범위</b>이며 실제 견적·실비가 아닙니다. 실비 안내 전에는 작업 항목과 산정 근거를 요청자에게 함께 안내하고, 처리자 과실이면 비용을 안내하지 마세요.</p>';
     }
     if (isUser) track('cctv-tool-fee');
   }
