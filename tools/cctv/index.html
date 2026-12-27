@@ -120,6 +120,12 @@ input[type=range]{width:100%;accent-color:var(--accent);height:32px}
 .check input{flex:0 0 auto;width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent)}
 .check span{font-size:15px;color:var(--text-2);line-height:1.5}
 .check:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+/* ── 3번 카드 체크리스트 구분 태그 · 중복 선택 안내 ── */
+.chk-hint{display:flex;align-items:center;gap:6px;margin:8px 0 0;font-size:13px;color:var(--label);line-height:1.5}
+.chk-hint b{display:inline-block;font-size:11px;font-weight:700;line-height:1.4;padding:1px 5px;border-radius:3px;border:1px solid #BFD4F5;background:#EEF4FF;color:var(--accent);letter-spacing:0;white-space:nowrap}
+.check span.chk-tag{display:inline-block;font-size:11px;font-weight:700;line-height:1.4;padding:1px 5px;margin-right:6px;border-radius:3px;border:1px solid #CBD5E1;background:#F1F5F9;color:#475569;letter-spacing:0;white-space:nowrap;vertical-align:1px}
+.check span.chk-tag.reject{border-color:#E3C3C3;background:#FBF1F1;color:#9A2A2A}
+.check span.chk-tag.defer{border-color:#BFD4F5;background:#EEF4FF;color:#0047BA}
 .hint{font-size:13px;color:var(--muted);margin:8px 0 0;line-height:1.55}
 .err{color:var(--danger)}
 
@@ -363,6 +369,7 @@ footer.site .fine{margin:10px 0 0;font-size:12px;color:var(--muted)}
           </label>
         </div>
 
+        <p class="chk-hint">여러 개를 함께 체크할 수 있습니다. <b>중복 선택 가능</b></p>
         <div id="replyChecks" role="group" aria-label="해당 사유 선택"></div>
 
         <label class="sr-only" for="replyOut">회신 문구 초안</label>
@@ -873,31 +880,31 @@ footer.site .fine{margin:10px 0 0;font-size:12px;color:var(--muted)}
 
   /* ══════════════ 1-3. 체크리스트 → 회신 문구 ══════════════ */
   var REPLY_ITEMS = [
-    { id: 'third', checked: true,
+    { id: 'third', checked: true, tag: '부분 열람', tagCls: 'partial',
       label: '영상에 다른 사람 얼굴·차량번호가 함께 찍혀 있음',
       text: '요청하신 영상에는 제3자의 얼굴·차량번호 등 개인정보가 함께 포함되어 있어, 해당 부분을 식별할 수 없도록 비식별 조치(모자이크 등)한 후 열람하실 수 있습니다(개인정보 보호법 제35조제4항제2호, 시행령 제42조제1항). 비식별 조치에 소요되는 비용은 실비 범위에서 청구될 수 있습니다(법 제38조제3항, 시행령 제47조제1항).' },
-    { id: 'harm', checked: false,
+    { id: 'harm', checked: false, tag: '거절', tagCls: 'reject',
       label: '다른 사람의 생명·재산에 해가 될 우려가 있음',
       text: '이 영상의 열람으로 다른 사람의 생명·신체를 해할 우려가 있거나 다른 사람의 재산과 그 밖의 이익을 부당하게 침해할 우려가 있어, 개인정보 보호법 제35조제4항제2호에 따라 열람을 제한합니다. 제35조제4항 각 호에 해당하지 않는 부분은 열람하실 수 있도록 안내드리겠습니다(시행령 제42조제1항).' },
-    { id: 'law', checked: false,
+    { id: 'law', checked: false, tag: '거절', tagCls: 'reject',
       label: '법으로 열람이 금지된 영상 (예: 수사기관 압수·수사 자료)',
       text: '요청하신 정보는 다른 법률에 따라 열람이 금지되거나 제한되는 경우에 해당하여 개인정보 보호법 제35조제4항제1호에 따라 열람을 제한합니다.' },
-    { id: 'investigation', checked: false,
+    { id: 'investigation', checked: false, tag: '연기', tagCls: 'defer',
       label: '수사·재판 중이라 기한 안에 보여주기 어려움',
       text: '수사·재판이 진행 중이어서 기한 내 열람이 어려운 정당한 사유가 있습니다. 개인정보 보호법 제35조제3항 후단에 따라 열람을 연기하며, 사유가 소멸하면 지체 없이 열람할 수 있도록 안내드리겠습니다.' },
-    { id: 'deleted', checked: false,
+    { id: 'deleted', checked: false, tag: '안내', tagCls: 'etc',
       label: '보관기간이 지나 영상이 이미 삭제됨',
       text: '요청하신 일시·장소의 영상은 보관기간이 지나 이미 삭제되어 현재 보유하고 있지 않아 열람할 수 없음을 안내드립니다. (보관기간: 운영·관리 방침에 적힌 기간을 적어 주세요.)' },
-    { id: 'identity', checked: false,
+    { id: 'identity', checked: false, tag: '확인', tagCls: 'etc',
       label: '본인 또는 정당한 대리인인지 확인이 안 됨',
       text: '열람 요구를 하신 분이 정보주체 본인 또는 정당한 대리인인지 확인이 필요합니다. 신분증 사본, 위임장 등 확인 자료를 제출해 주시기 바랍니다(시행령 제46조). 확인되는 대로 안내드리겠습니다.' },
-    { id: 'scope', checked: false,
+    { id: 'scope', checked: false, tag: '보완', tagCls: 'etc',
       label: '언제·어디·어느 카메라인지 요청이 부족함',
       text: '열람을 원하시는 영상의 촬영 일시(시간대)·장소·카메라 위치를 특정해 주시기 바랍니다. 확인되는 대로 처리하겠습니다.' },
-    { id: 'public', checked: false,
+    { id: 'public', checked: false, tag: '거절', tagCls: 'reject',
       label: '공공기관 업무에 큰 지장이 있음 (공공기관인 경우)',
       text: '공공기관 업무(개인정보 보호법 제35조제4항제3호)에 중대한 지장을 초래할 우려가 있어 열람을 제한합니다.' },
-    { id: 'ourfault', checked: false,
+    { id: 'ourfault', checked: false, tag: '실비 면제', tagCls: 'etc',
       label: '우리 쪽 실수로 생긴 요청 → 비용을 받을 수 없음',
       text: '이번 열람 요청은 처리자 측 사유로 발생하여 수수료와 우송료를 청구하지 않습니다(시행령 제47조제2항).' }
   ];
@@ -907,9 +914,16 @@ footer.site .fine{margin:10px 0 0;font-size:12px;color:var(--muted)}
     box.innerHTML = REPLY_ITEMS.map(function (it) {
       return '<label class="check" for="ck_' + it.id + '">' +
         '<input type="checkbox" id="ck_' + it.id + '" data-reply="' + it.id + '"' + (it.checked ? ' checked' : '') + '>' +
-        '<span>' + esc(it.label) + '</span></label>';
+        '<span>' + (it.tag ? '<span class="chk-tag ' + (it.tagCls || 'etc') + '">' + esc(it.tag) + '</span>' : '') + esc(it.label) + '</span></label>';
     }).join('');
-    box.addEventListener('change', function () { renderReply(true); });
+    box.addEventListener('change', function (e) {
+      renderReply(true);
+      /* 3번 [실비 면제] ↔ 2번 [우리 쪽 실수] 양방향 연동 */
+      if (e.target && e.target.dataset && e.target.dataset.reply === 'ourfault') {
+        $('feeFault').checked = e.target.checked;
+        renderFee(false);
+      }
+    });
   }
   function selectedReplyItems() {
     var sel = [];
@@ -1223,7 +1237,12 @@ footer.site .fine{margin:10px 0 0;font-size:12px;color:var(--muted)}
     $('reqDate').addEventListener('input', function () { renderDeadline(true); renderReply(false); });
     $('feeMin').addEventListener('input', function () { renderFee(true); });
     $('feeLevel').addEventListener('change', function () { renderFee(true); });
-    $('feeFault').addEventListener('change', function () { renderFee(true); });
+    $('feeFault').addEventListener('change', function () {
+      renderFee(true);
+      /* 2번 [우리 쪽 실수] ↔ 3번 [실비 면제] 양방향 연동 */
+      var ck = $('ck_ourfault');
+      if (ck) { ck.checked = $('feeFault').checked; renderReply(false); }
+    });
     $('feeResult').addEventListener('click', function (e) {
       var row = e.target && e.target.closest ? e.target.closest('.fee-row') : null;
       if (!row || !row.dataset.method || selectedMethod === row.dataset.method) return;
