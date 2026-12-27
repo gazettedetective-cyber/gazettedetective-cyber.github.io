@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E1015">
+<title>CCTV 열람요청 대응 도구 · 저장기간 계산기 | 무영시스템 무료 도구</title>
+<meta name="description" content="CCTV 열람 요청 10일 기한 계산, 비식별 실비 범위, 거절·연기 회신 문구 초안, 저장기간·HDD 용량 계산을 무료로. 영상 파일은 서버로 받지 않습니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="무영시스템 MUYOUNG SYSTEM">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="CCTV 열람요청 대응 도구 · 저장기간·HDD 계산기 | 무영시스템">
+<meta property="og:description" content="CCTV 열람 요청을 받은 날부터 10일 기한 계산, 비식별 실비 기준, 회신 문구 초안, HDD 저장기간 계산을 한 페이지에서. 영상 파일은 서버로 받지 않습니다.">
+<meta property="og:url" content="https://muyoung.co.kr/tools/cctv/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://muyoung.co.kr/tools/cctv/">
+<style>
+:root{
+  --ink:#0E1015; --ink-2:#13161D; --panel:#14171F; --panel-2:#191D26;
+  --silver:#D4DAE3; --silver-2:#E8ECF2; --silver-dim:#6C7686;
+  --text:#E9EBEF; --text-2:#C6CBD4; --muted:#9AA4B2;
+  --line:rgba(212,218,227,.18); --line-soft:rgba(255,255,255,.075);
+  --ok:#7DD3A0; --warn:#F2C14E; --danger:#F08A7E;
+  --r:16px;
+  --sans:"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,"Malgun Gothic",system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0; color:var(--text); font-family:var(--sans); font-size:15px; line-height:1.6;
+  letter-spacing:-.01em; word-break:keep-all; overflow-x:hidden;
+  background:
+    radial-gradient(1100px 520px at 85% -12%, rgba(212,218,227,.09) 0%, rgba(212,218,227,0) 62%),
+    radial-gradient(800px 420px at -10% 18%, rgba(212,218,227,.05) 0%, rgba(212,218,227,0) 60%),
+    var(--ink);
+  min-height:100vh;
+}
+a{color:var(--silver-2)}
+button{font-family:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+
+/* ── header ── */
+header.site{position:sticky;top:0;z-index:50;background:rgba(14,16,21,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-soft)}
+.site-inner{display:flex;align-items:center;gap:10px;height:56px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);min-width:0}
+.brand-mark{flex:0 0 auto;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(145deg,#F3F5F8 0%,#AEB7C6 100%);color:#0E1015;font-weight:800;font-size:15px;line-height:1}
+.brand-name{font-weight:700;font-size:16px;letter-spacing:.01em}
+.brand-sub{display:block;font-size:11px;color:var(--muted);line-height:1.2;margin-top:1px}
+.site-badge{margin-left:auto;font-size:11.5px;color:var(--silver);border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap}
+
+/* ── hero ── */
+.hero{padding:16px 0 4px}
+.hero .kicker{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--silver);letter-spacing:.06em;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.hero h1{margin:8px 0 4px;font-size:23px;line-height:1.3;letter-spacing:-.03em;font-weight:800;color:var(--silver-2)}
+.hero p{margin:0;color:var(--muted);font-size:13px}
+.notice{
+  display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;padding:9px 11px;border-radius:11px;
+  border:1px solid var(--line);background:rgba(212,218,227,.06);font-size:12px;color:var(--text-2);line-height:1.5
+}
+.notice b{color:var(--silver-2)}
+.notice .dot{flex:0 0 auto;width:16px;height:16px;margin-top:1px}
+
+/* ── tabs ── */
+.tabs{position:sticky;top:56px;z-index:40;padding:10px 0 8px;background:var(--ink);border-bottom:1px solid var(--line-soft)}
+.tablist{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:var(--panel);border:1px solid var(--line-soft);padding:5px;border-radius:14px}
+.tab{appearance:none;border:0;background:transparent;color:var(--muted);font-weight:600;font-size:13.5px;line-height:1.3;padding:9px 6px;border-radius:10px;cursor:pointer;min-height:48px;transition:background .15s,color .15s}
+.tab small{display:block;font-size:10.5px;font-weight:500;opacity:.8;margin-top:1px}
+.tab[aria-selected="true"]{background:linear-gradient(180deg,#EDF0F5 0%,#C7CED9 100%);color:#0E1015;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.tab:focus-visible{outline:2px solid var(--silver);outline-offset:2px}
+
+/* ── layout ── */
+.panel{padding-bottom:36px}
+.grid{display:grid;gap:14px}
+@media (min-width:840px){ .grid.two{grid-template-columns:1fr 1fr;align-items:start} }
+.card{
+  background:linear-gradient(180deg,var(--panel-2) 0%,var(--panel) 100%);
+  border:1px solid var(--line-soft);border-radius:var(--r);padding:18px 16px;
+  scroll-margin-top:172px; box-shadow:0 1px 0 rgba(255,255,255,.03) inset
+}
+.card.span2{grid-column:1 / -1}
+.card-head{display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.num{flex:0 0 auto;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--silver-2);background:rgba(212,218,227,.12);border:1px solid var(--line)}
+h2{font-size:16.5px;margin:0;font-weight:700;letter-spacing:-.02em;color:var(--silver-2)}
+h3{font-size:13.5px;margin:14px 0 6px;font-weight:700;color:var(--silver)}
+.desc{color:var(--muted);font-size:12.5px;margin:4px 0 10px;line-height:1.55}
+.law-inline{font-size:11.5px;color:var(--silver-dim)}
+
+/* ── form ── */
+.field{display:block;margin:10px 0 0}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+@media (min-width:840px){ .field-row.five{grid-template-columns:repeat(5,1fr)} }
+.lbl{display:block;font-size:12px;color:var(--text-2);font-weight:600;margin-bottom:5px}
+input[type=date],input[type=number],input[type=email],input[type=tel],input[type=text],select,textarea{
+  width:100%;min-height:46px;padding:10px 12px;border-radius:11px;border:1px solid var(--line);
+  background:#0D0F14;color:var(--text);font:inherit;font-size:16px;line-height:1.4;appearance:none;-webkit-appearance:none
+}
+input[type=date]{color-scheme:dark;padding-right:8px}
+input[type=date]::-webkit-calendar-picker-indicator{filter:brightness(0) invert(1) brightness(1.05);opacity:.88;cursor:pointer}
+input[type=date]::-webkit-datetime-edit{color:var(--text)}
+input[type=date]::-webkit-datetime-edit-fields-wrapper{color:var(--text)}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%239AA4B2' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+input::placeholder,textarea::placeholder{color:#5E6775}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--silver);outline-offset:2px}
+input[type=range]{width:100%;accent-color:#D4DAE3;height:32px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 11px;border:1px solid var(--line-soft);border-radius:11px;background:rgba(255,255,255,.022);margin-top:8px;cursor:pointer}
+.check input{flex:0 0 auto;width:20px;height:20px;margin:2px 0 0;accent-color:#D4DAE3}
+.check span{font-size:13px;color:var(--text-2);line-height:1.5}
+.check:has(input:checked){border-color:rgba(212,218,227,.42);background:rgba(212,218,227,.075)}
+.hint{font-size:11.5px;color:var(--muted);margin:8px 0 0;line-height:1.5}
+.err{color:var(--danger)}
+
+/* ── results ── */
+.result{margin-top:12px;background:#0C0E13;border:1px solid var(--line);border-radius:13px;padding:14px}
+.result.muted{border-style:dashed;color:var(--muted);font-size:13px}
+.big{font-size:22px;font-weight:800;letter-spacing:-.03em;color:var(--silver-2);line-height:1.25}
+.big small{font-size:12.5px;font-weight:600;color:var(--muted);margin-left:6px;letter-spacing:0}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;margin-left:6px;vertical-align:middle;letter-spacing:0;white-space:nowrap}
+.badge.ok{background:rgba(125,211,160,.14);color:var(--ok);border:1px solid rgba(125,211,160,.36)}
+.badge.warn{background:rgba(242,193,78,.14);color:var(--warn);border:1px solid rgba(242,193,78,.36)}
+.badge.danger{background:rgba(240,138,126,.14);color:var(--danger);border:1px solid rgba(240,138,126,.36)}
+.badge.silver{background:rgba(212,218,227,.14);color:var(--silver-2);border:1px solid rgba(212,218,227,.4)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:12.5px;margin:10px 0 0;color:var(--text-2)}
+.kv dt{color:var(--muted);white-space:nowrap}
+.kv dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.note{font-size:11.5px;color:var(--muted);margin:10px 0 0;line-height:1.55}
+.note b{color:var(--text-2);font-weight:600}
+
+/* ── details ── */
+details.law{margin-top:12px;border-top:1px solid var(--line-soft);padding-top:10px}
+details.law summary{cursor:pointer;font-size:12px;font-weight:600;color:var(--silver);list-style:none;display:flex;align-items:center;gap:6px;min-height:28px}
+details.law summary::-webkit-details-marker{display:none}
+details.law summary::before{content:"+";display:inline-grid;place-items:center;width:16px;height:16px;border-radius:5px;border:1px solid var(--line);font-size:11px;line-height:1}
+details.law[open] summary::before{content:"−"}
+details.law ul{margin:8px 0 0;padding:0 0 0 16px;font-size:11.5px;color:var(--muted);line-height:1.65}
+details.law li{margin:3px 0}
+details.law li b{color:var(--text-2);font-weight:600}
+
+/* ── buttons ── */
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{appearance:none;border:1px solid var(--line);background:var(--panel-2);color:var(--text);font-weight:600;font-size:13.5px;border-radius:11px;padding:10px 14px;min-height:44px;cursor:pointer;white-space:nowrap}
+.btn.primary{background:linear-gradient(180deg,#EDF0F5 0%,#C7CED9 100%);color:#0E1015;border-color:transparent}
+.btn:active{transform:translateY(1px)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--text-2);border-radius:999px;padding:5px 11px;font-size:12px;min-height:34px;cursor:pointer}
+.chip[aria-pressed="true"]{background:rgba(212,218,227,.16);color:var(--silver-2);border-color:rgba(212,218,227,.42)}
+.status{font-size:12px;margin-top:8px;min-height:18px;color:var(--silver-2);line-height:1.5}
+.status.err{color:var(--danger)}
+.status.ok{color:var(--ok)}
+
+/* ── reply textarea ── */
+textarea#replyOut{min-height:240px;resize:vertical;font-size:13.5px;line-height:1.65;background:#0D0F14}
+
+/* ── hdd ── */
+.hdd-list{display:grid;gap:6px;margin-top:10px}
+.hdd-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;padding:8px 10px;border-radius:10px;border:1px solid var(--line-soft);background:rgba(255,255,255,.02);color:var(--text-2)}
+.hdd-row .cap{font-weight:700;color:var(--silver-2);flex:0 0 auto}
+.hdd-row .use{color:var(--muted);font-size:11.5px}
+.hdd-row.reco{border-color:rgba(212,218,227,.45);background:rgba(212,218,227,.085)}
+.hdd-row.fail{opacity:.58}
+
+/* ── waitlist ── */
+.card.cta{border-color:rgba(212,218,227,.3);background:linear-gradient(180deg,#1D222C 0%,#14171F 100%)}
+.price-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0 8px}
+.price{font-size:26px;font-weight:800;letter-spacing:-.03em;color:var(--silver-2)}
+.price small{font-size:12px;font-weight:600;color:var(--muted);margin-left:4px}
+.pack-list{margin:6px 0 8px;padding:0;list-style:none;display:grid;gap:4px}
+.pack-list li{position:relative;padding-left:16px;font-size:12.5px;color:var(--text-2)}
+.pack-list li::before{content:"";position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--silver)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+[hidden]{display:none !important}
+
+/* ── footer ── */
+footer.site{border-top:1px solid var(--line-soft);padding:22px 0 34px;color:var(--muted);font-size:12px;line-height:1.7}
+footer.site .fbrand{font-weight:700;color:var(--silver-2);font-size:13.5px;margin-bottom:4px}
+footer.site .contact{margin:0;color:var(--text-2)}
+footer.site .contact b{color:var(--muted);font-weight:600}
+footer.site .fine{margin:10px 0 0;font-size:11px;color:var(--silver-dim)}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap site-inner">
+    <a class="brand" href="#top" aria-label="무영시스템">
+      <span class="brand-mark" aria-hidden="true">無</span>
+      <span>
+        <span class="brand-name">무영시스템</span>
+        <span class="brand-sub">CCTV 운영자용 무료 도구</span>
+      </span>
+    </a>
+    <span class="site-badge">무료 · 로그인 없음</span>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <span class="kicker">CCTV 운영자용 무료 도구</span>
+    <h1>CCTV 열람요청 대응 · 저장기간 계산</h1>
+    <p>10일 기한 계산, 비식별 실비 기준, 회신 문구 초안, HDD 용량·보관일수 계산을 한 페이지에서.</p>
+    <div class="notice" role="note">
+      <svg class="dot" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l6 11H2l6-11z" fill="none" stroke="#D4DAE3" stroke-width="1.3"/><path d="M8 6v3.4M8 11.2v.2" stroke="#D4DAE3" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <span><b>영상 파일은 서버로 받지 않습니다.</b> 이 페이지는 계산과 서식 문구만 만들며, 업로드 기능이 없습니다. · <b>법령 정보 참고용</b>(개별 법률 판단·자문 아님)</span>
+    </div>
+  </div>
+
+  <div class="wrap tabs">
+    <div class="tablist" role="tablist" aria-label="도구 선택">
+      <button class="tab" type="button" role="tab" id="tabBtn1" aria-controls="tab1" aria-selected="true" data-tab="tab1">
+        열람요청 대응 도구
+        <small>기한 · 실비 · 회신 문구</small>
+      </button>
+      <button class="tab" type="button" role="tab" id="tabBtn3" aria-controls="tab3" aria-selected="false" data-tab="tab3">
+        저장기간·HDD 계산기
+        <small>목표 일수 ↔ HDD 용량</small>
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════════════ TAB 1 ══════════════ -->
+  <section class="wrap panel" id="tab1" role="tabpanel" aria-labelledby="tabBtn1">
+    <div class="grid two">
+
+      <!-- 1. 10일 기한 계산기 -->
+      <article class="card" id="deadlineCard">
+        <div class="card-head"><span class="num">1</span><h2>10일 기한 계산기</h2></div>
+        <p class="desc">열람 요청을 받은 날을 넣으면 <b>개인정보 보호법 시행령 제41조④·⑤, 제42조②</b>의 10일 기한을 기준으로 마감일과 남은 날을 계산합니다.</p>
+        <label class="field" for="reqDate">
+          <span class="lbl">열람 요청 접수일</span>
+          <input type="date" id="reqDate" value="2026-12-27">
+        </label>
+        <div class="result" id="deadlineResult" aria-live="polite"></div>
+        <details class="law">
+          <summary>계산 기준과 주의 (민법 기간 계산)</summary>
+          <ul>
+            <li>시행령 제41조④: 법 제35조제3항 전단의 “대통령령으로 정하는 기간”은 <b>10일</b>입니다. 달력일 기준(영업일 아님)입니다.</li>
+            <li>민법 제157조: 기간을 일로 정한 때에는 <b>초일(접수일)을 산입하지 않습니다</b> → 접수일 다음 날을 1일째로 셉니다.</li>
+            <li>민법 제161조: 기간의 말일이 <b>토요일 또는 공휴일</b>에 해당하면 기간은 <b>그 익일</b>로 만료됩니다. (공휴일 = 관공서 공휴일 + 대체공휴일, 임시공휴일·선거일은 별도 확인)</li>
+            <li>연기·거절하는 경우에도 <b>열람 요구를 받은 날부터 10일 이내</b>에 사유와 이의제기 방법을 통지해야 합니다(시행령 제42조②).</li>
+            <li>실무상 “받은 날부터”에서 접수일을 1일째로 세는 해석 여지가 있어, <b>접수일을 포함해 계산한 안전 마감일(접수일 + 9일)</b>도 함께 표시합니다.</li>
+            <li>접수일이 주말·공휴일이면 실제로 요구를 확인한 다음 평일을 접수일로 보는 것이 안전합니다.</li>
+            <li>공휴일 데이터: 2026년·2027년 관공서 공휴일(대체공휴일 포함, 우주항공청 월력요항 기준). 법령 정보 참고용이며 개별 사건의 법률 판단·자문이 아닙니다.</li>
+          </ul>
+        </details>
+      </article>
+
+      <!-- 2. 비식별 실비 계산기 -->
+      <article class="card" id="feeCard">
+        <div class="card-head"><span class="num">2</span><h2>비식별 실비 청구 기준 &amp; 계산기</h2></div>
+        <p class="desc">수수료·우송료는 <b>실비 범위</b>에서 처리자가 정하는 바에 따릅니다(법 제38조③, 시행령 제47조①). <b>요청 사유가 처리자 과실이면 청구할 수 없습니다</b>(시행령 제47조②).</p>
+        <label class="field" for="feeMin">
+          <span class="lbl">비식별(모자이크) 처리할 영상 길이 (분)</span>
+          <input type="number" id="feeMin" min="0.5" max="600" step="0.5" value="10" inputmode="decimal">
+        </label>
+        <label class="field" for="feeLevel">
+          <span class="lbl">예상 인원 · 난이도</span>
+          <select id="feeLevel">
+            <option value="easy">단순 — 1~2명, 고정된 화면</option>
+            <option value="normal" selected>보통 — 여러 명이 지나다니는 화면</option>
+            <option value="hard">복잡 — 다수 인물 · 차량번호 · 빠른 움직임</option>
+          </select>
+        </label>
+        <label class="check" for="feeFault">
+          <input type="checkbox" id="feeFault">
+          <span>열람 요청 사유가 <b>처리자(운영자) 과실</b>에 있음 — 예: 직원 실수, 시설 관리 잘못</span>
+        </label>
+        <div class="result" id="feeResult" aria-live="polite"></div>
+        <details class="law">
+          <summary>근거와 시중 시세 참고</summary>
+          <ul>
+            <li><b>법 제38조③</b>: 개인정보처리자는 열람등요구를 하는 자에게 대통령령으로 정하는 바에 따라 수수료와 우송료를 청구할 수 있습니다.</li>
+            <li><b>시행령 제47조①</b>: 수수료·우송료는 열람등요구에 필요한 <b>실비의 범위</b>에서 해당 개인정보처리자가 정하는 바에 따릅니다.</li>
+            <li><b>시행령 제47조②</b>: 열람등요구를 하게 된 사유가 개인정보처리자에게 있으면 수수료·우송료를 청구할 수 없습니다.</li>
+            <li>개인정보위원회 해석 사례(2024): CCTV 열람에 수반되는 모자이크 등 비용도 실비 범위에서 요청자에게 부담하도록 요구할 수 있습니다.</li>
+            <li>시중 AI 자동 모자이크 대행 공개 가격(2026-12 기준): 분당 <b>4,000~13,000원</b> 수준 — 1분 13,000원, 10분 80,000원, 1시간 312,000원, 1시간 99,000원 등.</li>
+            <li>이 계산기의 단가는 시중 시세를 참고한 <b>예상 범위</b>이며 실제 견적·청구액이 아닙니다. 청구 전에는 작업 항목과 산정 근거를 요청자에게 함께 안내하세요.</li>
+          </ul>
+        </details>
+      </article>
+
+      <!-- 3. 거절·제한·연기 체크리스트 -->
+      <article class="card" id="replyCard">
+        <div class="card-head"><span class="num">3</span><h2>거절·제한·연기 사유 체크리스트</h2></div>
+        <p class="desc">해당하는 상황을 고르면 <b>회신 문구 초안</b>이 아래에 자동으로 만들어집니다. 문구를 복사해 쓰거나, 상황에 맞게 다듬어 쓰세요.</p>
+
+        <div class="field-row">
+          <label class="field" for="replyBiz">
+            <span class="lbl">사업장명 (선택)</span>
+            <input type="text" id="replyBiz" placeholder="예: ○○아파트 관리사무소" autocomplete="organization">
+          </label>
+          <label class="field" for="replyName">
+            <span class="lbl">요청자명 (선택)</span>
+            <input type="text" id="replyName" placeholder="예: 김○○" autocomplete="off">
+          </label>
+        </div>
+
+        <div id="replyChecks" role="group" aria-label="해당 사유 선택"></div>
+
+        <label class="sr-only" for="replyOut">회신 문구 초안</label>
+        <textarea id="replyOut" readonly spellcheck="false" aria-live="polite"></textarea>
+        <div class="btn-row">
+          <button class="btn primary" type="button" id="btnCopy">문구 복사</button>
+          <button class="btn" type="button" id="btnSelectAll">전체 선택</button>
+        </div>
+        <p class="status" id="copyStatus" aria-live="polite"></p>
+        <p class="note">복사가 막히는 앱(일부 WebView)에서는 <b>전체 선택</b>을 누른 뒤 길게 눌러 복사하세요. 문구는 참고용 초안이며, 실제 통지 전에는 해당 사건의 사실관계와 「개인정보 보호법」 제35조 해당 여부를 직접 확인하세요.</p>
+        <details class="law">
+          <summary>조항 근거 메모</summary>
+          <ul>
+            <li>제35조④: 제1호 법률에 따라 열람이 금지·제한되는 경우 · 제2호 다른 사람의 생명·신체를 해할 우려가 있거나 다른 사람의 재산과 그 밖의 이익을 부당하게 침해할 우려가 있는 경우 · 제3호 공공기관 업무에 중대한 지장을 초래하는 경우</li>
+            <li>제35조③ 후단: 기간 내에 열람할 수 없는 정당한 사유가 있으면 사유를 알리고 열람을 연기할 수 있으며, 사유가 소멸하면 지체 없이 열람하게 해야 합니다.</li>
+            <li>시행령 제42조①: 일부 사항이 제35조④ 각 호에 해당하면 그 일부에 대해서만 열람을 제한하고, 나머지는 열람할 수 있게 해야 합니다.</li>
+            <li>시행령 제46조: 열람등요구를 한 사람이 본인 또는 정당한 대리인인지 확인해야 합니다.</li>
+            <li>개인영상정보 관리대장 기록: 요구자 성명·연락처, 파일명·내용, 열람 목적, 거부 사유, 사본 제공 내용.</li>
+          </ul>
+        </details>
+      </article>
+
+      <!-- 4. 사전 알림 신청 -->
+      <article class="card cta" id="waitlistCard">
+        <div class="card-head"><span class="num">4</span><h2>CCTV 열람요청 대응팩 사전 알림 신청</h2></div>
+        <div class="price-row">
+          <span class="price">19,900원<small>예정 · 건당</small></span>
+          <span class="badge silver">정식판 출시 전 수요 확인</span>
+        </div>
+        <ul class="pack-list">
+          <li>10일 기한 관리와 연기·거절 통지 문구 초안</li>
+          <li>비식별 실비 산정표와 청구 안내 문구</li>
+          <li>개인영상정보 관리대장(처리 기록) 양식</li>
+          <li>본인 확인 요청·열람 통지서 서식 모음</li>
+          <li>영상 파일은 받지 않습니다 — 서류·기록 도구</li>
+        </ul>
+        <p class="desc">정식판은 <b>19,900원(예정)</b>의 건당 도구로 준비 중입니다. 지금은 <b>실제 결제 없이</b> 알림 신청만 받아 수요를 확인합니다.</p>
+
+        <form id="waitlistForm" novalidate>
+          <label class="field" for="wlSector">
+            <span class="lbl">업종</span>
+            <select id="wlSector">
+              <option>아파트 관리사무소</option>
+              <option>학원·학교</option>
+              <option>무인점포</option>
+              <option>상가·매장</option>
+              <option>기타 사업장</option>
+            </select>
+          </label>
+          <div class="field-row">
+            <label class="field" for="wlEmail">
+              <span class="lbl">이메일 (선택)</span>
+              <input type="email" id="wlEmail" inputmode="email" autocomplete="email" placeholder="name@example.com">
+            </label>
+            <label class="field" for="wlPhone">
+              <span class="lbl">연락처 (선택)</span>
+              <input type="tel" id="wlPhone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
+            </label>
+          </div>
+          <label class="check" for="wlConsent">
+            <input type="checkbox" id="wlConsent">
+            <span>사전 알림 수신에 동의합니다. (수집 항목: 업종, 이메일 또는 연락처 / 목적: 정식판 출시 안내 / 보유: 목적 달성 시까지 · 동의하지 않아도 도구는 계속 무료로 쓸 수 있습니다)</span>
+          </label>
+          <div class="btn-row">
+            <button class="btn primary" type="submit" id="wlSubmit">사전 알림 신청 (결제 없음)</button>
+          </div>
+        </form>
+        <p class="status" id="wlStatus" aria-live="polite"></p>
+        <p class="hint" id="wlModeHint"></p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ══════════════ TAB 3 ══════════════ -->
+  <section class="wrap panel" id="tab3" role="tabpanel" aria-labelledby="tabBtn3" hidden>
+    <div class="grid two">
+
+      <!-- 공통 설정 -->
+      <article class="card span2" id="storageConfig">
+        <div class="card-head"><span class="num">1</span><h2>카메라 설정 (두 계산기에 공통 적용)</h2></div>
+        <p class="desc">대수·해상도·코덱·프레임·녹화 방식을 고르면 아래 <b>모드 A(필요 HDD 용량)</b>와 <b>모드 B(예상 보관일수)</b>가 함께 다시 계산됩니다.</p>
+        <div class="field-row five">
+          <label class="field" for="camCount">
+            <span class="lbl">카메라 대수</span>
+            <input type="number" id="camCount" min="1" max="64" step="1" value="4" inputmode="numeric">
+          </label>
+          <label class="field" for="resSel">
+            <span class="lbl">해상도</span>
+            <select id="resSel">
+              <option value="2">2MP (1080p)</option>
+              <option value="4" selected>4MP (1440p)</option>
+              <option value="5">5MP (3K)</option>
+              <option value="8">8MP (4K)</option>
+            </select>
+          </label>
+          <label class="field" for="codecSel">
+            <span class="lbl">코덱</span>
+            <select id="codecSel">
+              <option value="h265" selected>H.265</option>
+              <option value="h264">H.264</option>
+            </select>
+          </label>
+          <label class="field" for="fpsSel">
+            <span class="lbl">프레임</span>
+            <select id="fpsSel">
+              <option value="10">10 fps</option>
+              <option value="15">15 fps</option>
+              <option value="20">20 fps</option>
+              <option value="25" selected>25 fps</option>
+              <option value="30">30 fps</option>
+            </select>
+          </label>
+          <label class="field" for="recSel">
+            <span class="lbl">녹화 방식</span>
+            <select id="recSel">
+              <option value="cont" selected>상시 녹화 (100%)</option>
+              <option value="motion">움직임 감지 (35~50%)</option>
+            </select>
+          </label>
+        </div>
+        <div id="motionWrap" hidden>
+          <label class="field" for="motionRange">
+            <span class="lbl">움직임 감지 시 실제 녹화 비율 — <b id="motionVal">40%</b></span>
+            <input type="range" id="motionRange" min="35" max="50" step="1" value="40">
+          </label>
+        </div>
+        <p class="note" id="bitrateChip" aria-live="polite"></p>
+      </article>
+
+      <!-- 모드 A -->
+      <article class="card" id="modeA">
+        <div class="card-head"><span class="num">A</span><h2>모드 A · 목표 보관일수 → 필요 HDD 용량</h2></div>
+        <p class="desc">보관하고 싶은 일수를 넣으면 필요한 저장용량과 맞는 감시용 HDD 용량을 계산합니다.</p>
+        <label class="field" for="daysInput">
+          <span class="lbl">목표 보관일수 (7~90일)</span>
+          <input type="number" id="daysInput" min="7" max="90" step="1" value="30" inputmode="numeric">
+        </label>
+        <div class="chips" role="group" aria-label="보관일수 빠른 선택">
+          <button class="chip" type="button" data-days="7">7일</button>
+          <button class="chip" type="button" data-days="14">14일</button>
+          <button class="chip" type="button" data-days="30">30일</button>
+          <button class="chip" type="button" data-days="45">45일</button>
+          <button class="chip" type="button" data-days="60">60일</button>
+          <button class="chip" type="button" data-days="90">90일</button>
+        </div>
+        <div class="result" id="modeAResult" aria-live="polite"></div>
+        <div class="hdd-list" id="hddList" aria-label="감시용 HDD 권장 용량 안내"></div>
+        <p class="note">영상 보관기간은 설치 환경·움직임 비율에 따라 달라집니다. 시중 감시용 HDD 예: WD Purple, Seagate SkyHawk, Toshiba S300.</p>
+        <details class="law">
+          <summary>계산식과 가정</summary>
+          <ul>
+            <li>하루 저장량(GB) = 비트레이트(Mbps) × 86,400초 ÷ 8 ÷ 1,024 (1 GB = 1,024 MB, 1 TB = 1,024 GB)</li>
+            <li>필요 용량 = 대수 × 하루 저장량 × 보관일수 × 녹화 비율</li>
+            <li>표준 비트레이트(25 fps, Mbps): 2MP H.265 2.0 / H.264 4.0 · 4MP 3.0 / 6.0 · 5MP 4.0 / 8.0 · 8MP 6.0 / 12.0. 프레임은 25 fps 기준 비례 환산합니다.</li>
+            <li>녹화 비율: 상시 100%, 움직임 감지 35~50%(기본 40%) — 실제 움직임 빈도에 따라 달라집니다.</li>
+            <li>HDD는 포맷·파일시스템·시스템 예약 영역을 빼고 <b>표기 용량의 약 90~93%</b>를 사용 가능한 용량으로 봅니다(권장 판정은 보수적으로 90% 기준).</li>
+            <li>실제 비트레이트는 VBR/CBR, 화질 설정, 장면 복잡도에 따라 달라지므로 결과는 <b>추정치</b>입니다.</li>
+          </ul>
+        </details>
+      </article>
+
+      <!-- 모드 B -->
+      <article class="card" id="modeB">
+        <div class="card-head"><span class="num">B</span><h2>모드 B · 현재 HDD 용량 → 예상 보관일수</h2></div>
+        <p class="desc">가진 HDD의 표기 용량을 넣으면 위 카메라 설정 기준으로 며칠을 보관할 수 있는지 역산합니다. 표기 용량의 <b>약 90~93%</b>를 사용 가능한 용량으로 반영합니다.</p>
+        <label class="field" for="hddInput">
+          <span class="lbl">HDD 표기 용량 (TB)</span>
+          <input type="number" id="hddInput" min="0.5" max="100" step="0.5" value="4" inputmode="decimal">
+        </label>
+        <div class="chips" role="group" aria-label="HDD 용량 빠른 선택">
+          <button class="chip" type="button" data-hdd="2">2TB</button>
+          <button class="chip" type="button" data-hdd="4">4TB</button>
+          <button class="chip" type="button" data-hdd="6">6TB</button>
+          <button class="chip" type="button" data-hdd="8">8TB</button>
+          <button class="chip" type="button" data-hdd="10">10TB</button>
+          <button class="chip" type="button" data-hdd="12">12TB</button>
+          <button class="chip" type="button" data-hdd="16">16TB</button>
+        </div>
+        <div class="result" id="modeBResult" aria-live="polite"></div>
+        <p class="note"><b>영상 보관기간은 설치 환경·움직임 비율에 따라 달라집니다.</b> 위 값은 추정치이며, 정확한 일수는 녹화기(NVR/DVR) 설정의 실제 비트레이트로 확인하세요.</p>
+      </article>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fbrand">무영시스템 · CCTV 무료 도구</div>
+    <p class="contact">대표 : 0505-302-0112</p>
+    <p class="contact">이메일 : help@muyoung.co.kr</p>
+    <p class="contact">홈페이지 : https://muyoung.co.kr/</p>
+    <p class="fine">이 도구는 개인정보 보호법·민법 등 공개된 법령 정보를 바탕으로 한 참고용 계산·서식 도구이며, 개별 사건의 법률 판단·자문이 아닙니다. 영상 파일은 서버로 전송·보관하지 않으며, 입력한 내용은 이 브라우저 안에서만 계산됩니다.</p>
+  </div>
+</footer>
+
+<noscript>
+  <div class="wrap" style="padding-bottom:30px"><p class="desc">이 페이지의 계산기·문구 생성기는 JavaScript가 필요합니다.</p></div>
+</noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ────────────────────────────────────────────────────────────
+     설정 (배포 시 여기만 채우면 됩니다)
+     · WEB3FORMS_ACCESS_KEY : Web3Forms 액세스 키(web3forms.com에서 무료 발급).
+       값이 있으면 사전 알림 신청이 NOTIFY_EMAIL로 전달됩니다. 비어 있으면
+       로컬 저장 데모(localStorage)로만 동작합니다.
+     · GOATCOUNTER_CODE : GoatCounter 사이트 코드(선택, 예: "muyoung").
+       값이 있으면 방문·도구 완료 수를 무료 카운터로 집계합니다.
+     ──────────────────────────────────────────────────────────── */
+  var CONFIG = {
+    WEB3FORMS_ACCESS_KEY: '7ca6bff4-0cdd-4e47-9ed4-b55bf9353540',
+    NOTIFY_EMAIL: 'help@muyoung.co.kr',
+    GOATCOUNTER_CODE: ''
+  };
+  var WL_KEY = 'muyoung_cctv_pack_waitlist_v1';
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ── 선택적 카운터(배포 시) ── */
+  if (CONFIG.GOATCOUNTER_CODE) {
+    var gc = document.createElement('script');
+    gc.async = true; gc.src = 'https://gc.zgo.at/count.js';
+    gc.setAttribute('data-goatcounter', 'https://' + CONFIG.GOATCOUNTER_CODE + '.goatcounter.com/count');
+    document.head.appendChild(gc);
+  }
+  function track(name) {
+    try {
+      if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+        window.goatcounter.count({ path: name, title: name, event: true });
+      }
+    } catch (e) {}
+  }
+
+  /* ── 탭 전환 ── */
+  function showTab(id, push) {
+    var ids = ['tab1', 'tab3'];
+    ids.forEach(function (t) {
+      var panel = $(t);
+      var btn = $('tabBtn' + t.slice(3));
+      var on = (t === id);
+      panel.hidden = !on;
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      btn.tabIndex = on ? 0 : -1;
+    });
+    if (push && history.replaceState) {
+      history.replaceState(null, '', '#' + id);
+    }
+  }
+  $('tabBtn1').addEventListener('click', function () { showTab('tab1', true); track('cctv-tool-tab1'); });
+  $('tabBtn3').addEventListener('click', function () { showTab('tab3', true); track('cctv-tool-tab3'); });
+  if (location.hash === '#tab3') showTab('tab3', false);
+
+  /* ══════════════ 공통 날짜 유틸 (UTC 기준) ══════════════ */
+  var DAY_MS = 86400000;
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function utcDate(y, m, d) { return new Date(Date.UTC(y, m - 1, d)); }
+  function isoOf(d) { return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate()); }
+  function addDays(d, n) { return new Date(d.getTime() + n * DAY_MS); }
+  function dowKR(d) { return '일월화수목금토'.charAt(d.getUTCDay()); }
+  function fmtKR(d) { return d.getUTCFullYear() + '년 ' + (d.getUTCMonth() + 1) + '월 ' + d.getUTCDate() + '일 (' + dowKR(d) + ')'; }
+  function todayUTC() { var n = new Date(); return utcDate(n.getFullYear(), n.getMonth() + 1, n.getDate()); }
+  function parseISO(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+    if (!m) return null;
+    var d = utcDate(+m[1], +m[2], +m[3]);
+    return isoOf(d) === s ? d : null;
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  /* 관공서 공휴일 (대체공휴일 포함) — 2026·2027 우주항공청 월력요항 기준 */
+  var HOLIDAYS = {
+    '2026-01-01': '신정', '2026-02-16': '설날 연휴', '2026-02-17': '설날', '2026-02-18': '설날 연휴',
+    '2026-03-01': '삼일절', '2026-03-02': '대체공휴일(삼일절)',
+    '2026-05-01': '노동절', '2026-05-05': '어린이날',
+    '2026-05-24': '부처님오신날', '2026-05-25': '대체공휴일(부처님오신날)',
+    '2026-06-03': '전국동시지방선거일', '2026-06-06': '현충일',
+    '2026-07-17': '제헌절',
+    '2026-08-15': '광복절', '2026-08-17': '대체공휴일(광복절)',
+    '2026-09-24': '추석 연휴', '2026-09-25': '추석', '2026-09-26': '추석 연휴',
+    '2026-10-03': '개천절', '2026-10-05': '대체공휴일(개천절)',
+    '2026-10-09': '한글날', '2026-12-25': '기독탄신일',
+    '2027-01-01': '신정',
+    '2027-02-06': '설날 연휴', '2027-02-07': '설날', '2027-02-08': '설날 연휴', '2027-02-09': '대체공휴일(설날)',
+    '2027-03-01': '삼일절',
+    '2027-05-01': '노동절', '2027-05-03': '대체공휴일(노동절)', '2027-05-05': '어린이날', '2027-05-13': '부처님오신날',
+    '2027-06-06': '현충일',
+    '2027-07-17': '제헌절', '2027-07-19': '대체공휴일(제헌절)',
+    '2027-08-15': '광복절', '2027-08-16': '대체공휴일(광복절)',
+    '2027-09-14': '추석 연휴', '2027-09-15': '추석', '2027-09-16': '추석 연휴',
+    '2027-10-03': '개천절', '2027-10-04': '대체공휴일(개천절)',
+    '2027-10-09': '한글날', '2027-10-11': '대체공휴일(한글날)',
+    '2027-12-25': '기독탄신일', '2027-12-27': '대체공휴일(기독탄신일)'
+  };
+  function nonWorkReason(d) {
+    var k = isoOf(d);
+    if (Object.prototype.hasOwnProperty.call(HOLIDAYS, k)) return HOLIDAYS[k];
+    var w = d.getUTCDay();
+    if (w === 0) return '일요일';
+    if (w === 6) return '토요일';
+    return '';
+  }
+  function rollForward(d) {
+    var x = d, skipped = 0;
+    while (nonWorkReason(x)) { x = addDays(x, 1); skipped++; }
+    return { date: x, skipped: skipped };
+  }
+  function calcDeadline(recv) {
+    var base = addDays(recv, 10);          // 민법 제157조: 초일 불산입 → 접수일 + 10일이 10일째 날
+    var rolled = rollForward(base);        // 민법 제161조: 말일이 토·일·공휴일이면 익일
+    var safeBase = addDays(recv, 9);       // 접수일을 1일째로 세는 경우(해석 여지)
+    var safeRolled = rollForward(safeBase);
+    var diff = Math.round((rolled.date.getTime() - todayUTC().getTime()) / DAY_MS);
+    return { recv: recv, base: base, rolled: rolled, safeBase: safeBase, safeRolled: safeRolled, diff: diff };
+  }
+
+  /* ══════════════ 1-1. 10일 기한 계산기 ══════════════ */
+  function renderDeadline(isUser) {
+    var inp = $('reqDate');
+    var out = $('deadlineResult');
+    var d = parseISO(inp.value);
+    if (!d) {
+      out.className = 'result muted';
+      out.innerHTML = '요청 접수일을 선택해 주세요.';
+      return null;
+    }
+    var r = calcDeadline(d);
+    var badge, lead;
+    if (r.diff > 0) { badge = '<span class="badge ok">D-' + r.diff + '</span>'; lead = '오늘부터 ' + r.diff + '일 남았습니다.'; }
+    else if (r.diff === 0) { badge = '<span class="badge warn">오늘 마감</span>'; lead = '오늘이 10일 기한의 마지막 날입니다.'; }
+    else { badge = '<span class="badge danger">기한 경과 +' + (-r.diff) + '일</span>'; lead = '10일 기한이 ' + (-r.diff) + '일 지났습니다.'; }
+
+    var rollNote;
+    if (r.rolled.skipped > 0) {
+      rollNote = '10일째 날(' + fmtKR(r.base) + ')이 ' + esc(nonWorkReason(r.base)) + '이어서 민법 제161조에 따라 기간이 그 익일인 ' + fmtKR(r.rolled.date) + '로 만료됩니다.';
+    } else {
+      rollNote = '10일째 날이 평일이어서 그대로 마감일입니다.';
+    }
+    var recvNote = nonWorkReason(d) ? ' — ' + esc(nonWorkReason(d)) + ' 접수' : '';
+    var safeSame = isoOf(r.safeRolled.date) === isoOf(r.rolled.date);
+    var safeTxt = fmtKR(r.safeRolled.date) + (r.safeRolled.skipped ? ' (' + esc(nonWorkReason(r.safeBase)) + ' → 익일)' : '') + (safeSame ? ' — 최종 마감일과 같음' : ' — 접수일을 1일째로 셀 경우');
+
+    out.className = 'result';
+    out.innerHTML =
+      '<div class="big">' + fmtKR(r.rolled.date) + '<small>마감일</small>' + badge + '</div>' +
+      '<p class="note">' + lead + ' ' + rollNote + '</p>' +
+      '<dl class="kv">' +
+        '<dt>접수일</dt><dd>' + fmtKR(d) + recvNote + '</dd>' +
+        '<dt>1일째</dt><dd>' + fmtKR(addDays(d, 1)) + ' (접수일 다음 날)</dd>' +
+        '<dt>10일째 날</dt><dd>' + fmtKR(r.base) + (r.rolled.skipped ? ' — ' + esc(nonWorkReason(r.base)) : '') + '</dd>' +
+        '<dt>최종 마감일</dt><dd><b>' + fmtKR(r.rolled.date) + '</b></dd>' +
+        '<dt>안전 마감일</dt><dd>' + safeTxt + '</dd>' +
+      '</dl>' +
+      '<p class="note">정당한 사유가 있으면 사유를 알리고 열람을 연기할 수 있으며, 사유가 소멸하면 지체 없이 열람하게 해야 합니다(법 제35조제3항 후단). 연기·거절도 받은 날부터 10일 이내에 사유와 이의제기 방법을 통지해야 합니다(시행령 제42조②).</p>';
+    if (isUser) track('cctv-tool-deadline');
+    return r;
+  }
+
+  /* ══════════════ 1-2. 비식별 실비 계산기 ══════════════ */
+  var FEE_RATE = {
+    easy:   { low: 4000,  high: 7000,  label: '단순' },
+    normal: { low: 6000,  high: 10000, label: '보통' },
+    hard:   { low: 10000, high: 13000, label: '복잡' }
+  };
+  var MARKET_RATE = { low: 4000, high: 13000 };
+  function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+  function renderFee(isUser) {
+    var out = $('feeResult');
+    var minsRaw = parseFloat($('feeMin').value);
+    var mins = Number.isFinite(minsRaw) && minsRaw > 0 ? Math.min(600, minsRaw) : 0;
+    var lv = FEE_RATE[$('feeLevel').value] || FEE_RATE.normal;
+    var fault = $('feeFault').checked;
+    if (mins <= 0) {
+      out.className = 'result muted';
+      out.innerHTML = '영상 길이를 0.5분 이상으로 입력해 주세요.';
+      return;
+    }
+    var low = mins * lv.low, high = mins * lv.high;
+    var mktLow = mins * MARKET_RATE.low, mktHigh = mins * MARKET_RATE.high;
+    if (fault) {
+      out.className = 'result';
+      out.innerHTML =
+        '<div class="big">0원<span class="badge warn">처리자 과실 — 청구 금지</span></div>' +
+        '<p class="note">열람등요구를 하게 된 사유가 개인정보처리자에게 있는 경우에는 수수료와 우송료를 <b>청구할 수 없습니다</b>(시행령 제47조②). 이번 요청의 비용 부담은 처리자(운영자)에 있습니다.</p>' +
+        '<dl class="kv">' +
+          '<dt>영상 길이</dt><dd>' + mins.toLocaleString('ko-KR') + '분 · ' + lv.label + ' 난이도</dd>' +
+          '<dt>참고(같은 길이 시중 시세)</dt><dd>' + won(mktLow) + ' ~ ' + won(mktHigh) + ' (분당 4,000~13,000원 기준)</dd>' +
+        '</dl>';
+      if (isUser) track('cctv-tool-fee');
+      return;
+    }
+    out.className = 'result';
+    out.innerHTML =
+      '<div class="big">' + won(low) + ' ~ ' + won(high) + '<small>예상 실비(참고)</small></div>' +
+      '<dl class="kv">' +
+        '<dt>산정</dt><dd>' + mins.toLocaleString('ko-KR') + '분 × 분당 ' + lv.low.toLocaleString('ko-KR') + '~' + lv.high.toLocaleString('ko-KR') + '원 (' + lv.label + ' 난이도)</dd>' +
+        '<dt>시중 AI 자동 시세 참고</dt><dd>' + won(mktLow) + ' ~ ' + won(mktHigh) + ' (' + mins.toLocaleString('ko-KR') + '분 × 분당 4,000~13,000원)</dd>' +
+        '<dt>청구 근거</dt><dd>법 제38조③ · 시행령 제47조① — 실비 범위에서 처리자가 정하는 바</dd>' +
+      '</dl>' +
+      '<p class="note">위 금액은 시중 대행 시세를 참고한 <b>예상 범위</b>이며 실제 견적·청구액이 아닙니다. 청구 전에는 작업 항목과 산정 근거를 요청자에게 함께 안내하고, 처리자 과실이면 청구하지 마세요.</p>';
+    if (isUser) track('cctv-tool-fee');
+  }
+
+  /* ══════════════ 1-3. 체크리스트 → 회신 문구 ══════════════ */
+  var REPLY_ITEMS = [
+    { id: 'third', checked: true,
+      label: '영상에 다른 사람의 얼굴·차량번호 등 타인의 개인정보가 함께 찍혀 있음',
+      text: '요청하신 영상에는 제3자의 얼굴·차량번호 등 개인정보가 함께 포함되어 있어, 해당 부분을 식별할 수 없도록 비식별 조치(모자이크 등)한 후 열람하실 수 있습니다(개인정보 보호법 제35조제4항제2호, 시행령 제42조제1항). 비식별 조치에 소요되는 비용은 실비 범위에서 청구될 수 있습니다(법 제38조제3항, 시행령 제47조제1항).' },
+    { id: 'harm', checked: false,
+      label: '다른 사람의 생명·신체를 해할 우려 또는 재산·이익을 부당하게 침해할 우려가 있음',
+      text: '이 영상의 열람으로 다른 사람의 생명·신체를 해할 우려가 있거나 다른 사람의 재산과 그 밖의 이익을 부당하게 침해할 우려가 있어, 개인정보 보호법 제35조제4항제2호에 따라 열람을 제한합니다. 제35조제4항 각 호에 해당하지 않는 부분은 열람하실 수 있도록 안내드리겠습니다(시행령 제42조제1항).' },
+    { id: 'law', checked: false,
+      label: '법률에 따라 열람이 금지되거나 제한되는 경우에 해당 (예: 수사기관의 압수·수사 자료)',
+      text: '요청하신 정보는 다른 법률에 따라 열람이 금지되거나 제한되는 경우에 해당하여 개인정보 보호법 제35조제4항제1호에 따라 열람을 제한합니다.' },
+    { id: 'investigation', checked: false,
+      label: '수사·재판이 진행 중이어서 기한 내 열람이 어려움 (연기 사유)',
+      text: '수사·재판이 진행 중이어서 기한 내 열람이 어려운 정당한 사유가 있습니다. 개인정보 보호법 제35조제3항 후단에 따라 열람을 연기하며, 사유가 소멸하면 지체 없이 열람할 수 있도록 안내드리겠습니다.' },
+    { id: 'deleted', checked: false,
+      label: '보유기간(보관기간)이 지나 영상이 이미 삭제됨',
+      text: '요청하신 일시·장소의 영상은 보관기간이 지나 이미 삭제되어 현재 보유하고 있지 않아 열람할 수 없음을 안내드립니다. (보관기간: 운영·관리 방침에 적힌 기간을 적어 주세요.)' },
+    { id: 'identity', checked: false,
+      label: '요청자가 본인 또는 정당한 대리인임이 확인되지 않음',
+      text: '열람 요구를 하신 분이 정보주체 본인 또는 정당한 대리인인지 확인이 필요합니다. 신분증 사본, 위임장 등 확인 자료를 제출해 주시기 바랍니다(시행령 제46조). 확인되는 대로 안내드리겠습니다.' },
+    { id: 'scope', checked: false,
+      label: '촬영 일시·장소·카메라 위치 등 요청 범위가 특정되지 않음',
+      text: '열람을 원하시는 영상의 촬영 일시(시간대)·장소·카메라 위치를 특정해 주시기 바랍니다. 확인되는 대로 처리하겠습니다.' },
+    { id: 'public', checked: false,
+      label: '공공기관의 조세·성적평가·시험·보상금·감사 업무에 중대한 지장 (공공기관인 경우)',
+      text: '공공기관 업무(개인정보 보호법 제35조제4항제3호)에 중대한 지장을 초래할 우려가 있어 열람을 제한합니다.' },
+    { id: 'ourfault', checked: false,
+      label: '열람 요청 사유가 처리자(운영자) 측 과실에 있음 → 비용 청구 금지',
+      text: '이번 열람 요청은 처리자 측 사유로 발생하여 수수료와 우송료를 청구하지 않습니다(시행령 제47조제2항).' }
+  ];
+
+  function buildReplyChecks() {
+    var box = $('replyChecks');
+    box.innerHTML = REPLY_ITEMS.map(function (it) {
+      return '<label class="check" for="ck_' + it.id + '">' +
+        '<input type="checkbox" id="ck_' + it.id + '" data-reply="' + it.id + '"' + (it.checked ? ' checked' : '') + '>' +
+        '<span>' + esc(it.label) + '</span></label>';
+    }).join('');
+    box.addEventListener('change', function () { renderReply(true); });
+  }
+  function selectedReplyItems() {
+    var sel = [];
+    REPLY_ITEMS.forEach(function (it) {
+      var el = $('ck_' + it.id);
+      if (el && el.checked) sel.push(it);
+    });
+    return sel;
+  }
+  function buildReply() {
+    var biz = ($('replyBiz').value || '').trim() || '[사업장명]';
+    var name = ($('replyName').value || '').trim();
+    var d = parseISO($('reqDate').value);
+    var sel = selectedReplyItems();
+    if (!sel.length) return '';
+    var lines = [];
+    lines.push(biz + ' 개인정보 보호 담당자입니다.');
+    lines.push((name ? name + '님, ' : '') + (d ? fmtKR(d) : '') + '에 접수된 CCTV 영상 열람 요청에 대해 개인정보 보호법 제35조·제38조 및 같은 법 시행령 제41조·제42조·제47조에 따라 아래와 같이 안내드립니다.');
+    lines.push('');
+    sel.forEach(function (it, i) { lines.push((i + 1) + '. ' + it.text); lines.push(''); });
+    if (d) {
+      var r = calcDeadline(d);
+      lines.push('회신 기한: ' + fmtKR(r.rolled.date) + ' (연기·거절하는 경우에도 같은 기한 안에 사유와 이의제기 방법을 함께 알려드립니다 — 시행령 제42조②)');
+      lines.push('');
+    }
+    lines.push('본 안내에 이의가 있으시면 개인정보 보호법 제38조제5항에 따른 이의제기 절차를 안내드리겠습니다.');
+    lines.push('');
+    lines.push(biz + ' 개인정보 보호 담당자 드림');
+    return lines.join('\n');
+  }
+  function renderReply(isUser) {
+    var ta = $('replyOut');
+    var txt = buildReply();
+    ta.value = txt || '해당하는 상황을 하나 이상 선택하면 회신 문구 초안이 여기에 만들어집니다.';
+    if (!txt) ta.dataset.empty = '1'; else delete ta.dataset.empty;
+    if (isUser) track('cctv-tool-reply');
+  }
+  function setCopyStatus(msg, cls) {
+    var el = $('copyStatus');
+    el.textContent = msg || '';
+    el.className = 'status' + (cls ? ' ' + cls : '');
+  }
+  function selectReplyText() {
+    var ta = $('replyOut');
+    if (ta.dataset.empty) { setCopyStatus('선택한 사유가 없습니다.', 'err'); return false; }
+    ta.focus();
+    try { ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+    try { ta.select(); } catch (e2) {}
+    return true;
+  }
+  function copyReply() {
+    var ta = $('replyOut');
+    if (ta.dataset.empty) { setCopyStatus('선택한 사유가 없습니다.', 'err'); return; }
+    var text = ta.value;
+    function legacy() {
+      var ok = false;
+      try {
+        ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+        ok = document.execCommand('copy');
+      } catch (e) { ok = false; }
+      if (ok) { setCopyStatus('문구를 복사했습니다. 붙여넣기(Ctrl+V · 길게 눌러 붙여넣기)로 사용하세요.', 'ok'); track('cctv-tool-copy'); }
+      else {
+        try { ta.focus(); ta.select(); ta.setSelectionRange(0, text.length); } catch (e2) {}
+        setCopyStatus('복사가 막힌 환경입니다. 문구가 전체 선택되었으니 길게 눌러 복사해 주세요.', 'err');
+      }
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () {
+        setCopyStatus('문구를 복사했습니다. 붙여넣기(Ctrl+V · 길게 눌러 붙여넣기)로 사용하세요.', 'ok');
+        track('cctv-tool-copy');
+      }, legacy);
+    } else {
+      legacy();
+    }
+  }
+
+  /* ══════════════ 1-4. 사전 알림 신청 ══════════════ */
+  function setWlStatus(msg, cls) {
+    var el = $('wlStatus');
+    el.textContent = msg || '';
+    el.className = 'status' + (cls ? ' ' + cls : '');
+  }
+  function initWaitlistMode() {
+    var hint = $('wlModeHint');
+    if (CONFIG.WEB3FORMS_ACCESS_KEY) {
+      hint.textContent = '신청 내용은 알림 발송에만 사용합니다. 실제 결제는 없습니다.';
+    } else {
+      hint.textContent = '현재 미리보기(데모) 모드입니다 — 신청 내용이 서버로 전송되지 않고 이 브라우저에만 저장됩니다. 실제 결제는 없습니다.';
+    }
+  }
+  function submitWaitlist(ev) {
+    ev.preventDefault();
+    var sector = $('wlSector').value;
+    var email = $('wlEmail').value.trim();
+    var phone = $('wlPhone').value.trim();
+    var consent = $('wlConsent').checked;
+    if (!email && !phone) { setWlStatus('이메일 또는 연락처 중 하나를 적어 주세요.', 'err'); $('wlEmail').focus(); return; }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setWlStatus('이메일 형식을 확인해 주세요.', 'err'); $('wlEmail').focus(); return; }
+    if (phone && phone.replace(/\D/g, '').length < 9) { setWlStatus('연락처 숫자를 확인해 주세요.', 'err'); $('wlPhone').focus(); return; }
+    if (!consent) { setWlStatus('사전 알림 수신 동의에 체크해 주세요.', 'err'); $('wlConsent').focus(); return; }
+
+    var payload = { sector: sector, email: email, phone: phone, at: new Date().toISOString(), interest: 'CCTV 열람요청 대응팩 (정식판 19,900원 예정)' };
+    try {
+      var arr = JSON.parse(localStorage.getItem(WL_KEY) || '[]');
+      if (!Array.isArray(arr)) arr = [];
+      arr.push(payload);
+      localStorage.setItem(WL_KEY, JSON.stringify(arr));
+    } catch (e) {}
+    track('cctv-tool-waitlist');
+
+    if (!CONFIG.WEB3FORMS_ACCESS_KEY) {
+      setWlStatus('미리보기(데모) 상태입니다 — 신청 내용이 이 브라우저에만 저장되었고 서버로 전송되지 않았습니다. 실제 결제는 없습니다.', 'ok');
+      return;
+    }
+    var btn = $('wlSubmit');
+    btn.disabled = true;
+    setWlStatus('신청 내용을 보내는 중입니다…');
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        access_key: CONFIG.WEB3FORMS_ACCESS_KEY,
+        subject: '[CCTV 열람요청 대응팩] 사전 알림 신청 — ' + sector,
+        from_name: '무영시스템 무료 도구',
+        업종: sector,
+        이메일: email || '미입력',
+        연락처: phone || '미입력',
+        접수시각: payload.at,
+        botcheck: ''
+      })
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) { return { ok: res.ok, data: data }; });
+    }).then(function (r) {
+      btn.disabled = false;
+      if (r.ok && r.data && r.data.success) {
+        setWlStatus('사전 알림 신청이 접수되었습니다. 실제 결제는 없으며, 정식판이 준비되면 알려드립니다.', 'ok');
+        $('waitlistForm').reset();
+      } else {
+        setWlStatus('전송에 실패했습니다. 잠시 후 다시 시도해 주세요. (입력 내용은 이 브라우저에만 임시 저장되었습니다.)', 'err');
+      }
+    }).catch(function () {
+      btn.disabled = false;
+      setWlStatus('전송에 실패했습니다. 잠시 후 다시 시도해 주세요. (입력 내용은 이 브라우저에만 임시 저장되었습니다.)', 'err');
+    });
+  }
+
+  /* ══════════════ 3. 저장기간·HDD 계산기 ══════════════ */
+  var BITRATE = {
+    '2': { h265: 2.0, h264: 4.0 },
+    '4': { h265: 3.0, h264: 6.0 },
+    '5': { h265: 4.0, h264: 8.0 },
+    '8': { h265: 6.0, h264: 12.0 }
+  };
+  var RES_LABEL = { '2': '2MP', '4': '4MP', '5': '5MP', '8': '8MP' };
+  var HDD_LIST = [2, 4, 6, 8, 10, 12, 16];
+  var GB_PER_MBPS_DAY = 86400 / 8 / 1024;   // 1 Mbps × 하루 = 10.546875 GB (1 GB = 1,024 MB)
+  var USE_LOW = 0.90, USE_HIGH = 0.93;       // HDD 표기 용량 대비 실제 사용 가능 비율
+  var EPS = 1e-9;
+
+  function num1(v) { return v.toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); }
+  function num2(v) { return v.toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function num3(v) { return v.toLocaleString('ko-KR', { minimumFractionDigits: 3, maximumFractionDigits: 3 }); }
+  function clampNum(v, lo, hi, fn) { return Math.min(hi, Math.max(lo, fn(v))); }
+
+  function getCfg() {
+    var nRaw = parseFloat($('camCount').value);
+    var n = Number.isFinite(nRaw) ? clampNum(Math.floor(nRaw), 0, 64, function (x) { return x; }) : 0;
+    var res = $('resSel').value;
+    var codec = $('codecSel').value;
+    var fps = parseFloat($('fpsSel').value);
+    var rec = $('recSel').value;
+    var ratio = 100;
+    if (rec === 'motion') {
+      var mRaw = parseFloat($('motionRange').value);
+      ratio = Number.isFinite(mRaw) ? clampNum(mRaw, 35, 50, function (x) { return x; }) : 40;
+    }
+    var mbps = BITRATE[res][codec] * (fps / 25);
+    return { n: n, res: res, codec: codec, fps: fps, rec: rec, ratio: ratio, mbps: mbps };
+  }
+
+  function renderStorage(isUser) {
+    var c = getCfg();
+    var isMotion = (c.rec === 'motion');
+    $('motionWrap').hidden = !isMotion;
+    $('motionVal').textContent = c.ratio + '%';
+
+    var chip = '적용 비트레이트: 대당 ' + num1(c.mbps) + ' Mbps (' + RES_LABEL[c.res] + ' · ' +
+      (c.codec === 'h265' ? 'H.265' : 'H.264') + ' · ' + c.fps + ' fps · 녹화 비율 ' + c.ratio + '%)';
+    $('bitrateChip').textContent = chip;
+
+    /* ── 모드 A ── */
+    var outA = $('modeAResult'), listA = $('hddList');
+    var daysRaw = parseFloat($('daysInput').value);
+    var days = Number.isFinite(daysRaw) ? clampNum(daysRaw, 7, 90, function (x) { return x; }) : 0;
+    if (c.n < 1 || days < 7) {
+      outA.className = 'result muted';
+      outA.innerHTML = '카메라 대수(1~64대)와 목표 보관일수(7~90일)를 입력해 주세요.';
+      listA.innerHTML = '';
+    } else {
+      var perCamDayGB = c.mbps * GB_PER_MBPS_DAY;                       // 대당 하루 저장량(GB)
+      var perDayGB = perCamDayGB * c.n * (c.ratio / 100);               // 전체 하루 저장량(GB)
+      var reqGB = perDayGB * days;                                       // 필요 저장용량(GB)
+      var reqTB = reqGB / 1024;                                          // 필요 저장용량(TB)
+      var needNominal = reqTB / USE_LOW;                                 // 90% 기준 표기 용량 환산
+      var fit90 = HDD_LIST.filter(function (tb) { return tb * USE_LOW >= reqTB - EPS; });
+      var recoTB = fit90.length ? fit90[0] : null;
+
+      outA.className = 'result';
+      outA.innerHTML =
+        '<div class="big">' + (recoTB ? recoTB + 'TB 이상' : '16TB 초과') + '<small>권장 HDD 표기 용량</small><span class="badge silver">' + c.n + '대 · ' + days + '일</span></div>' +
+        '<dl class="kv">' +
+          '<dt>필요 저장용량</dt><dd><b>' + num1(reqGB) + ' GB</b> (' + num2(reqTB) + ' TB, 사용 가능 기준)</dd>' +
+          '<dt>계산식</dt><dd>' + c.n + '대 × ' + num1(c.mbps) + ' Mbps × 86,400초 ÷ 8 ÷ 1,024 × ' + days + '일 × ' + c.ratio + '% = ' + num1(reqGB) + ' GB</dd>' +
+          '<dt>표기 용량 환산</dt><dd>' + num2(reqTB) + ' TB ÷ 90% = <b>' + num2(needNominal) + ' TB</b> 이상 필요 (93% 가정 시 ' + num2(reqTB / USE_HIGH) + ' TB)</dd>' +
+        '</dl>' +
+        '<p class="note"><b>영상 보관기간은 설치 환경·움직임 비율에 따라 달라집니다.</b> 위 값은 표준 비트레이트 기준 추정치입니다.</p>';
+
+      listA.innerHTML = HDD_LIST.map(function (tb) {
+        var lo = tb * USE_LOW, hi = tb * USE_HIGH;
+        var ok90 = lo >= reqTB - EPS;
+        var ok93 = hi >= reqTB - EPS;
+        var cls = 'hdd-row', b;
+        if (ok90) {
+          b = '<span class="badge ok">충족</span>';
+        } else if (ok93) {
+          b = '<span class="badge warn">경계 · 여유 없음</span>';
+        } else {
+          b = '<span class="badge danger">부족</span>';
+          cls += ' fail';
+        }
+        if (tb === recoTB) { cls += ' reco'; b = '<span class="badge silver">권장</span> ' + b; }
+        return '<div class="' + cls + '">' +
+          '<span class="cap">' + tb + 'TB</span>' +
+          '<span class="use">사용 가능 약 ' + num1(lo) + '~' + num1(hi) + ' TB</span>' +
+          '<span>' + b + '</span>' +
+          '</div>';
+      }).join('');
+    }
+    document.querySelectorAll('#modeA .chip').forEach(function (el) {
+      el.setAttribute('aria-pressed', String(parseFloat(el.dataset.days) === days));
+    });
+
+    /* ── 모드 B ── */
+    var outB = $('modeBResult');
+    var hddRaw = parseFloat($('hddInput').value);
+    var hdd = Number.isFinite(hddRaw) ? clampNum(hddRaw, 0.5, 100, function (x) { return x; }) : 0;
+    if (c.n < 1 || hdd <= 0) {
+      outB.className = 'result muted';
+      outB.innerHTML = '카메라 대수(1~64대)와 HDD 표기 용량(0.5~100TB)을 입력해 주세요.';
+    } else {
+      var perDayGB2 = c.mbps * GB_PER_MBPS_DAY * c.n * (c.ratio / 100);
+      var perDayTB2 = perDayGB2 / 1024;
+      var usableLow = hdd * USE_LOW, usableHigh = hdd * USE_HIGH;
+      var dLow = usableLow / perDayTB2;
+      var dHigh = usableHigh / perDayTB2;
+      var cmp;
+      if (dLow >= 30) cmp = '<span class="badge ok">30일 가능</span> 90% 기준 약 ' + num1(dLow - 30) + '일 여유';
+      else if (dHigh >= 30) cmp = '<span class="badge warn">30일 경계</span> 표기 용량의 93%까지 써야 겨우 충족';
+      else cmp = '<span class="badge danger">30일 부족</span> 최대 약 ' + num1(dHigh) + '일';
+      outB.className = 'result';
+      outB.innerHTML =
+        '<div class="big">약 ' + num1(dLow) + '~' + num1(dHigh) + '일<small>' + hdd + 'TB 기준 · 90~93% 사용 가정</small></div>' +
+        '<dl class="kv">' +
+          '<dt>사용 가능 용량</dt><dd>' + num2(usableLow) + '~' + num2(usableHigh) + ' TB (표기 ' + hdd + 'TB × 90~93%)</dd>' +
+          '<dt>하루 저장량</dt><dd>' + num1(perDayGB2) + ' GB/일 (' + c.n + '대 × ' + num1(c.mbps) + ' Mbps × ' + c.ratio + '%)</dd>' +
+          '<dt>계산식</dt><dd>사용 가능 용량 ÷ 하루 저장량 = ' + num2(usableLow) + ' TB ÷ ' + num3(perDayTB2) + ' TB/일</dd>' +
+          '<dt>30일 보관 참고</dt><dd>' + cmp + '</dd>' +
+        '</dl>' +
+        '<p class="note"><b>영상 보관기간은 설치 환경·움직임 비율에 따라 달라집니다.</b> 비트레이트는 VBR(가변) 설정이면 장면에 따라 더 낮아질 수 있습니다.</p>';
+    }
+    document.querySelectorAll('#modeB .chip').forEach(function (el) {
+      el.setAttribute('aria-pressed', String(parseFloat(el.dataset.hdd) === hdd));
+    });
+    if (isUser) track('cctv-tool-storage');
+  }
+
+  /* ══════════════ 초기화 ══════════════ */
+  (function init() {
+    // 기본 접수일 = 오늘 (KST 기준 로컬 날짜)
+    var t = new Date();
+    $('reqDate').value = t.getFullYear() + '-' + pad2(t.getMonth() + 1) + '-' + pad2(t.getDate());
+
+    buildReplyChecks();
+    renderDeadline(false);
+    renderFee(false);
+    renderReply(false);
+    renderStorage(false);
+    initWaitlistMode();
+
+    $('reqDate').addEventListener('input', function () { renderDeadline(true); renderReply(false); });
+    $('feeMin').addEventListener('input', function () { renderFee(true); });
+    $('feeLevel').addEventListener('change', function () { renderFee(true); });
+    $('feeFault').addEventListener('change', function () { renderFee(true); });
+    $('replyBiz').addEventListener('input', function () { renderReply(false); });
+    $('replyName').addEventListener('input', function () { renderReply(false); });
+    $('btnCopy').addEventListener('click', copyReply);
+    $('btnSelectAll').addEventListener('click', function () {
+      if (selectReplyText()) setCopyStatus('문구 전체가 선택되었습니다. 길게 누르거나 Ctrl+C로 복사하세요.', 'ok');
+    });
+    $('waitlistForm').addEventListener('submit', submitWaitlist);
+
+    ['camCount', 'resSel', 'codecSel', 'fpsSel', 'recSel'].forEach(function (id) {
+      $(id).addEventListener('input', function () { renderStorage(true); });
+      $(id).addEventListener('change', function () { renderStorage(true); });
+    });
+    $('motionRange').addEventListener('input', function () { renderStorage(true); });
+    $('daysInput').addEventListener('input', function () { renderStorage(true); });
+    $('hddInput').addEventListener('input', function () { renderStorage(true); });
+    document.querySelectorAll('#modeA .chip').forEach(function (el) {
+      el.addEventListener('click', function () { $('daysInput').value = el.dataset.days; renderStorage(true); });
+    });
+    document.querySelectorAll('#modeB .chip').forEach(function (el) {
+      el.addEventListener('click', function () { $('hddInput').value = el.dataset.hdd; renderStorage(true); });
+    });
+
+    // 탭 키보드 이동
+    var btns = [$('tabBtn1'), $('tabBtn3')];
+    btns.forEach(function (b, i) {
+      b.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          var next = btns[(i + 1) % btns.length];
+          next.focus(); next.click();
+        }
+      });
+    });
+  })();
+})();
+</script>
+</body>
+</html>
